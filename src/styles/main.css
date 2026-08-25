@@ -54,6 +54,20 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
 }
 
+/* ------------------------------------------------------- page transitions
+   Native cross-document View Transitions: a calm crossfade between pages,
+   same restrained motion language (and easing) as the rest of the site.
+   Chromium-only today — everywhere else just navigates normally, so this
+   is pure progressive enhancement, never a dependency. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -107,17 +121,66 @@ a:hover { text-decoration-color: var(--accent); }
   position: fixed;
   top: 0; left: 0; right: 0;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
   padding: 1.1rem clamp(1.25rem, 4vw, 2.5rem);
   z-index: 50;
-  pointer-events: none; /* only the children take clicks */
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--surface-line);
 }
 .site-head__mark {
   font-size: 0.85rem;
   letter-spacing: 0.22em;
   color: var(--text-soft);
+  text-decoration: none;
+  flex-shrink: 0;
 }
+.site-head__mark:hover { color: var(--accent); }
+
+/* Persistent nav — deliberately down to two links (About, Freelance). The
+   project tiles on the home grid are the star of the site, so the nav no
+   longer lists every project by name and competes with them; moving
+   project-to-project happens via the grid itself or the lineage link at
+   the foot of each project page. Nothing is ever hidden behind a menu the
+   visitor has to go find — this is just genuinely all there is. */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.4vw, 1.6rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+.site-nav::-webkit-scrollbar { display: none; }
+.site-nav a {
+  position: relative;
+  flex-shrink: 0;
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  padding: 0.3rem 0 0.3rem 0.9rem;
+  transition: color 0.2s ease;
+}
+.site-nav a:hover { color: var(--text); }
+/* Active page reads as "on the trace" — a lit via-dot, not a generic
+   underline, so the nav borrows the same visual language as the rest of
+   the site instead of inventing a new indicator. */
+.site-nav a::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 6px; height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--line-quiet);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.site-nav a.active { color: var(--accent); }
+.site-nav a.active::before { background: var(--accent); border-color: var(--accent); }
 .theme-toggle {
   pointer-events: auto;
   display: inline-flex;
@@ -262,6 +325,17 @@ main { position: relative; z-index: 1; }
   text-align: center;
   padding: 6rem clamp(1.5rem, 6vw, 4rem) 9rem;
 }
+/* The grid landing page's hero stays short on purpose — research on
+   grid-homepage conversion says the tile grid should be at least partly
+   visible without scrolling, so this isn't a full-height, fully-centered
+   moment like a narrative page's hero. */
+.hero--compact {
+  min-height: auto;
+  padding: clamp(7rem, 16vh, 9rem) clamp(1.5rem, 6vw, 4rem) clamp(3rem, 7vh, 4.5rem);
+}
+.hero--compact .hero__title { margin: 1.1rem 0 1.5rem; font-size: clamp(2.2rem, 8vw, 6rem); }
+.hero--compact .resume { margin-top: 2rem; }
+.hero--compact .hero__cue { margin-top: 2.6rem; }
 .hero .trace-point { left: 50%; bottom: 0; top: auto; }
 .hero__title {
   font-family: var(--font-display);
@@ -351,14 +425,30 @@ main { position: relative; z-index: 1; }
 .project__body p + p { margin-top: 1.2em; }
 .project__body > * + * { margin-top: 2.2rem; }
 
-/* Lineage lines — the hand-off from one project to the next. */
+/* Lineage lines — the hand-off from one project to the next. On the
+   multi-page site this doubles as the literal "next project" link, so the
+   idea-lineage narrative survives leaving continuous scroll behind. */
 .lineage {
+  display: block;
   max-width: 34em;
   margin-top: 4.5rem;
   padding-left: 1.4rem;
   border-left: 3px solid var(--accent);
   color: var(--text-soft);
   font-style: italic;
+  text-decoration: none;
+}
+a.lineage {
+  transition: border-color 0.25s ease, padding-left 0.25s ease;
+}
+a.lineage:hover { border-color: var(--text); padding-left: 1.7rem; }
+.lineage__next {
+  display: block;
+  margin-top: 0.9rem;
+  color: var(--accent);
+  font-style: normal;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
 }
 
 /* ------------------------------------------------- via bullets in lists */
@@ -422,6 +512,123 @@ main { position: relative; z-index: 1; }
   letter-spacing: 0.14em;
   color: var(--text-soft);
 }
+
+/* ------------------------------------------------------ landing page grid
+   The homepage no longer scrolls through every project narrative — it's a
+   compact hero plus a grid of square tiles, each linking out to that
+   project's own page. Consistent square crops read as clean/professional;
+   one deliberately larger tile (--featured) is the one rhythm break, same
+   philosophy as the trace-line fork, just expressed as layout instead of
+   motion. Title/tag are always visible (not hover-gated) since most
+   visitors land on mobile and hover-only content never reaches them. */
+.project-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1.5rem, 5vw, 4rem) clamp(5rem, 11vh, 8rem);
+}
+/* Three quiet clusters — independent work, day job, clubs & freelance —
+   instead of one flat pile of squares. Same tile markup throughout; only
+   the grouping and a small label above each cluster changes. */
+.project-group + .project-group { margin-top: clamp(2rem, 5vw, 3rem); }
+.project-group__label {
+  display: block;
+  color: var(--text-soft);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  margin-bottom: 0.9rem;
+}
+.project-group__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+.project-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-tile:hover,
+.project-tile:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px -14px color-mix(in srgb, var(--accent) 50%, transparent);
+}
+.project-tile--featured { grid-column: span 2; aspect-ratio: 2 / 1; }
+@media (max-width: 640px) {
+  .project-tile--featured { grid-column: span 1; aspect-ratio: 1 / 1; }
+}
+
+.project-tile__media { position: absolute; inset: 0; background: var(--surface); }
+.project-tile__media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.project-tile:hover .project-tile__media img { transform: scale(1.04); }
+/* No photo yet — a quiet textured surface, never a flat gray void. */
+.project-tile__media--empty {
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(circle at 28% 26%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%),
+    var(--surface);
+}
+.project-tile__mark { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--muted-accent); opacity: 0.55; }
+
+/* The scrim always trends dark regardless of theme, so title text stays a
+   fixed light tone for reliable contrast over either a photo or the
+   textured placeholder — same reasoning a photo-grid portfolio would use. */
+.project-tile__scrim {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 1.1rem 1.2rem 1rem;
+  background: linear-gradient(to top, color-mix(in srgb, var(--p-ink) 82%, transparent) 0%, transparent 100%);
+}
+.project-tile__eyebrow {
+  display: block;
+  color: var(--p-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.35rem;
+}
+.project-tile__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--p-lightest);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  line-height: 1.12;
+}
+.project-tile--featured .project-tile__title { font-size: clamp(1.4rem, 3.2vw, 2.1rem); }
+
+/* --------------------------------------------------- scroll-anim placeholder
+   For a project page that doesn't have a real 3D/scroll moment wired up
+   yet — a clean, on-brand slot rather than an empty gap, so the page reads
+   as "in progress" on purpose rather than unfinished by accident. */
+.viewer-placeholder {
+  position: relative;
+  max-width: 56em;
+  aspect-ratio: 16 / 9;
+  margin-top: 0.5rem;
+  background: var(--surface);
+  border: 1px dashed var(--surface-line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+.viewer-placeholder__sub { opacity: 0.7; letter-spacing: 0.1em; }
 
 /* -------------------------------------------------------- featured / 3D */
 
@@ -610,5 +817,9 @@ html.js.no-motion .reveal { opacity: 1; }
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
   }
 }

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Parrot — OA-Tech</title>
+  <meta name="description" content="Project Parrot: a robotic bird built in phases across a full degree — walking, jumping, ornithopter flight, and vision. An OA-Tech long-game research vehicle by Jonathan Olvera." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23afafe7'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23afafe7' stroke-width='2.5'/%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('oa-theme'); } catch (e) {}
+      var theme = saved
+        || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('no-motion');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body data-page="parrot">
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!--#include nav-->
+
+  <div class="trace-layer" aria-hidden="true">
+    <svg id="trace-svg"></svg>
+  </div>
+
+  <main id="content">
+
+    <section class="project" id="parrot" style="--trace-x: var(--rail-b); padding-top: 8rem;">
+      <span class="trace-point" data-trace="via"></span>
+      <span class="via-marker" aria-hidden="true"></span>
+      <header class="project__head">
+        <p class="eyebrow mono reveal">PHASE&nbsp;1 OF 4 &middot; 2026&ndash;2029 &middot; ROBOTICS / BIOMIMICRY</p>
+        <h2 class="project__title reveal">Project Parrot</h2>
+        <p class="orgs reveal">
+          <span class="org-chip mono">OA-TECH &middot; THE LONG GAME</span>
+        </p>
+      </header>
+
+      <div class="project__body">
+        <p class="reveal">
+          A robotic bird, built in phases across my entire degree. Not a drone
+          with a costume &mdash; a machine that walks, then jumps, then flies the
+          way a bird does, because biomimicry is the hardest version of every
+          engineering problem at once: actuation, balance, weight, power, control.
+        </p>
+        <p class="reveal">
+          Phase one is legs. Walking is already an honest fight &mdash; then jumping
+          with enough force to self-propel, then ornithopter flight modeled in
+          <span class="mono">Isaac Sim</span> before any feather touches
+          hardware, and finally a vision and navigation brain. The target isn&rsquo;t
+          completion by graduation; it&rsquo;s meaningful, documented progress. This
+          page is the documentation.
+        </p>
+
+        <figure class="media reveal">
+          <div class="media__ph" role="img" aria-label="Image slot: Parrot leg mechanism CAD">
+            <span class="media__note mono">IMAGE SLOT &mdash; PHASE 1 LEG MECHANISM, CAD</span>
+          </div>
+          <figcaption class="mono">FIG. PT-01 &middot; WALK BEFORE YOU FLY, LITERALLY</figcaption>
+        </figure>
+
+        <ul class="vias reveal">
+          <li>Phase 1 &mdash; legs &amp; walking <span class="mono">(NOW)</span></li>
+          <li>Phase 2 &mdash; jumping: self-propulsion + balance in motion</li>
+          <li>Phase 3 &mdash; ornithopter flight, modeled first in <span class="mono">ISAAC SIM</span></li>
+          <li>Phase 4 &mdash; onboard / offboard vision &amp; navigation</li>
+        </ul>
+
+        <div class="viewer-placeholder reveal">
+          LEG MECHANISM WALKTHROUGH &mdash; SCROLL ANIMATION IN PROGRESS
+          <span class="viewer-placeholder__sub">(phase 1 CAD/kinematics &mdash; coming once the model is ready to convert)</span>
+        </div>
+      </div>
+
+      <a class="lineage reveal" href="./earlier.html">
+        <span>Every project here stands on smaller, stranger ones. The archive
+        keeps those too.</span>
+        <span class="lineage__next mono">NEXT &middot; EARLIER WORK &rarr;</span>
+      </a>
+      <span class="trace-point trace-point--exit" data-trace="exit"></span>
+    </section>
+
+  </main>
+
+  <!--#include foot-->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

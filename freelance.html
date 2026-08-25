@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance — OA-Tech</title>
+  <meta name="description" content="Freelance PCB design, embedded firmware, and web work from Jonathan Olvera / OA-Tech." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23afafe7'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23afafe7' stroke-width='2.5'/%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('oa-theme'); } catch (e) {}
+      var theme = saved
+        || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('no-motion');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body data-page="freelance">
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!--#include nav-->
+
+  <div class="trace-layer" aria-hidden="true">
+    <svg id="trace-svg"></svg>
+  </div>
+
+  <main id="content">
+
+    <section class="freelance" id="freelance" style="padding-top: 8rem;">
+      <span class="trace-point" data-trace="via"></span>
+      <span class="via-marker" aria-hidden="true"></span>
+
+      <p class="eyebrow mono reveal">FREELANCE &middot; AVAILABLE</p>
+      <h2 class="freelance__title reveal">Need something built?</h2>
+
+      <div class="project__body">
+        <p class="reveal">
+          I take on freelance work where my bench and my day job have already made me
+          useful. Small scope, honest quotes, documented hand-off &mdash; the same
+          standard as everything above.
+        </p>
+        <ul class="vias reveal">
+          <li>PCB design, layout, and design-for-manufacturing review</li>
+          <li>Embedded firmware &mdash; <span class="mono">ESP32 / STM32 / FreeRTOS</span></li>
+          <li>Websites like this one &mdash; designed and built by hand</li>
+        </ul>
+        <p class="freelance__cta reveal"><a class="mono cta-link" href="mailto:jonnyolv102306@gmail.com?subject=Freelance%20inquiry%20%E2%80%94%20OA-Tech">START A CONVERSATION &rarr;</a></p>
+      </div>
+
+      <span class="trace-point trace-point--exit" data-trace="exit"></span>
+    </section>
+
+    <section class="outro" id="contact">
+      <span class="trace-point" data-trace="outro"></span>
+
+      <p class="eyebrow mono reveal">END OF TRACE &middot; MORE ON THE BENCH</p>
+      <h2 class="outro__title reveal">The archive is live.<br />The work isn&rsquo;t done.</h2>
+      <p class="outro__body reveal">ClearNote is in bring-up, the bird is learning to stand, and OA-Tech is one maker&rsquo;s practice growing into a firm. If any of this is the kind of work you need &mdash; or you just want to talk shop:</p>
+      <p class="outro__contact reveal"><a class="mono" href="mailto:jonnyolv102306@gmail.com">jonnyolv102306@gmail.com</a></p>
+    </section>
+
+  </main>
+
+  <!--#include foot-->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

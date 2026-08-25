@@ -1,11 +1,10 @@
 name: Deploy to GitHub Pages
 
-# Site is intentionally unpublished for now. Deploys are manual-only:
-# GitHub → Actions → "Deploy to GitHub Pages" → Run workflow.
-# To restore deploy-on-push, put the push trigger back:
-#   push:
-#     branches: [main]
+# Live: every push to main redeploys. workflow_dispatch stays available for
+# manual re-runs (e.g. re-triggering a deploy with no code change).
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

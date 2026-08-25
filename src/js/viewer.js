@@ -17,8 +17,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MODEL_URL = null;
-
 // The five palette colors — the model is a design element, not a fake
 // photograph, so it renders in the site's own ink.
 const P = {
@@ -30,10 +28,10 @@ const P = {
 };
 
 const CALLOUTS = [
-  { key: 'panel',   range: [0.30, 0.52] },
-  { key: 'board',   range: [0.44, 0.68] },
-  { key: 'battery', range: [0.56, 0.80] },
-  { key: 'back',    range: [0.70, 0.96] },
+  { key: 'panel',   range: [0.40, 0.50] },
+  { key: 'board',   range: [0.50, 0.62] },
+  { key: 'battery', range: [0.62, 0.74] },
+  { key: 'back',    range: [0.74, 0.82] },
 ];
 
 const smooth = (t) => {
@@ -42,7 +40,57 @@ const smooth = (t) => {
 };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-export async function initViewer({ stage, canvas, fallback, reduced }) {
+// Per-project choreography. Each project's board is designed differently, so
+// each gets its own scroll-progress → camera/explode mapping instead of one
+// shared arc. `scrollLength` sets how much pinned scroll the sequence gets —
+// more for ClearNote since it has three distinct beats to land.
+const PROFILES = {
+  // ClearNote: the populated board opens (components lift off), turns a full
+  // 360° while apart so every layer is visible, then closes back down.
+  clearnote: {
+    scrollLength: '+=320%',
+    camera(p) {
+      let azimuth, polar, radius;
+      if (p < 0.40) {
+        // Arrive assembled, settle into the orbit the spin will start from.
+        const t = smooth(p / 0.40);
+        azimuth = -0.6;
+        polar = lerp(1.05, 0.85, t);
+        radius = lerp(10.8, 9.8, t);
+      } else if (p < 0.82) {
+        // One full turn while the stack is open.
+        const t = (p - 0.40) / 0.42;
+        azimuth = -0.6 + t * Math.PI * 2;
+        polar = 0.85;
+        radius = 9.8;
+      } else {
+        // Settle to a resting 3/4 view as it closes.
+        const t = smooth((p - 0.82) / 0.18);
+        azimuth = lerp(-0.6, 0.5, t);
+        polar = lerp(0.85, 1.0, t);
+        radius = lerp(9.8, 10.6, t);
+      }
+      return { azimuth, polar, radius };
+    },
+    explode(p) {
+      if (p < 0.40) return smooth(p / 0.40);       // open
+      if (p < 0.82) return 1;                       // hold open through the spin
+      return 1 - smooth((p - 0.82) / 0.18);          // close
+    },
+  },
+  // Gig-E: no case to open, no separate layers worth exploding apart — just
+  // one clean, continuous 360° turn of the assembled board.
+  gige: {
+    scrollLength: '+=200%',
+    camera(p) {
+      return { azimuth: -0.6 + p * Math.PI * 2, polar: 0.92, radius: 10.2 };
+    },
+    explode() { return 0; },
+  },
+};
+
+export async function initViewer({ stage, canvas, fallback, reduced, modelUrl, anim }) {
+  const profile = PROFILES[anim] || PROFILES.gige;
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -189,24 +237,45 @@ export async function initViewer({ stage, canvas, fallback, reduced }) {
     root.position.sub(center.multiplyScalar(scale));
     assembly.add(root);
 
-    // Top-level children explode away from the assembly center.
+    // Raw ECAD exports carry no material info — recolor in the site's own
+    // ink instead of leaving obj2gltf's default gray.
+    const boardMat = mat(P.ink, { roughness: 0.55 });
+    const partsMat = mat(P.mid, { roughness: 0.4, metalness: 0.15 });
+
+    // Top-level children explode away from the assembly center. The
+    // conversion pipeline (scripts/step-to-obj.py) always emits a "board"
+    // node (stays put) and a "components" node (lifts off to reveal the
+    // bare board) for raw ECAD STEP exports — special-case those two so the
+    // board doesn't drift with everything else. Anything else falls back to
+    // a generic centroid-direction explode.
     root.children.forEach((child) => {
-      const cBox = new THREE.Box3().setFromObject(child);
-      const cCenter = cBox.getCenter(new THREE.Vector3());
-      const dir = cCenter.lengthSq() > 1e-6
-        ? cCenter.normalize()
-        : new THREE.Vector3(0, 1, 0);
       child.userData.basePos = child.position.clone();
-      child.userData.explode = dir.multiplyScalar(1.1);
+      const name = child.name.toLowerCase();
+      if (name === 'board') {
+        child.userData.explode = new THREE.Vector3(0, 0, 0);
+        if (child.isMesh) child.material = boardMat;
+        else child.traverse((n) => { if (n.isMesh) n.material = boardMat; });
+      } else if (name === 'components') {
+        child.userData.explode = new THREE.Vector3(0, 1.15, 0);
+        if (child.isMesh) child.material = partsMat;
+        else child.traverse((n) => { if (n.isMesh) n.material = partsMat; });
+      } else {
+        const cBox = new THREE.Box3().setFromObject(child);
+        const cCenter = cBox.getCenter(new THREE.Vector3());
+        const dir = cCenter.lengthSq() > 1e-6
+          ? cCenter.normalize()
+          : new THREE.Vector3(0, 1, 0);
+        child.userData.explode = dir.multiplyScalar(1.1);
+      }
       parts.push(child);
-      const match = CALLOUTS.find((c) => child.name.toLowerCase().includes(c.key));
+      const match = CALLOUTS.find((c) => name.includes(c.key));
       if (match) addAnchor(match.key, child, 0.3, 0.15, 0.3);
     });
   }
 
-  if (MODEL_URL) {
+  if (modelUrl) {
     try {
-      await buildFromGLB(MODEL_URL);
+      await buildFromGLB(modelUrl);
     } catch (err) {
       console.warn('[viewer] GLB failed to load, using procedural assembly:', err);
       buildProceduralAssembly();
@@ -235,10 +304,10 @@ export async function initViewer({ stage, canvas, fallback, reduced }) {
   function render() {
     const p = state.progress;
 
-    // Camera orbit — one slow, deliberate arc across the whole moment.
-    const azimuth = lerp(-0.95, 0.85, p);
-    const polar = lerp(1.15, 0.8, p);
-    let radius = lerp(11.4, 9.6, smooth(p));
+    // Camera orbit — choreography comes from this project's profile.
+    const cam = profile.camera(p);
+    const { azimuth, polar } = cam;
+    let { radius } = cam;
     // On narrow screens, pull back just enough that the device's width
     // (~2.9 half-units with margin) fits the horizontal field of view.
     const halfFov = Math.tan((camera.fov * Math.PI) / 360);
@@ -250,8 +319,8 @@ export async function initViewer({ stage, canvas, fallback, reduced }) {
     );
     camera.lookAt(target);
 
-    // Explosion — starts after the visitor has seen it whole.
-    const explode = smooth((p - 0.18) / 0.5);
+    // Explosion — how far apart, driven by this project's profile.
+    const explode = profile.explode(p);
     parts.forEach((part) => {
       part.position
         .copy(part.userData.basePos)
@@ -310,7 +379,7 @@ export async function initViewer({ stage, canvas, fallback, reduced }) {
     scrollTrigger: {
       trigger: stage,
       start: 'top top',
-      end: '+=260%',
+      end: profile.scrollLength,
       pin: true,
       scrub: 0.8,
       anticipatePin: 1,

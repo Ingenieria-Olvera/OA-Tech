@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — OA-Tech</title>
+  <meta name="description" content="Jonathan Olvera — electrical and computer engineering student, production engineer, and maker. The person behind OA-Tech." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23afafe7'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23afafe7' stroke-width='2.5'/%3E%3C/svg%3E" />
+
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('oa-theme'); } catch (e) {}
+      var theme = saved
+        || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.classList.add('js');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('no-motion');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body data-page="about">
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <!--#include nav-->
+
+  <div class="trace-layer" aria-hidden="true">
+    <svg id="trace-svg"></svg>
+  </div>
+
+  <main id="content">
+
+    <section class="about" id="about" style="padding-top: 8rem;">
+      <span class="trace-point" data-trace="via"></span>
+      <span class="via-marker" aria-hidden="true"></span>
+
+      <p class="eyebrow mono reveal">ABOUT ME</p>
+      <h2 class="about__title reveal">I love bringing<br />things to life.</h2>
+
+      <div class="about__body">
+        <p class="reveal">
+          That line has been in my GitHub bio since freshman year, and it&rsquo;s still
+          the most accurate spec sheet I have. I&rsquo;m an electrical and computer
+          engineering student at UMass Amherst. Days, I&rsquo;m on the production floor
+          at CircuitHub keeping the machines that build electronics honest. Nights,
+          I&rsquo;m at my own bench &mdash; which is exactly why this site has a day
+          mode and a night mode.
+        </p>
+        <p class="reveal">
+          I don&rsquo;t stay in my lane, on purpose. The notepad project is electrical
+          and firmware; the bird is mechanical and control theory; the factory work is
+          industrial systems; the club work is protocols. The lane is the passion, not
+          the discipline. When the work is done I play guitar and piano, badly on
+          purpose, because not everything has to ship.
+        </p>
+      </div>
+
+      <a class="lineage reveal" href="./freelance.html">
+        <span>That&rsquo;s the person. Here&rsquo;s how to work with me.</span>
+        <span class="lineage__next mono">NEXT &middot; FREELANCE &rarr;</span>
+      </a>
+      <span class="trace-point trace-point--exit" data-trace="exit"></span>
+    </section>
+
+  </main>
+
+  <!--#include foot-->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

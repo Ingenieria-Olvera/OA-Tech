@@ -18,8 +18,12 @@ const TAIL = 140;      // how far the trace continues past the last anchor
 
 export function initTrace(reduced) {
   const svg = document.getElementById('trace-svg');
+  // The grid landing page has no trace layer at all — nothing to thread
+  // between square tiles, so this is a deliberate no-op there, not a bug.
+  if (!svg) return;
   const layer = svg.closest('.trace-layer');
   const anchors = [...document.querySelectorAll('.trace-point')];
+  if (anchors.length === 0) return;
   const vias = [...document.querySelectorAll('.via-marker')].map((el) => ({
     el,
     y: 0,
@@ -111,11 +115,13 @@ export function initTrace(reduced) {
     svg.appendChild(pad(pts[0].x, pts[0].y, 5));
     svg.appendChild(pad(last.x, endY, 5));
 
-    // The featured fork: a short 45° branch off the ClearNote via, drawn once
-    // when that section arrives. The one deliberate rhythm break besides the
-    // 3D moment itself.
-    const featured = document.querySelector('#clearnote .trace-point');
-    if (featured) {
+    // The featured fork: a short 45° branch off each featured project's via,
+    // drawn once when that section arrives. The one deliberate rhythm break
+    // besides the 3D moment itself — every page with a real 3D viewer gets
+    // one, not just ClearNote.
+    document.querySelectorAll('.project--featured').forEach((section) => {
+      const featured = section.querySelector('.trace-point');
+      if (!featured) return;
       const p = docPos(featured);
       const fork = document.createElementNS(SVG_NS, 'path');
       fork.setAttribute('class', 'trace-fork');
@@ -129,13 +135,13 @@ export function initTrace(reduced) {
       fork.style.strokeDashoffset = reduced ? '0' : `${len}`;
       if (!reduced) {
         ScrollTrigger.create({
-          trigger: '#clearnote',
+          trigger: section,
           start: 'top 65%',
           once: true,
           onEnter: () => { fork.style.strokeDashoffset = '0'; },
         });
       }
-    }
+    });
 
     // Cache via y-positions for the pass-by check.
     vias.forEach((v) => { v.y = docPos(v.el).y + v.el.offsetHeight / 2; });
