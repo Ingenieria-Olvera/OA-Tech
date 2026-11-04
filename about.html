@@ -1,108 +1,122 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
+<!DOCTYPE html>
+<html>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — OA-Tech</title>
-  <meta name="description" content="Jonathan Olvera — electrical and computer engineering student, production engineer, and maker. The person behind OA-Tech." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='7' fill='%23afafe7'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23afafe7' stroke-width='2.5'/%3E%3C/svg%3E" />
-
-  <script>
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem('oa-theme'); } catch (e) {}
-      var theme = saved
-        || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', theme);
-      document.documentElement.classList.add('js');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('no-motion');
-      }
-    })();
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Space+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-
-  <script type="module" crossorigin src="./assets/main-yTwBts8T.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-C6Y7tj2j.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
 </head>
-<body data-page="about">
+<body>
+<x-dc>
+<helmet>
+<title>About &mdash; OA&middot;Tech</title>
+<meta name="description" content="Jonathan Olvera-Aguilera — electrical and computer engineering at UMass Amherst, production engineering at CircuitHub.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/styles.css">
+<script src="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/_ds_bundle.js"></script>
+<script src="viewer.js"></script>
+<style>
+html{scroll-behavior:smooth}
+html{height:100%;overflow:hidden}
+body{margin:0;height:100%;overflow-y:auto;overflow-x:hidden;background:var(--color-bg);color:var(--color-text);font-family:"Lora",Georgia,serif;-webkit-font-smoothing:antialiased}
+#dc-root,.sc-host{height:auto;min-height:100%}
+a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
+::selection{background:var(--color-accent-200)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.nv:hover{color:var(--color-accent)}
+</style>
+</helmet>
 
-  <a class="skip-link" href="#content">Skip to content</a>
+<header style="position:sticky;top:0;z-index:30;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:18px clamp(20px,5vw,64px);background:color-mix(in srgb, var(--color-bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-divider)">
+<a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--color-text)">OA&middot;Tech</a>
+<nav style="display:flex;gap:clamp(18px,3vw,34px);font-size:11px;letter-spacing:.18em;text-transform:uppercase">
+<a class="nv" href="index.html#works" style="text-decoration:none;color:var(--color-text);transition:color .3s">Works</a>
+<a class="nv" href="about.html" style="text-decoration:none;color:var(--color-accent-700);transition:color .3s">About</a>
+<a class="nv" href="freelance.html" style="text-decoration:none;color:var(--color-text);transition:color .3s">Freelance</a>
+<a class="nv" href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text);transition:color .3s">R&eacute;sum&eacute;</a>
+</nav>
+</header>
 
-    <header class="site-head">
-    <a class="site-head__mark mono" href="./index.html">OA-TECH</a>
-    <nav class="site-nav mono" aria-label="Site">
-      <a href="./about.html" data-nav="about">ABOUT</a>
-      <a href="./freelance.html" data-nav="freelance">FREELANCE</a>
-    </nav>
-    <button id="theme-toggle" class="theme-toggle mono" type="button" aria-live="polite">
-      <!-- LED schematic symbol: anode wire, die (triangle), cathode bar, emission rays -->
-      <svg class="led" viewBox="0 0 26 22" aria-hidden="true">
-        <line class="led__wire" x1="0" y1="13" x2="5" y2="13" />
-        <polygon class="led__die" points="5,7 5,19 16,13" />
-        <line class="led__bar" x1="16" y1="7" x2="16" y2="19" />
-        <line class="led__wire" x1="16" y1="13" x2="26" y2="13" />
-        <g class="led__rays">
-          <line x1="12" y1="5.5" x2="16" y2="1.5" />
-          <polyline points="13.4,1.5 16,1.5 16,4.1" />
-          <line x1="17" y1="7.5" x2="21" y2="3.5" />
-          <polyline points="18.4,3.5 21,3.5 21,6.1" />
-        </g>
-      </svg>
-      <span class="theme-toggle__label">DAY&nbsp;WORK</span>
-    </button>
-  </header>
+<section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));border-bottom:1px solid var(--color-divider)">
+<div style="padding:clamp(64px,10vw,110px) clamp(20px,5vw,56px);display:flex;flex-direction:column;justify-content:center">
+<p class="rv" data-reveal style="margin:0 0 26px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">Jonathan Olvera-Aguilera &middot; Amherst, Massachusetts</p>
+<h1 class="rv" data-reveal style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(44px,7vw,80px);line-height:.98;letter-spacing:-.024em">I love bringing<br><em style="font-weight:300;color:var(--color-accent-700)">things to life.</em></h1>
+<div class="rv" data-reveal style="width:64px;height:1px;background:var(--color-accent);margin:36px 0 30px"></div>
+<p class="rv" data-reveal style="margin:0 0 20px;max-width:46ch;font-size:15.5px;line-height:1.8;text-align:justify;hyphens:auto">An electrical engineering student who spends days on a real production floor and nights on his own bench. OA&#8209;Tech is the archive of everything I build, and the firm I am building it into.</p>
+<p class="rv" data-reveal style="margin:0;max-width:46ch;font-size:15.5px;line-height:1.8;text-align:justify;hyphens:auto">The work does not sort neatly into electrical, mechanical, or software, and I have stopped trying to make it. The lane is the passion, not the discipline. What holds it together is a habit: build the thing, document it honestly, and say plainly what is still missing.</p>
+</div>
+<div style="position:relative;border-left:1px solid var(--color-divider);background:var(--color-neutral-100);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:min(70vh,620px);padding:clamp(28px,5vw,56px)">
+<img src="images/clearnote-top.png" alt="ClearNote rev B rigid-flex board, rendered" style="width:min(100%,520px);box-shadow:var(--shadow-lg)">
+<div style="position:absolute;left:clamp(20px,4vw,34px);bottom:28px;right:clamp(20px,4vw,34px);display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'"><span>ClearNote &middot; Rev B</span><span>Rigid&#8209;flex &middot; ESP32&#8209;S3</span></div>
+</div>
+</section>
 
+<section style="padding:clamp(56px,8vw,86px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(28px,4vw,48px);border-bottom:1px solid var(--color-divider)">
+<div>
+<div class="rv" data-reveal style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:14px">Study</div>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8">B.S. Electrical Engineering, expected 2029<br>University of Massachusetts Amherst</p>
+</div>
+<div>
+<div class="rv" data-reveal style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:14px">Work</div>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8">Production Operator<br>CircuitHub, 2025&ndash;present</p>
+</div>
+<div>
+<div class="rv" data-reveal style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:14px">Robotics</div>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8">Electrical Engineering Co&#8209;Lead<br>UMass Robotics, 2025&ndash;present</p>
+</div>
+<div>
+<div class="rv" data-reveal style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:14px">Bench</div>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8">PCB design and layout, embedded firmware, mechanism design, and the occasional website</p>
+</div>
+<div>
+<div class="rv" data-reveal style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:14px">Reach</div>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8"><a href="mailto:jonnyolv102306@gmail.com">jonnyolv102306@gmail.com</a><br>Amherst, Massachusetts</p>
+</div>
+</section>
 
-  <div class="trace-layer" aria-hidden="true">
-    <svg id="trace-svg"></svg>
-  </div>
+<section style="padding:clamp(64px,10vw,90px) clamp(20px,5vw,56px);text-align:center;border-bottom:1px solid var(--color-divider)">
+<p class="rv" data-reveal style="margin:0 auto;max-width:46ch;font-size:clamp(20px,3vw,28px);line-height:1.5;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300">Build the thing, document it honestly, and say plainly what is still missing.</p>
+</section>
 
-  <main id="content">
+<section style="padding:clamp(56px,8vw,80px) clamp(20px,5vw,56px);text-align:center">
+<p class="rv" data-reveal style="margin:0 0 18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent-700)">Freelance &middot; Available</p>
+<h2 class="rv" data-reveal style="margin:0 0 24px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(36px,6vw,56px);line-height:1;letter-spacing:-.02em">Need something built?</h2>
+<a class="btn btn-primary rv" data-reveal href="freelance.html" style="letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding:14px 26px">See what I take on &rarr;</a>
+</section>
 
-    <section class="about" id="about" style="padding-top: 8rem;">
-      <span class="trace-point" data-trace="via"></span>
-      <span class="via-marker" aria-hidden="true"></span>
+<footer style="border-top:1px solid var(--color-divider);padding:clamp(48px,7vw,72px) clamp(20px,5vw,56px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:36px;font-size:12.5px;line-height:1.9">
+<div>
+<div style="font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:12px">OA&middot;Tech</div>
+<div style="color:var(--color-neutral-600)">Jonathan Olvera-Aguilera<br>Amherst, Massachusetts</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Works</div>
+<a href="clearnote.html" style="text-decoration:none;color:var(--color-text)">ClearNote</a>
+<a href="gige.html" style="text-decoration:none;color:var(--color-text)">Mega&#8209;CAN</a>
+<a href="umr.html" style="text-decoration:none;color:var(--color-text)">UMass Robotics</a>
+<a href="actuator.html" style="text-decoration:none;color:var(--color-text)">Torque actuator</a>
+<a href="factory.html" style="text-decoration:none;color:var(--color-text)">The factory floor</a>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Elsewhere</div>
+<a href="about.html" style="text-decoration:none;color:var(--color-text)">About</a>
+<a href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">R&eacute;sum&eacute; (PDF)</a>
+<a href="https://github.com/Ingenieria-Olvera" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">GitHub</a>
+<a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">LinkedIn</a>
+<a href="freelance.html" style="text-decoration:none;color:var(--color-text)">Freelance</a>
+<a href="mailto:jonnyolv102306@gmail.com" style="text-decoration:none">jonnyolv102306@gmail.com</a>
+</div>
+<div style="color:var(--color-neutral-600);font-size:11px;line-height:1.8">Set in Cormorant Garamond and Lora. Built by hand.</div>
+</footer>
 
-      <p class="eyebrow mono reveal">ABOUT ME</p>
-      <h2 class="about__title reveal">I love bringing<br />things to life.</h2>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  componentDidMount() { this._t = [60, 400].map(ms => setTimeout(() => { if (window.OA) OA.reveals(); }, ms)); }
+  componentWillUnmount() { (this._t || []).forEach(clearTimeout); }
+}
 
-      <div class="about__body">
-        <p class="reveal">
-          That line has been in my GitHub bio since freshman year, and it&rsquo;s still
-          the most accurate spec sheet I have. I&rsquo;m an electrical and computer
-          engineering student at UMass Amherst. Days, I&rsquo;m on the production floor
-          at CircuitHub keeping the machines that build electronics honest. Nights,
-          I&rsquo;m at my own bench &mdash; which is exactly why this site has a day
-          mode and a night mode.
-        </p>
-        <p class="reveal">
-          I don&rsquo;t stay in my lane, on purpose. The notepad project is electrical
-          and firmware; the bird is mechanical and control theory; the factory work is
-          industrial systems; the club work is protocols. The lane is the passion, not
-          the discipline. When the work is done I play guitar and piano, badly on
-          purpose, because not everything has to ship.
-        </p>
-      </div>
-
-      <a class="lineage reveal" href="./freelance.html">
-        <span>That&rsquo;s the person. Here&rsquo;s how to work with me.</span>
-        <span class="lineage__next mono">NEXT &middot; FREELANCE &rarr;</span>
-      </a>
-      <span class="trace-point trace-point--exit" data-trace="exit"></span>
-    </section>
-
-  </main>
-
-    <footer class="site-foot mono">
-    OA-TECH &middot; JONATHAN OLVERA &middot; BUILT BY HAND &middot;
-    <a href="./index.html">HOME</a> &middot;
-    <a href="mailto:jonnyolv102306@gmail.com">EMAIL</a>
-  </footer>
-
-
+</script>
 </body>
 </html>
