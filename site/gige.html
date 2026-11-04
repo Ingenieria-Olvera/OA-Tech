@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Mega&#8209;CAN &mdash; OA&middot;Tech</title>
+<meta name="description" content="Mega-CAN: a 6-layer Gigabit Ethernet to CAN gateway for the UMass Robotics quadruped, and the Zephyr firmware that brings it up.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/styles.css">
+<script src="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/_ds_bundle.js"></script>
+<script src="viewer.js"></script>
+<style>
+html{scroll-behavior:smooth}
+html{height:100%;overflow:hidden}
+body{margin:0;height:100%;overflow-y:auto;overflow-x:hidden;background:var(--color-bg);color:var(--color-text);font-family:"Lora",Georgia,serif;-webkit-font-smoothing:antialiased}
+#dc-root,.sc-host{height:auto;min-height:100%}
+a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
+::selection{background:var(--color-accent-200)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.wl:hover .wl-t{color:var(--color-accent)}
+.nv:hover{color:var(--color-accent)}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:30;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:18px clamp(20px,5vw,64px);background:color-mix(in srgb, var(--color-bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-divider)">
+<a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--color-text)">OA&middot;Tech</a>
+<span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">Work 02 &middot; Mega&#8209;CAN</span>
+<nav style="display:flex;gap:clamp(18px,3vw,34px);font-size:11px;letter-spacing:.18em;text-transform:uppercase">
+<a class="nv" href="index.html#works" style="text-decoration:none;color:var(--color-text);transition:color .3s">Works</a>
+<a class="nv" href="about.html" style="text-decoration:none;color:var(--color-text);transition:color .3s">About</a>
+<a class="nv" href="freelance.html" style="text-decoration:none;color:var(--color-text);transition:color .3s">Freelance</a>
+<a class="nv" href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text);transition:color .3s">R&eacute;sum&eacute;</a>
+</nav>
+</header>
+
+<section style="padding:clamp(64px,10vw,96px) clamp(20px,5vw,56px) 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,5vw,64px);align-items:end;border-bottom:1px solid var(--color-divider)">
+<div>
+<p class="rv" data-reveal style="margin:0 0 22px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">2025&ndash;present &middot; UMass Robotics &middot; Board design / Firmware</p>
+<h1 class="rv" data-reveal style="margin:0 0 20px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,9vw,96px);line-height:.92;letter-spacing:-.028em">Mega&#8209;CAN<br><span style="font-size:.42em;letter-spacing:0;color:var(--color-neutral-700)">Gig&#8209;E <span style="color:var(--color-accent-700)">&harr;</span> CAN</span></h1>
+<p class="rv" data-reveal style="margin:0;max-width:52ch;font-size:clamp(15px,1.7vw,16px);line-height:1.8;text-align:justify;hyphens:auto">The gateway at the center of the quadruped. Gigabit Ethernet carries a firehose from the Jetson; CAN carries short, hard-deadline frames to the actuators. I co&#8209;designed the 6&#8209;layer board and now own its Zephyr firmware, its integration into the robot, and its move to CAN&nbsp;2.0B.</p>
+</div>
+<div class="rv" data-reveal style="display:grid;gap:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-feature-settings:'tnum';max-width:340px">
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Controller</span><span>PIC32CZ (U23)</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Uplink</span><span>KSZ9031 PHY &middot; RJ45</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Bus</span><span>6 &times; CAN 2.0B</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Stack&#8209;up</span><span>6&#8209;layer &middot; JLC 3313</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Impedance</span><span>90 / 100 / 120 &Omega;</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Rails</span><span>5V / 3V3 / 1V8</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Bodies</span><span>243</span></div>
+<span class="tag tag-outline" style="margin-top:14px;justify-self:start;letter-spacing:.14em">Fabricated &middot; bring&#8209;up in progress</span>
+</div>
+</section>
+
+<div id="ge-pin" style="position:relative;height:360vh;background:var(--color-neutral-100);border-bottom:1px solid var(--color-divider)">
+<div style="position:sticky;top:59px;height:calc(100vh - 59px);overflow:hidden">
+<div style="position:absolute;top:26px;left:clamp(20px,5vw,56px);right:clamp(20px,5vw,56px);display:flex;justify-content:space-between;gap:16px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">
+<span>Fig. GE&#8209;03 &middot; The board, turned and taken apart</span><span id="ge-phase" style="white-space:nowrap">Scroll</span>
+</div>
+<div style="position:absolute;left:clamp(20px,5vw,56px);right:clamp(20px,5vw,56px);top:52px;height:1px;background:var(--color-divider)"><div id="ge-bar" style="height:1px;width:0%;background:var(--color-accent)"></div></div>
+<div style="position:absolute;left:clamp(20px,5vw,56px);right:clamp(20px,5vw,56px);top:62px;display:flex;justify-content:space-between;gap:12px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-500);font-feature-settings:'tnum'">
+<span data-ph="0" style="transition:color .3s">I &mdash; Tilt</span><span data-ph="1" style="transition:color .3s">II &mdash; Turn 360&deg;</span><span data-ph="2" style="transition:color .3s">III &mdash; Separate</span>
+</div>
+
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+<div id="ge-wrap" style="position:relative;width:min(88vw,760px);height:min(74vh,680px)">
+<canvas id="ge-canvas" style="width:100%;height:100%;display:block"></canvas>
+<div id="ge-load" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-neutral-500);font-feature-settings:'tnum';pointer-events:none">Loading geometry</div>
+</div>
+</div>
+
+<div style="position:absolute;left:clamp(20px,5vw,56px);top:140px;width:min(250px,26vw);display:flex;flex-direction:column;gap:34px">
+<div data-gelabel="0" style="opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s">
+<div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
+<div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">A &mdash; Top side</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Six CAN headers along the top edge, the RJ45 magjack, two USB&#8209;C ports and the U23 controller.</div>
+</div>
+<div data-gelabel="1" style="opacity:0;transform:translateX(-14px);transition:opacity .5s,transform .5s">
+<div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
+<div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">B &mdash; Inner layers</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Where the differential pairs live: 90&nbsp;&Omega; USB, 100&nbsp;&Omega; Ethernet, 120&nbsp;&Omega; CAN, length&#8209;matched between the PHY and the MCU. Impedance control is the reason gigabit works at all here.</div>
+</div>
+</div>
+
+<div style="position:absolute;right:clamp(20px,5vw,56px);top:140px;width:min(250px,26vw);display:flex;flex-direction:column;gap:34px;text-align:right">
+<div data-gelabel="2" style="opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s">
+<div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
+<div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">C &mdash; Bottom side</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">U9 and the boxed regulator islands &mdash; 1V8 and 3V3 drawn as their own fenced blocks on the silkscreen.</div>
+</div>
+<div data-gelabel="3" style="opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s">
+<div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
+<div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">D &mdash; Stack&#8209;up</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Two populated faces around a quiet core. Every part on this drawing is a part that exists.</div>
+</div>
+</div>
+</div>
+</div>
+
+<section style="padding:clamp(56px,8vw,86px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);border-bottom:1px solid var(--color-divider)">
+<div>
+<h3 class="rv" data-reveal style="margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.4vw,32px)">Why a bridge at all</h3>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">The robotics stack wants one cable to the compute box and a deterministic bus out to the actuators. Gigabit Ethernet gives bandwidth and no timing guarantees; CAN gives timing guarantees and almost no bandwidth. The board sits between them and decides what deserves to cross.</p>
+</div>
+<div>
+<h3 class="rv" data-reveal style="margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.4vw,32px)">Where the documentation runs out</h3>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">Zephyr has no Ethernet driver for this microcontroller, so I ported Microchip&rsquo;s GMAC driver to the PIC32CZ and wrote the bring&#8209;up apps: a PHY probe first, then ping and UDP echo. Frame boundaries, priority, what to drop when the firehose outruns the bus &mdash; those are decisions, not defaults, and this project is a record of making them.</p>
+</div>
+</section>
+
+<section id="inspect" style="border-bottom:1px solid var(--color-divider);scroll-margin-top:60px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));min-height:min(78vh,720px)">
+<div id="gl-wrap" style="position:relative;background:var(--color-neutral-100);overflow:hidden;min-height:440px;flex:2 1 60%">
+<canvas id="gl-canvas" style="display:block;width:100%;height:100%;cursor:grab"></canvas>
+<div id="gl-loading" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-neutral-600)">Preparing the geometry</div>
+<div style="position:absolute;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum';pointer-events:none">
+<span style="white-space:nowrap">Fig. GE&#8209;04 &middot; Inspect</span><span id="gl-azi" style="white-space:nowrap">Drag to orbit</span>
+</div>
+</div>
+<div style="border-left:1px solid var(--color-divider);padding:clamp(28px,4vw,40px) clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:24px;max-width:420px">
+<div>
+<p style="margin:0 0 12px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-neutral-600)">Inspect</p>
+<h3 style="margin:0 0 12px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(28px,3.6vw,36px);line-height:1.05">Take it apart yourself</h3>
+<p style="margin:0;font-size:13.5px;line-height:1.7;color:var(--color-neutral-700);text-align:justify;hyphens:auto">The same export as the study above, but yours to turn. Drag to orbit, pull the slider, snap to a standard view.</p>
+</div>
+<div class="hr" style="margin:0"></div>
+<label style="display:flex;flex-direction:column;gap:10px">
+<span style="display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-feature-settings:'tnum'"><span>Separation</span><span id="gl-sepval" style="color:var(--color-neutral-600)">0%</span></span>
+<input id="gl-sep" type="range" min="0" max="100" value="0" style="width:100%;accent-color:var(--color-accent)">
+</label>
+<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase">
+<span>Turntable</span>
+<input id="gl-spin" type="checkbox" checked style="accent-color:var(--color-accent);width:16px;height:16px">
+</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn btn-secondary" data-view="top" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:9px 13px">Top</button>
+<button class="btn btn-secondary" data-view="iso" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:9px 13px">Iso</button>
+<button class="btn btn-secondary" data-view="bottom" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:9px 13px">Bottom</button>
+<button class="btn btn-secondary" data-view="edge" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:9px 13px">Edge</button>
+</div>
+<div class="hr" style="margin:0"></div>
+<div style="display:grid;gap:0;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-feature-settings:'tnum'">
+<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Geometry</span><span>GIGE.glb</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Bodies</span><span id="gl-parts">Loading</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Source</span><span>STEP &rarr; glTF</span></div>
+</div>
+<p style="margin:0;font-size:12px;line-height:1.65;color:var(--color-neutral-600);text-align:justify;hyphens:auto">Every designator is its own body, so separation lifts each component off the board along its own axis. The board itself is the fixed datum.</p>
+</div>
+</div>
+</section>
+
+<section style="padding:clamp(56px,8vw,70px) clamp(20px,5vw,56px) clamp(64px,9vw,86px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(28px,4vw,44px)">
+<figure class="rv" data-reveal style="margin:0">
+<img src="images/gige-top.png" alt="Mega-CAN board, top side" style="width:100%;box-shadow:var(--shadow-sm)">
+<figcaption style="display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'"><span>Fig. GE&#8209;01 &middot; Top</span><span>Headers, magjack, U23</span></figcaption>
+</figure>
+<figure class="rv" data-reveal style="margin:0">
+<img src="images/gige-bottom.png" alt="Mega-CAN board, bottom side" style="width:100%;box-shadow:var(--shadow-sm)">
+<figcaption style="display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'"><span>Fig. GE&#8209;02 &middot; Bottom</span><span>U9, regulator islands</span></figcaption>
+</figure>
+</section>
+
+<a class="wl rv" data-reveal href="umr.html" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:clamp(20px,4vw,40px);padding:clamp(40px,6vw,52px) clamp(20px,5vw,56px);border-top:1px solid var(--color-text);text-decoration:none;color:var(--color-text)">
+<span style="max-width:56ch;font-size:16px;line-height:1.7;font-style:italic">A gateway is only as good as the robot around it. Here is where it sits.</span>
+<span class="wl-t" style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,34px);white-space:nowrap;transition:color .3s">UMass Robotics &rarr;</span>
+</a>
+
+<footer style="border-top:1px solid var(--color-divider);padding:clamp(48px,7vw,72px) clamp(20px,5vw,56px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:36px;font-size:12.5px;line-height:1.9">
+<div>
+<div style="font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:12px">OA&middot;Tech</div>
+<div style="color:var(--color-neutral-600)">Jonathan Olvera-Aguilera<br>Amherst, Massachusetts</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Works</div>
+<a href="clearnote.html" style="text-decoration:none;color:var(--color-text)">ClearNote</a>
+<a href="gige.html" style="text-decoration:none;color:var(--color-text)">Mega&#8209;CAN</a>
+<a href="umr.html" style="text-decoration:none;color:var(--color-text)">UMass Robotics</a>
+<a href="actuator.html" style="text-decoration:none;color:var(--color-text)">Torque actuator</a>
+<a href="factory.html" style="text-decoration:none;color:var(--color-text)">The factory floor</a>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Elsewhere</div>
+<a href="about.html" style="text-decoration:none;color:var(--color-text)">About</a>
+<a href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">R&eacute;sum&eacute; (PDF)</a>
+<a href="https://github.com/Ingenieria-Olvera" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">GitHub</a>
+<a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">LinkedIn</a>
+<a href="freelance.html" style="text-decoration:none;color:var(--color-text)">Freelance</a>
+<a href="mailto:jonnyolv102306@gmail.com" style="text-decoration:none">jonnyolv102306@gmail.com</a>
+</div>
+<div style="color:var(--color-neutral-600);font-size:11px;line-height:1.8">243 bodies, exported from the STEP and rendered live. Nothing on this page is a photograph pretending to be a model.</div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  componentDidMount() { this._t = [60, 400, 1200].map(ms => setTimeout(() => this.wire(), ms)); }
+  componentWillUnmount() { (this._t || []).forEach(clearTimeout); }
+  wire() {
+    if (!window.OA) { this._t.push(setTimeout(() => this.wire(), 200)); return; }
+    OA.reveals();
+    OA.whenReady(() => { this.study(); this.inspect(); });
+  }
+  study() {
+    if (document._oaGe) return;
+    const stage = OA.stage({ canvas: 'ge-canvas', wrap: 'ge-wrap', loader: 'ge-load', url: 'models/gige.glb', span: 1.9 });
+    if (!stage) { setTimeout(() => this.study(), 250); return; }
+    document._oaGe = true;
+    const labels = [...document.querySelectorAll('[data-gelabel]')];
+    const phs = [...document.querySelectorAll('[data-ph]')];
+    const bar = document.getElementById('ge-bar');
+    const phase = document.getElementById('ge-phase');
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+    OA.pin('ge-pin', p => {
+      const tilt = ease(seg(p, 0, 0.22));
+      const turn = seg(p, 0.24, 0.72);
+      const sep = ease(seg(p, 0.74, 1));
+      stage.set({
+        rx: (62 - tilt * 48) * Math.PI / 180,
+        ry: -turn * 2 * Math.PI,
+        sep: sep,
+        dist: 4.5 + tilt * 0.25 + sep * 2.4
+      });
+      labels.forEach((el, i) => {
+        const on = p > 0.26 + i * 0.15;
+        el.style.opacity = on ? '1' : '0';
+        el.style.transform = on ? 'translateX(0)' : (i < 2 ? 'translateX(-14px)' : 'translateX(14px)');
+      });
+      const act = p < 0.24 ? 0 : p < 0.74 ? 1 : 2;
+      phs.forEach((el, i) => { el.style.color = i === act ? 'var(--color-accent-700)' : 'var(--color-neutral-500)'; });
+      if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+      if (phase) phase.textContent = p < 0.03 ? 'Scroll'
+        : act === 0 ? 'Standing it up'
+        : act === 1 ? Math.round(turn * 360) + '° of 360°'
+        : 'Separated — ' + Math.round(sep * 100) + '%';
+    });
+  }
+  inspect() {
+    if (!document.getElementById('gl-canvas')) { setTimeout(() => this.inspect(), 250); return; }
+    OA.inspect({
+      canvas: 'gl-canvas', wrap: 'gl-wrap', loader: 'gl-loading', url: 'models/gige.glb',
+      span: 1.9, slider: 'gl-sep', sliderValue: 'gl-sepval', spin: 'gl-spin',
+      azimuth: 'gl-azi', count: 'gl-parts'
+    });
+  }
+}
+
+</script>
+</body>
+</html>

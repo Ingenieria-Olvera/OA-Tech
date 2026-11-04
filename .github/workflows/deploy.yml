@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
 
-# Live: every push to main redeploys. workflow_dispatch stays available for
-# manual re-runs (e.g. re-triggering a deploy with no code change).
+# Every push to main publishes site/ as-is to the gh-pages branch.
+# The site is plain static HTML: no install, no build step.
+# Live at https://ingenieria-olvera.github.io/OA-Tech/
 on:
   push:
     branches: [main]
@@ -15,20 +16,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-deploy:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      # Publishes dist/ to the gh-pages branch. Creating that branch
-      # auto-enables GitHub Pages for the repository — no settings click
-      # required. Site: https://ingenieria-olvera.github.io/OA-Tech/
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
+          publish_dir: ./site

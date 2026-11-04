@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>ClearNote &mdash; OA&middot;Tech</title>
+<meta name="description" content="An E-Ink notepad on rigid-flex. Paper that remembers.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/styles.css">
+<script src="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/_ds_bundle.js"></script>
+<script src="viewer.js"></script>
+<style>
+html{scroll-behavior:smooth}
+html{height:100%;overflow:hidden}
+body{margin:0;height:100%;overflow-y:auto;overflow-x:hidden;background:var(--color-bg);color:var(--color-text);font-family:"Lora",Georgia,serif;-webkit-font-smoothing:antialiased}
+#dc-root,.sc-host{height:auto;min-height:100%}
+a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
+::selection{background:var(--color-accent-200)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.wl:hover .wl-t{color:var(--color-accent)}
+.nv:hover{color:var(--color-accent)}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:30;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:18px clamp(20px,5vw,64px);background:color-mix(in srgb, var(--color-bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-divider)">
+<a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--color-text)">OA&middot;Tech</a>
+<span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">Work 01 &middot; ClearNote</span>
+<nav style="display:flex;gap:clamp(18px,3vw,34px);font-size:11px;letter-spacing:.18em;text-transform:uppercase">
+<a class="nv" href="index.html#works" style="text-decoration:none;color:var(--color-text);transition:color .3s">Works</a>
+<a class="nv" href="about.html" style="text-decoration:none;color:var(--color-text);transition:color .3s">About</a>
+<a class="nv" href="freelance.html" style="text-decoration:none;color:var(--color-text);transition:color .3s">Freelance</a>
+<a class="nv" href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text);transition:color .3s">R&eacute;sum&eacute;</a>
+</nav>
+</header>
+
+<section style="padding:clamp(64px,10vw,96px) clamp(20px,5vw,56px) 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(32px,5vw,64px);align-items:end;border-bottom:1px solid var(--color-divider)">
+<div style="flex:2 1 480px">
+<p class="rv" data-reveal style="margin:0 0 22px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">Rev B &middot; 2024&ndash;present &middot; Rigid&#8209;flex PCB / Firmware</p>
+<h1 class="rv" data-reveal style="margin:0 0 20px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(52px,10vw,104px);line-height:.92;letter-spacing:-.028em">ClearNote</h1>
+<p class="rv" data-reveal style="margin:0;max-width:52ch;font-size:clamp(15px,1.7vw,16px);line-height:1.8;text-align:justify;hyphens:auto">A digital notepad built around E&#8209;Ink, for studying without a glowing rectangle begging for attention. One device, one job: paper that remembers. It is also my research vehicle &mdash; ClearNote investigates how firmware architecture and hardware design choices affect responsiveness and power efficiency in a low-power E&#8209;Ink system.</p>
+</div>
+<div class="rv" data-reveal style="display:grid;gap:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-feature-settings:'tnum';max-width:340px">
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Core</span><span>ESP32&#8209;S3</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Stack&#8209;up</span><span>4L rigid + 2L flex</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Passives</span><span>0402 / 0603</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Firmware</span><span>FreeRTOS</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Fabrication</span><span>Pending</span></div>
+<span class="tag tag-outline" style="margin-top:14px;justify-self:start;letter-spacing:.14em">Sponsor slot &mdash; open</span>
+</div>
+</section>
+
+<div id="cn-pin" style="position:relative;height:340vh;background:var(--color-neutral-100);border-bottom:1px solid var(--color-divider)">
+<div style="position:sticky;top:59px;height:calc(100vh - 59px);overflow:hidden">
+<div style="position:absolute;top:26px;left:clamp(20px,5vw,56px);right:clamp(20px,5vw,56px);display:flex;justify-content:space-between;gap:16px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">
+<span>Fig. CN&#8209;02 &middot; Exploded assembly &middot; ClearNote.glb</span><span id="cn-pct" style="white-space:nowrap">Scroll &mdash; the assembly opens</span>
+</div>
+<div style="position:absolute;left:clamp(20px,5vw,56px);right:clamp(20px,5vw,56px);top:52px;height:1px;background:var(--color-divider)"><div id="cn-bar" style="height:1px;width:0%;background:var(--color-accent)"></div></div>
+<div style="position:absolute;left:clamp(20px,5vw,56px);right:clamp(20px,5vw,56px);top:62px;display:flex;justify-content:space-between;gap:12px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-neutral-500);font-feature-settings:'tnum'">
+<span data-cnph="0" style="transition:color .3s">I &mdash; Turn 360&deg;</span><span data-cnph="1" style="transition:color .3s">II &mdash; Fold on the flex</span><span data-cnph="2" style="transition:color .3s">III &mdash; Extract</span>
+</div>
+
+<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+<div id="cn-wrap" style="position:relative;width:min(88vw,760px);height:min(74vh,680px)">
+<canvas id="cn-canvas" style="width:100%;height:100%;display:block"></canvas>
+<div id="cn-load" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-neutral-500);font-feature-settings:'tnum';pointer-events:none">Loading geometry</div>
+</div>
+</div>
+
+<div style="position:absolute;right:clamp(20px,5vw,56px);top:140px;width:min(290px,30vw);display:flex;flex-direction:column;gap:38px">
+<div data-cnlabel="0" style="opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s">
+<div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
+<div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">A &mdash; E&#8209;Ink panel</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Paper, but programmable. Slow by nature; the whole design is about refusing to accept that.</div>
+</div>
+<div data-cnlabel="1" style="opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s">
+<div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
+<div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">B &mdash; The flex bridge</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Panel and keyboard are one board. The flex is the hinge, so there is no connector to fail.</div>
+</div>
+<div data-cnlabel="2" style="opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s">
+<div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
+<div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">C &mdash; Power</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Budget targeted in weeks, not hours, and measured at bring&#8209;up. Deterministic FreeRTOS tasks keep the radio and the panel out of each other&rsquo;s way.</div>
+</div>
+<div data-cnlabel="3" style="opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s">
+<div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
+<div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">D &mdash; Case &amp; hinge</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Does not exist yet, and the drawing says so. Mechanical design comes after the board earns it.</div>
+</div>
+</div>
+</div>
+</div>
+
+<section style="padding:clamp(56px,8vw,86px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);border-bottom:1px solid var(--color-divider)">
+<div>
+<h3 class="rv" data-reveal style="margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.4vw,32px)">The problem, stated plainly</h3>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">E&#8209;Ink is slow and the ESP32&#8209;S3&rsquo;s shared buses bottleneck easily. The whole project is about refusing to accept that: a multi-layer rigid-flex architecture and a deterministic FreeRTOS firmware strategy, so latency is something I design, not something I get.</p>
+</div>
+<div>
+<h3 class="rv" data-reveal style="margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.4vw,32px)">Where it stands, honestly</h3>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">Rev B fixes what my mentor and I caught in review &mdash; a missing inductor, thin via stitching, a power-button circuit I was not proud of. A datasheet audit has caught more than twenty defects before fabrication, including a buck&#8209;boost feedback divider that would have overvolted the 3.3&nbsp;V rail. It orders after this semester&rsquo;s exams; bring-up follows: power-on, E&#8209;Ink boot, SD card, and the headphone-jack logic for audio studying.</p>
+</div>
+</section>
+
+<section style="padding:clamp(56px,8vw,70px) clamp(20px,5vw,56px) clamp(64px,9vw,86px)">
+<figure class="rv" data-reveal style="margin:0 auto;max-width:1100px">
+<img src="images/clearnote-top.png" alt="ClearNote rev B rigid-flex board, rendered from the Altium export" style="width:100%;box-shadow:var(--shadow-md)">
+<figcaption style="display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'"><span>Fig. CN&#8209;01 &middot; Rev B &middot; rigid&#8209;flex</span><span>Rendered from the Altium export</span></figcaption>
+</figure>
+</section>
+
+<a class="wl rv" data-reveal href="gige.html" style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:clamp(20px,4vw,40px);padding:clamp(40px,6vw,52px) clamp(20px,5vw,56px);border-top:1px solid var(--color-text);text-decoration:none;color:var(--color-text)">
+<span style="max-width:56ch;font-size:16px;line-height:1.7;font-style:italic">Protocols are a machine agreeing with itself. The next one had to agree with a network that was never asked.</span>
+<span class="wl-t" style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,34px);white-space:nowrap;transition:color .3s">Mega&#8209;CAN &rarr;</span>
+</a>
+
+<footer style="border-top:1px solid var(--color-divider);padding:clamp(48px,7vw,72px) clamp(20px,5vw,56px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:36px;font-size:12.5px;line-height:1.9">
+<div>
+<div style="font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:12px">OA&middot;Tech</div>
+<div style="color:var(--color-neutral-600)">Jonathan Olvera-Aguilera<br>Amherst, Massachusetts</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Works</div>
+<a href="clearnote.html" style="text-decoration:none;color:var(--color-text)">ClearNote</a>
+<a href="gige.html" style="text-decoration:none;color:var(--color-text)">Mega&#8209;CAN</a>
+<a href="umr.html" style="text-decoration:none;color:var(--color-text)">UMass Robotics</a>
+<a href="actuator.html" style="text-decoration:none;color:var(--color-text)">Torque actuator</a>
+<a href="factory.html" style="text-decoration:none;color:var(--color-text)">The factory floor</a>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Elsewhere</div>
+<a href="about.html" style="text-decoration:none;color:var(--color-text)">About</a>
+<a href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">R&eacute;sum&eacute; (PDF)</a>
+<a href="https://github.com/Ingenieria-Olvera" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">GitHub</a>
+<a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">LinkedIn</a>
+<a href="freelance.html" style="text-decoration:none;color:var(--color-text)">Freelance</a>
+<a href="mailto:jonnyolv102306@gmail.com" style="text-decoration:none">jonnyolv102306@gmail.com</a>
+</div>
+<div style="color:var(--color-neutral-600);font-size:11px;line-height:1.8">Geometry on this page is the real ClearNote export, folded on its own flex bridge in the browser.</div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  componentDidMount() { this._t = [60, 400, 1200].map(ms => setTimeout(() => this.wire(), ms)); }
+  componentWillUnmount() { (this._t || []).forEach(clearTimeout); }
+  wire() {
+    if (!window.OA) { this._t.push(setTimeout(() => this.wire(), 200)); return; }
+    OA.reveals();
+    OA.whenReady(() => this.study());
+  }
+  study() {
+    if (document._oaCn) return;
+    const stage = OA.stage({
+      canvas: 'cn-canvas', wrap: 'cn-wrap', loader: 'cn-load',
+      url: 'models/clearnote.glb', span: 2.0, fold: true, openAngle: Math.PI * 0.985
+    });
+    if (!stage) { setTimeout(() => this.study(), 250); return; }
+    document._oaCn = true;
+    const labels = [...document.querySelectorAll('[data-cnlabel]')];
+    const phs = [...document.querySelectorAll('[data-cnph]')];
+    const bar = document.getElementById('cn-bar');
+    const pct = document.getElementById('cn-pct');
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
+    OA.pin('cn-pin', p => {
+      const turn = seg(p, 0.02, 0.32);
+      const shut = ease(seg(p, 0.36, 0.54));
+      const back = ease(seg(p, 0.58, 0.72));
+      const fold = shut - back;
+      const sep = ease(seg(p, 0.74, 1));
+      stage.set({
+        rx: (54 - fold * 16) * Math.PI / 180,
+        ry: -turn * 2 * Math.PI,
+        open: fold,
+        sep: sep,
+        dist: 4.7 - fold * 0.6 + sep * 2.4
+      });
+      labels.forEach((el, i) => {
+        const on = p > 0.30 + i * 0.14;
+        el.style.opacity = on ? '1' : '0';
+        el.style.transform = on ? 'translateX(0)' : 'translateX(14px)';
+      });
+      const act = p < 0.36 ? 0 : p < 0.74 ? 1 : 2;
+      phs.forEach((el, i) => { el.style.color = i === act ? 'var(--color-accent-700)' : 'var(--color-neutral-500)'; });
+      if (bar) bar.style.width = (p * 100).toFixed(1) + '%';
+      if (pct) pct.textContent = p < 0.04 ? 'Scroll — the assembly opens'
+        : act === 0 ? Math.round(turn * 360) + '° of 360°'
+        : act === 1 ? (back > 0.02 ? 'Opening it back out' : 'Folding it shut') + ' — ' + Math.round(fold * 100) + '%'
+        : 'Extracted — ' + Math.round(sep * 100) + '%';
+    });
+  }
+}
+
+</script>
+</body>
+</html>

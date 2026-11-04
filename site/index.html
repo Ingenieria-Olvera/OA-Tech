@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>OA&middot;Tech &mdash; Jonathan Olvera-Aguilera</title>
+<meta name="description" content="One maker, endless fields. Robotics hardware by Jonathan Olvera-Aguilera: rigid-flex and controlled-impedance PCBs, embedded firmware, and the robots they run.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/styles.css">
+<script src="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/_ds_bundle.js"></script>
+<script src="viewer.js"></script>
+<style>
+html{scroll-behavior:smooth}
+html{height:100%;overflow:hidden}
+body{margin:0;height:100%;overflow-y:auto;overflow-x:hidden;background:var(--color-bg);color:var(--color-text);font-family:"Lora",Georgia,serif;-webkit-font-smoothing:antialiased}
+#dc-root,.sc-host{height:auto;min-height:100%}
+a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
+::selection{background:var(--color-accent-200)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+.wl:hover .wl-t{color:var(--color-accent)}
+.wl:hover .wl-a{opacity:1;transform:translateX(0)}
+.nv:hover{color:var(--color-accent)}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:30;display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:18px clamp(20px,5vw,64px);background:color-mix(in srgb, var(--color-bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-divider)">
+<a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--color-text)">OA&middot;Tech</a>
+<nav style="display:flex;gap:clamp(18px,3vw,34px);font-size:11px;letter-spacing:.18em;text-transform:uppercase">
+<a class="nv" href="#works" style="text-decoration:none;color:var(--color-accent-700);transition:color .3s">Works</a>
+<a class="nv" href="about.html" style="text-decoration:none;color:var(--color-text);transition:color .3s">About</a>
+<a class="nv" href="freelance.html" style="text-decoration:none;color:var(--color-text);transition:color .3s">Freelance</a>
+<a class="nv" href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text);transition:color .3s">R&eacute;sum&eacute;</a>
+</nav>
+</header>
+
+<section style="min-height:min(88vh,760px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:clamp(72px,12vh,120px) clamp(20px,5vw,64px);border-bottom:1px solid var(--color-divider);overflow:hidden">
+<div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+<div style="position:absolute;left:50%;top:50%;width:min(560px,84vw);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid var(--color-accent-200);border-radius:50%"></div>
+<div style="position:absolute;left:50%;top:50%;width:min(820px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid var(--color-accent-100);border-radius:50%"></div>
+</div>
+<p class="rv" data-reveal style="margin:0 0 30px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--color-neutral-600)">The workshop of Jonathan Olvera-Aguilera</p>
+<h1 class="rv" data-reveal style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(52px,10vw,120px);line-height:.9;letter-spacing:-.03em;position:relative">One maker,<br><em style="font-weight:300;color:var(--color-accent-700)">endless fields.</em></h1>
+<p class="rv" data-reveal style="margin:38px 0 0;max-width:52ch;font-size:clamp(14px,1.6vw,15.5px);line-height:1.8;color:var(--color-neutral-700)">Robotics hardware, mostly: boards, firmware, and the machines they move. Days on a production floor, nights on my own bench. The lane is the passion, not the discipline.</p>
+<a href="#works" class="rv" data-reveal style="margin-top:clamp(36px,7vh,64px);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--color-neutral-600);text-decoration:none">Scroll<span style="display:block;width:1px;height:34px;background:linear-gradient(var(--color-accent),transparent)"></span></a>
+</section>
+
+<div id="works" style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));scroll-margin-top:60px">
+
+<div style="position:sticky;top:59px;height:min(80vh,720px);border-right:1px solid var(--color-divider);background:var(--color-neutral-100);display:flex;align-items:center;justify-content:center;overflow:hidden">
+<div style="position:relative;width:74%;aspect-ratio:3/2">
+<div data-plate="0" style="position:absolute;inset:0;opacity:1;transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);display:flex;align-items:center;justify-content:center">
+<img src="images/clearnote-top.png" alt="ClearNote rev B rigid-flex board, top view" style="width:100%;box-shadow:var(--shadow-lg)">
+</div>
+<div data-plate="1" style="position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);display:flex;align-items:center;justify-content:center">
+<img src="images/gige-top.png" alt="Mega-CAN gateway board, top view" style="width:100%;box-shadow:var(--shadow-lg)">
+</div>
+<div data-plate="2" style="position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);display:flex;align-items:center;justify-content:center">
+<img src="images/umr-system.svg" alt="Rover electrical system: Jetson, Mega-CAN, CAN buses to actuators, sensors" style="width:100%;background:var(--color-surface);box-shadow:var(--shadow-lg)">
+</div>
+<div data-plate="3" style="position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);display:flex;align-items:center;justify-content:center">
+<img src="images/actuator.png" alt="Torque actuator assembly render" style="width:100%;box-shadow:var(--shadow-lg)">
+</div>
+<div data-plate="4" style="position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);border:6px solid var(--color-surface);outline:1px solid var(--color-divider);background:repeating-linear-gradient(135deg,var(--color-neutral-200) 0 2px,transparent 2px 11px);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px">
+<span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600)">Plate V &mdash; The CircuitHub line &middot; photograph pending</span>
+</div>
+<div id="b-cap" style="position:absolute;left:0;bottom:-30px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">Fig. 01 &middot; ClearNote rev B</div>
+</div>
+</div>
+
+<div>
+<div data-entry="0" style="padding:clamp(80px,14vh,150px) clamp(20px,5vw,56px);border-bottom:1px solid var(--color-divider)">
+<span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">01 &middot; Rigid&#8209;flex PCB / Firmware &middot; Rev B</span>
+<h2 style="margin:16px 0 18px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.02em">ClearNote</h2>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">A digital notepad built around E&#8209;Ink, for studying without a glowing rectangle begging for attention. One device, one job: paper that remembers.</p>
+<a href="clearnote.html" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--color-accent);padding-bottom:3px">Open the study &rarr;</a>
+</div>
+<div data-entry="1" style="padding:clamp(80px,14vh,150px) clamp(20px,5vw,56px);border-bottom:1px solid var(--color-divider)">
+<span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">02 &middot; Board design / Firmware &middot; UMass Robotics</span>
+<h2 style="margin:16px 0 18px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.02em">Mega&#8209;CAN</h2>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">The gateway at the center of the quadruped: one gigabit Ethernet link up to the Jetson, CAN buses out to the actuators. A 6&#8209;layer board I co&#8209;designed, and the Zephyr firmware that brings it up.</p>
+<a href="gige.html" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--color-accent);padding-bottom:3px">Open the study &rarr;</a>
+</div>
+<div data-entry="2" style="padding:clamp(80px,14vh,150px) clamp(20px,5vw,56px);border-bottom:1px solid var(--color-divider)">
+<span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">03 &middot; Electrical co&#8209;lead &middot; Three legged robots</span>
+<h2 style="margin:16px 0 18px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.02em">UMass Robotics</h2>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">Rover, Wobble, and ShoeMass: a quadruped, a biped that swaps its feet for wheels, and a biped built to test shoes. I run the electrical side across all three.</p>
+<a href="umr.html" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--color-accent);padding-bottom:3px">Open the study &rarr;</a>
+</div>
+<div data-entry="3" style="padding:clamp(80px,14vh,150px) clamp(20px,5vw,56px);border-bottom:1px solid var(--color-divider)">
+<span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">04 &middot; Mechanical design &middot; 2026</span>
+<h2 style="margin:16px 0 18px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.02em">Torque actuator</h2>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">A quasi&#8209;direct&#8209;drive joint for small legged robots: a 6:1 double&#8209;helical planetary stage, five revisions in CAD, and the math to go with it.</p>
+<a href="actuator.html" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--color-accent);padding-bottom:3px">Open the study &rarr;</a>
+</div>
+<div data-entry="4" style="padding:clamp(80px,14vh,150px) clamp(20px,5vw,56px)">
+<span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">05 &middot; Production operator &middot; 2025&ndash;present</span>
+<h2 style="margin:16px 0 18px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.02em">The factory floor</h2>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">I keep The Grid running: CircuitHub&rsquo;s factory&#8209;scale robot in Massachusetts that builds circuit boards on demand, one board, one route at a time.</p>
+<a href="factory.html" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--color-accent);padding-bottom:3px">Open the study &rarr;</a>
+</div>
+</div>
+</div>
+
+<section style="padding:clamp(64px,10vw,90px) clamp(20px,5vw,56px);border-top:1px solid var(--color-text);text-align:center">
+<p class="rv" data-reveal style="margin:0 0 18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent-700)">Freelance &middot; Available</p>
+<h2 class="rv" data-reveal style="margin:0 0 24px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,7vw,64px);line-height:1;letter-spacing:-.02em">Need something built?</h2>
+<p class="rv" data-reveal style="margin:0 auto 30px;max-width:54ch;font-size:15px;line-height:1.8;color:var(--color-neutral-700)">Small scope, honest quotes, documented hand-off &mdash; the same standard as everything above.</p>
+<a class="btn btn-primary rv" data-reveal href="freelance.html" style="letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding:14px 26px">Start a conversation &rarr;</a>
+</section>
+
+<footer style="border-top:1px solid var(--color-divider);padding:clamp(48px,7vw,72px) clamp(20px,5vw,56px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:36px;font-size:12.5px;line-height:1.9">
+<div>
+<div style="font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:12px">OA&middot;Tech</div>
+<div style="color:var(--color-neutral-600)">Jonathan Olvera-Aguilera<br>Amherst, Massachusetts</div>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Works</div>
+<a href="clearnote.html" style="text-decoration:none;color:var(--color-text)">ClearNote</a>
+<a href="gige.html" style="text-decoration:none;color:var(--color-text)">Mega&#8209;CAN</a>
+<a href="umr.html" style="text-decoration:none;color:var(--color-text)">UMass Robotics</a>
+<a href="actuator.html" style="text-decoration:none;color:var(--color-text)">Torque actuator</a>
+<a href="factory.html" style="text-decoration:none;color:var(--color-text)">The factory floor</a>
+</div>
+<div style="display:flex;flex-direction:column">
+<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Elsewhere</div>
+<a href="about.html" style="text-decoration:none;color:var(--color-text)">About</a>
+<a href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">R&eacute;sum&eacute; (PDF)</a>
+<a href="https://github.com/Ingenieria-Olvera" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">GitHub</a>
+<a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">LinkedIn</a>
+<a href="freelance.html" style="text-decoration:none;color:var(--color-text)">Freelance</a>
+<a href="mailto:jonnyolv102306@gmail.com" style="text-decoration:none">jonnyolv102306@gmail.com</a>
+</div>
+<div style="color:var(--color-neutral-600);font-size:11px;line-height:1.8">Set in Cormorant Garamond and Lora. Board geometry exported from the real CAD and rendered live in the browser. Built by hand.</div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  componentDidMount() { this._t = [60, 400, 1200].map(ms => setTimeout(() => this.wire(), ms)); }
+  componentWillUnmount() { (this._t || []).forEach(clearTimeout); }
+  wire() {
+    if (!window.OA) { this._t.push(setTimeout(() => this.wire(), 200)); return; }
+    OA.reveals();
+    this.ledger();
+  }
+  ledger() {
+    if (document._oaLedger) return;
+    const plates = [...document.querySelectorAll('[data-plate]')];
+    const entries = [...document.querySelectorAll('[data-entry]')];
+    if (!plates.length || !entries.length) return;
+    document._oaLedger = true;
+    const cap = document.getElementById('b-cap');
+    const caps = ['Fig. 01 · ClearNote rev B', 'Fig. 02 · Mega‑CAN gateway', 'Fig. 03 · Rover, the system', 'Fig. 04 · Torque actuator V5', 'Fig. 05 · CircuitHub line'];
+    let cur = -1;
+    const set = i => {
+      if (i === cur) return;
+      cur = i;
+      plates.forEach((p, j) => { p.style.opacity = j === i ? '1' : '0'; p.style.transform = j === i ? 'none' : 'scale(.96)'; });
+      if (cap) cap.textContent = caps[i] || '';
+    };
+    set(0);
+    OA.nearest(entries, set);
+  }
+}
+
+</script>
+</body>
+</html>
