@@ -67,8 +67,8 @@ a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
 <div data-plate="3" style="position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);display:flex;align-items:center;justify-content:center">
 <img src="images/actuator.png" alt="Torque actuator assembly render" style="width:100%;box-shadow:var(--shadow-lg)">
 </div>
-<div data-plate="4" style="position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);border:6px solid var(--color-surface);outline:1px solid var(--color-divider);background:repeating-linear-gradient(135deg,var(--color-neutral-200) 0 2px,transparent 2px 11px);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px">
-<span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600)">Plate V &mdash; The CircuitHub line &middot; photograph pending</span>
+<div data-plate="4" style="position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .55s cubic-bezier(.22,.61,.36,1);display:flex;align-items:center;justify-content:center">
+<img src="images/grid-flow.svg" alt="The Grid at CircuitHub, simplified" style="width:100%;background:var(--color-surface);box-shadow:var(--shadow-lg)">
 </div>
 <div id="b-cap" style="position:absolute;left:0;bottom:-30px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">Fig. 01 &middot; ClearNote rev B</div>
 </div>
@@ -102,7 +102,7 @@ a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
 <div data-entry="4" style="padding:clamp(80px,14vh,150px) clamp(20px,5vw,56px)">
 <span style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum'">05 &middot; Production operator &middot; 2025&ndash;present</span>
 <h2 style="margin:16px 0 18px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.02em">The factory floor</h2>
-<p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">I keep The Grid running: CircuitHub&rsquo;s factory&#8209;scale robot in Massachusetts that builds circuit boards on demand, one board, one route at a time.</p>
+<p style="margin:0 0 22px;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">I work on The Grid: CircuitHub&rsquo;s factory&#8209;scale robot in Massachusetts that builds circuit boards on demand, one board, one route at a time.</p>
 <a href="factory.html" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--color-accent);padding-bottom:3px">Open the study &rarr;</a>
 </div>
 </div>
@@ -137,7 +137,7 @@ a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
 <a href="freelance.html" style="text-decoration:none;color:var(--color-text)">Freelance</a>
 <a href="mailto:jonnyolv102306@gmail.com" style="text-decoration:none">jonnyolv102306@gmail.com</a>
 </div>
-<div style="color:var(--color-neutral-600);font-size:11px;line-height:1.8">Set in Cormorant Garamond and Lora. Board geometry exported from the real CAD and rendered live in the browser. Built by hand.</div>
+<div style="color:var(--color-neutral-600);font-size:11px;line-height:1.8">Set in Cormorant Garamond and Lora. Board geometry exported from the real CAD and rendered live in the browser.</div>
 </footer>
 
 </x-dc>
@@ -157,7 +157,7 @@ class Component extends DCLogic {
     if (!plates.length || !entries.length) return;
     document._oaLedger = true;
     const cap = document.getElementById('b-cap');
-    const caps = ['Fig. 01 · ClearNote rev B', 'Fig. 02 · Mega‑CAN gateway', 'Fig. 03 · Rover, the system', 'Fig. 04 · Torque actuator V5', 'Fig. 05 · CircuitHub line'];
+    const caps = ['Fig. 01 · ClearNote rev B', 'Fig. 02 · Mega‑CAN gateway', 'Fig. 03 · Rover, the system', 'Fig. 04 · Torque actuator V5', 'Fig. 05 · The Grid, simplified'];
     let cur = -1;
     const set = i => {
       if (i === cur) return;

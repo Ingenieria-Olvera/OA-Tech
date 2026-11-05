@@ -82,7 +82,7 @@ a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
 <div data-cnlabel="1" style="opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s">
 <div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
 <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-feature-settings:'tnum'">B &mdash; The flex bridge</div>
-<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Panel and keyboard are one board. The flex is the hinge, so there is no connector to fail.</div>
+<div style="font-size:12.5px;line-height:1.65;color:var(--color-neutral-700);margin-top:5px">Panel and keyboard are one board. The flex is the hinge, so there is no connector to fail. I sized the bend from IPC&#8209;2223: 50&times; the flex thickness, 0.45% copper strain, after reconciling three standards that disagreed by 7.5&times;.</div>
 </div>
 <div data-cnlabel="2" style="opacity:0;transform:translateX(14px);transition:opacity .5s,transform .5s">
 <div style="height:1px;background:var(--color-accent);margin-bottom:9px"></div>
@@ -101,7 +101,7 @@ a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
 <section style="padding:clamp(56px,8vw,86px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,64px);border-bottom:1px solid var(--color-divider)">
 <div>
 <h3 class="rv" data-reveal style="margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.4vw,32px)">The problem, stated plainly</h3>
-<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">E&#8209;Ink is slow and the ESP32&#8209;S3&rsquo;s shared buses bottleneck easily. The whole project is about refusing to accept that: a multi-layer rigid-flex architecture and a deterministic FreeRTOS firmware strategy, so latency is something I design, not something I get.</p>
+<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">E&#8209;Ink is slow and the ESP32&#8209;S3&rsquo;s shared buses bottleneck easily. The whole project is about refusing to accept that: a 4&#8209;layer rigid&#8209;flex board drawn across seven schematic sheets (USB&#8209;C power path, buck&#8209;boost and LDO rails, an SGTL5000 codec, a 33&#8209;key matrix, microSD, a TMR lid sensor) and a deterministic FreeRTOS firmware strategy, so latency is something I design, not something I get.</p>
 </div>
 <div>
 <h3 class="rv" data-reveal style="margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(26px,3.4vw,32px)">Where it stands, honestly</h3>
