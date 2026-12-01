@@ -1,47 +1,23 @@
-# OA·Tech
+# OA-Tech V4.2
 
-Portfolio of Jonathan Olvera-Aguilera: robotics hardware, PCBs, and firmware.
+The site is plain HTML now. Edit the pages directly; nothing generates them.
 
-Live: https://ingenieria-olvera.github.io/OA-Tech/
+    *.html       the 12 pages (index, library, shop projects, hall studies, freelance),
+                 plus redirect pages for the old addresses (gige, clearnote, actuator, umr, about, factory)
+    assets/      CSS, scripts, images, 3D models (assets/models); assets/notes.js is built from the Library
+    notes/       Library notes copied from the vault (only ones listed in library.yaml)
+    library.yaml which notes are public
+    tools/       notes.py (sync + build the Library), build_artifact.py (claude.ai copy)
 
-## Layout
+Preview: open index.html in a browser. GitHub Pages serves this folder as-is (main, / root).
 
-Everything at the top of `main` is the site. It is plain static HTML with no build step.
+Add a 3D model to any page: put the .glb in assets/models/ and drop in
+`<div class="mv" data-model="assets/models/NAME.glb" data-label="Name"></div>` plus
+`<script src="assets/model-viewer.js"></script>`.
 
-    index.html       home: hero + the five works
-    clearnote.html   ClearNote, rigid-flex e-ink notepad (3D, folds on the flex)
-    gige.html        Mega-CAN, Gigabit Ethernet to CAN gateway (3D + inspector)
-    umr.html         UMass Robotics: Rover, Wobble, ShoeMass + system diagram
-    actuator.html    Torque actuator design study (3D + inspector)
-    factory.html     CircuitHub and The Grid
-    about.html       About
-    freelance.html   Freelance
-    resume.pdf       Current resume (linked from nav and footer)
+Sharing rule for every project: say what is good, what is wrong and how it works.
+No schematics and no source code, unless a project is deliberately opened up.
+Notes with `withhold_code: true` in library.yaml have their code blocks removed,
+both on the page and in the copy under notes/.
 
-    viewer.js        scroll engine and WebGL viewers (three.js r128 from jsDelivr)
-    support.js       component runtime
-    _ds/             type and colour tokens
-    images/          board renders, diagram
-    models/          compressed GLBs (quantized, simplified)
-    .nojekyll        keeps Pages from ignoring _ds/
-
-## Deploy
-
-GitHub Pages serves `main` from `/ (root)` (Settings → Pages → Deploy from a
-branch → main → / (root)). Push to `main` and the site updates in a minute
-or two. `.nojekyll` must stay at the top, or Pages drops the `_ds/` folder.
-
-## Run locally
-
-Serve over HTTP, not `file://` (the models are fetched at runtime):
-
-    python3 -m http.server 8000
-
-## Updating the resume
-
-Replace `resume.pdf` and push.
-
-## History
-
-The earlier Vite build of this site (purple palette, project grid) is kept
-on the `legacy-vite-site` branch.
+See LIBRARY.md for publishing notes.

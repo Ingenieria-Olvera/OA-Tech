@@ -1,118 +1,202 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<title>Freelance &mdash; OA&middot;Tech</title>
-<meta name="description" content="PCB design and layout, embedded firmware, and hand-built websites. Small scope, honest quotes, documented hand-off.">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-<link rel="stylesheet" href="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/styles.css">
-<script src="_ds/classical-fd6b9e15-945f-4a6b-b0c1-384d2851b4da/_ds_bundle.js"></script>
-<script src="viewer.js"></script>
+<title>OA·Tech · Freelance</title>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/oa.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <style>
-html{scroll-behavior:smooth}
-html{height:100%;overflow:hidden}
-body{margin:0;height:100%;overflow-y:auto;overflow-x:hidden;background:var(--color-bg);color:var(--color-text);font-family:"Lora",Georgia,serif;-webkit-font-smoothing:antialiased}
-#dc-root,.sc-host{height:auto;min-height:100%}
-a{color:var(--color-accent-700)}a:hover{color:var(--color-accent)}
-::selection{background:var(--color-accent-200)}
+body{margin:0;background-color:#F5F3EE}
+.pg{animation:pgin .6s cubic-bezier(.22,.61,.36,1) both}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.navlink{text-decoration:none;padding:12px 4px;color:inherit}
+.navlink:hover{color:#211A5C;text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
+.btn{transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,15,52,.18)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.study{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:inherit;text-decoration:underline;text-decoration-color:#B8733A;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.study:hover{color:#211A5C}
+.study span{display:inline-block;transition:transform .2s ease}
+.study:hover span{transform:translateX(4px)}
+.lk{color:#130F34;text-decoration:none}
+.lk:hover{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:4px}
+.pn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#130F34;padding:24px 0;transition:color .2s ease}
+.pn:hover{color:#211A5C}
+.pn:hover .pn-t{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
 .rv.in{opacity:1;transform:none}
-.nv:hover{color:var(--color-accent)}
+@media (prefers-reduced-motion: reduce){.pg{animation:none}.rv{transform:none}}
 </style>
-</helmet>
+<style>details summary::marker{color:#B8733A}form input:focus,form select:focus,form textarea:focus{outline:2px solid #B8733A;outline-offset:2px}</style>
+</head>
+<body>
+<div class="pg" style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
+  <header style="padding: 16px 16px 0">
+    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <a href="index.html" style="flex: 1 1 0; display: flex; align-items: center; gap: 14px; text-decoration: none; color: #130F34">
+          <svg class="hdr-logo" role="img" aria-label="OA·Tech logo" viewBox="100 230 1300 960" style="height: 44px; width: auto; display: block; overflow: visible"><circle cx="558.89" cy="758.34" r="384.5" fill="none" stroke="#130F34" stroke-width="51"></circle><line x1="926.69" y1="878.04" x2="1084.94" y2="277.95" stroke="#130F34" stroke-width="46.5"></line><line x1="1361.6" y1="1092.7" x2="1108.16" y2="277.95" stroke="#130F34" stroke-width="75"></line><circle cx="782.37" cy="1122.84" r="284.1" fill="#EDEAE2"></circle><line x1="109.27" y1="1122.84" x2="1343.44" y2="488.71" stroke="#EDEAE2" stroke-width="29.25"></line><line x1="109.27" y1="1122.84" x2="1343.65" y2="488.56" stroke="#130F34" stroke-width="17.25"></line><polygon points="1339.3,480.6 1357.45,481.53 1347.57,496.78" fill="#130F34"></polygon><circle cx="1084.94" cy="277.95" r="23.2" fill="#130F34"></circle></svg>
+          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em">OA·Tech</span>
+        </a>
+        <nav aria-label="Main" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
+          <a class="navlink" href="index.html#works">Works</a>
+          <a class="navlink" href="index.html#shop">Shop</a>
+          <a class="navlink" href="library.html">Library</a>
+          <a class="navlink" href="freelance.html" aria-current="page" style="text-decoration: underline; text-decoration-color: #B8733A; text-underline-offset: 6px">Freelance</a>
+        </nav>
+        <div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
+          <a class="navlink" href="https://oa-tech.dev/resume.pdf">Résumé</a>
+          <a class="btn" href="freelance.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: #130F34; color: #F5F3EE; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<header style="position:sticky;top:0;z-index:30;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:18px clamp(20px,5vw,64px);background:color-mix(in srgb, var(--color-bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-divider)">
-<a href="index.html" style="font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--color-text)">OA&middot;Tech</a>
-<nav style="display:flex;gap:clamp(18px,3vw,34px);font-size:11px;letter-spacing:.18em;text-transform:uppercase">
-<a class="nv" href="index.html#works" style="text-decoration:none;color:var(--color-text);transition:color .3s">Works</a>
-<a class="nv" href="about.html" style="text-decoration:none;color:var(--color-text);transition:color .3s">About</a>
-<a class="nv" href="freelance.html" style="text-decoration:none;color:var(--color-accent-700);transition:color .3s">Freelance</a>
-<a class="nv" href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text);transition:color .3s">R&eacute;sum&eacute;</a>
-</nav>
-</header>
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 96px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 24px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75; font-size: 12px">Freelance · PCB, embedded, robotics hardware</span>
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(56px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.02em">Need something <em style="font-style: italic; color: #211A5C">built?</em></h1>
+    <p style="margin: 0; max-width: 44rem; font-size: 20px; line-height: 1.6; color: #4E4A57">Honest quotes, revision-lettered deliverables, and a documented hand-off. The same standard as everything in the Works.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 8px">
+      <a class="btn" href="#contact" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 14px; background: #130F34; color: #F5F3EE; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Start a conversation <span aria-hidden="true">→</span></a>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">Taking 2–3 projects this winter</span>
+    </div>
+  </section>
 
-<section style="padding:clamp(64px,10vw,110px) clamp(20px,5vw,56px) clamp(48px,7vw,64px);border-bottom:1px solid var(--color-divider)">
-<p class="rv" data-reveal style="margin:0 0 22px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent-700)">Freelance &middot; Available</p>
-<h1 class="rv" data-reveal style="margin:0 0 24px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(48px,9vw,96px);line-height:.94;letter-spacing:-.028em">Need something built?</h1>
-<p class="rv" data-reveal style="margin:0;max-width:54ch;font-size:clamp(15px,1.7vw,16px);line-height:1.8;text-align:justify;hyphens:auto">I take on freelance work where my bench and my day job have already made me useful. Small scope, honest quotes, documented hand-off &mdash; the same standard as everything else on this site.</p>
-</section>
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 72px; display: flex; flex-direction: column; gap: 28px">
+    <h2 class="rv" data-reveal style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1">What I can do for you</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px">
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">01</span>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.05">PCB design</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2E2A3D">Schematic capture and layout, from napkin sketch to fab-ready files.</p>
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #6E6A75">Includes: schematic, layout, Gerbers, BOM, pick-and-place · Altium or KiCad</p>
+      </div>
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">02</span>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.05">Board bring-up</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2E2A3D">First power-on, debugging, and a written record of what was fixed.</p>
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #6E6A75">Includes: a written test plan, measurements, a fix log</p>
+      </div>
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">03</span>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.05">Embedded firmware</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2E2A3D">Drivers and bring-up firmware for the boards above.</p>
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #6E6A75">Includes: ESP-IDF or Zephyr drivers, test firmware, notes</p>
+      </div>
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">04</span>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.05">DFM review</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #2E2A3D">A second set of eyes on your design before you pay for a board run.</p>
+        <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #6E6A75">Includes: a net-by-net written review and marked-up files</p>
+      </div>
+    </div>
+  </section>
 
-<section style="padding:clamp(48px,7vw,72px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(28px,4vw,48px);border-bottom:1px solid var(--color-divider)">
-<div class="rv" data-reveal>
-<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum';padding-bottom:14px;border-bottom:1px solid var(--color-text)">01 &mdash; Hardware</div>
-<h3 style="margin:20px 0 12px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,3.2vw,30px);line-height:1.1">PCB design, layout, and DFM review</h3>
-<p style="margin:0;font-size:14px;line-height:1.8;color:var(--color-neutral-700);text-align:justify;hyphens:auto">Schematic through layout, or a second pair of eyes on a board before it goes to fab. The DFM review is the one I would take first if I were you &mdash; it is cheap and it catches the expensive things.</p>
-</div>
-<div class="rv" data-reveal>
-<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum';padding-bottom:14px;border-bottom:1px solid var(--color-text)">02 &mdash; Firmware</div>
-<h3 style="margin:20px 0 12px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,3.2vw,30px);line-height:1.1">Embedded &mdash; ESP32, PIC32, FreeRTOS, Zephyr</h3>
-<p style="margin:0;font-size:14px;line-height:1.8;color:var(--color-neutral-700);text-align:justify;hyphens:auto">Bring-up, drivers, and task architecture for boards that have to stay responsive and stay asleep. Deterministic behaviour is the point, not a bonus.</p>
-</div>
-<div class="rv" data-reveal>
-<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);font-feature-settings:'tnum';padding-bottom:14px;border-bottom:1px solid var(--color-text)">03 &mdash; Web</div>
-<h3 style="margin:20px 0 12px;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,3.2vw,30px);line-height:1.1">Websites like this one</h3>
-<p style="margin:0;font-size:14px;line-height:1.8;color:var(--color-neutral-700);text-align:justify;hyphens:auto">Custom&#8209;designed, no template underneath. If your product is a physical object, I can put the real CAD on the page and let people turn it.</p>
-</div>
-</section>
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 112px; display: flex; flex-direction: column; gap: 28px">
+    <h2 class="rv" data-reveal style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1">How it works</h2>
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 28px">
+      <li class="rv" data-reveal style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #130F34">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Step 1</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500">Scope</span>
+        <span style="font-size: 15px; line-height: 1.7; color: #4E4A57">A short call or email thread to pin down what you need and what done means.</span>
+      </li>
+      <li class="rv" data-reveal style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #130F34">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Step 2</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500">Quote</span>
+        <span style="font-size: 15px; line-height: 1.7; color: #4E4A57">A fixed quote in writing, with what is and is not included.</span>
+      </li>
+      <li class="rv" data-reveal style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #130F34">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Step 3</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500">Build</span>
+        <span style="font-size: 15px; line-height: 1.7; color: #4E4A57">Work delivered in lettered revisions (Rev A, Rev B) so every change is traceable.</span>
+      </li>
+      <li class="rv" data-reveal style="display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid #130F34">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Step 4</span>
+        <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500">Hand-off</span>
+        <span style="font-size: 15px; line-height: 1.7; color: #4E4A57">Files, notes and a documented hand-off you can take anywhere.</span>
+      </li>
+    </ol>
+  </section>
 
-<section style="padding:clamp(56px,8vw,86px) clamp(20px,5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,5vw,64px);align-items:start;border-bottom:1px solid var(--color-divider)">
-<div>
-<h2 class="rv" data-reveal style="margin:0 0 18px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,4.4vw,42px);line-height:1.05;letter-spacing:-.015em">How it goes</h2>
-<p class="rv" data-reveal style="margin:0;font-size:15px;line-height:1.8;text-align:justify;hyphens:auto">Tell me what you are building and what is in your way. If I am the right person you get a scope and a number before any work starts; if I am not, I will say so and point you somewhere better. Everything I hand over comes documented well enough that the next person does not need me.</p>
-</div>
-<div class="rv" data-reveal style="display:grid;gap:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-feature-settings:'tnum'">
-<div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">First reply</span><span>Within a few days</span></div>
-<div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Scope</span><span>Fixed, agreed up front</span></div>
-<div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Hand&#8209;off</span><span>Sources and documentation</span></div>
-<div style="display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)"><span style="color:var(--color-neutral-600)">Based in</span><span>Amherst, MA &middot; remote fine</span></div>
-</div>
-</section>
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 112px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+      <h2 class="rv" data-reveal style="margin: 0 0 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1">Work to judge me by</h2>
+      <a class="pn" href="study-clearnote.html" style="padding: 20px 0; border-bottom: 1px solid rgba(19, 15, 52, 0.14)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">01 · Rigid-flex PCB / Firmware · Rev B</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500">ClearNote</span></a>
+<a class="pn" href="study-arch.html" style="padding: 20px 0; border-bottom: 1px solid rgba(19, 15, 52, 0.14)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">02 · Wearable prototype · 2025</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500">ARCH v1</span></a>
+<a class="pn" href="study-megacan.html" style="padding: 20px 0; border-bottom: 1px solid rgba(19, 15, 52, 0.14)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">03 · Board design / Firmware · UMass Robotics</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500">Mega‑CAN</span></a>
+    </div>
+    <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
+      <h2 class="rv" data-reveal style="margin: 0 0 12px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1">Questions</h2>
+      <details class="rv" data-reveal style="border-bottom: 1px solid rgba(19, 15, 52, 0.14); padding: 20px 0">
+        <summary style="cursor: pointer; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500">What size projects do you take?</summary>
+        <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #4E4A57">One board or one subsystem at a time: a sensor or motor-control board, a bring-up, a firmware driver, a design review. Small enough to finish well and document properly.</p>
+      </details>
+      <details class="rv" data-reveal style="border-bottom: 1px solid rgba(19, 15, 52, 0.14); padding: 20px 0">
+        <summary style="cursor: pointer; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500">How do you price?</summary>
+        <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #4E4A57">A fixed quote per project, in writing, after a short scoping call. You know the cost before any work starts.</p>
+      </details>
+      <details class="rv" data-reveal style="border-bottom: 1px solid rgba(19, 15, 52, 0.14); padding: 20px 0">
+        <summary style="cursor: pointer; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500">Do you work with startups?</summary>
+        <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: #4E4A57">Yes. Hardware startups and B2B R&D teams are exactly who OA-Tech is for.</p>
+      </details>
+    </div>
+  </section>
 
-<section style="padding:clamp(72px,11vw,120px) clamp(20px,5vw,56px);text-align:center">
-<h2 class="rv" data-reveal style="margin:0 0 26px;font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(34px,5.5vw,56px);line-height:1.05;letter-spacing:-.02em">Start a conversation</h2>
-<a class="btn btn-primary rv" data-reveal href="mailto:jonnyolv102306@gmail.com" style="letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding:14px 26px">jonnyolv102306@gmail.com</a>
-<p class="rv" data-reveal style="margin:26px auto 0;max-width:44ch;font-size:13px;line-height:1.8;color:var(--color-neutral-600)">A paragraph about the project is plenty to start. Attachments welcome &mdash; schematics, photographs, a napkin sketch.</p>
-</section>
+  <section id="contact" style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 112px">
+    <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; border-radius: 26px; padding: clamp(24px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px">
+      <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Contact</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 56px); line-height: 1">Tell me about the build.</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #4E4A57">Fill this in and it opens an email to jonathan@oa-tech.dev, ready to send. Or write directly.</p>
+        <button class="btn" type="button" id="copyEmail" aria-label="Copy email address jonathan@oa-tech.dev" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 14px; background: transparent; color: #130F34; border: 1px solid #130F34; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="1"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+          <span id="copyLabel">jonathan@oa-tech.dev</span>
+        </button>
+      </div>
+      <form style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 18px">
+          <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #4E4A57">Name</span><input type="text" autocomplete="name" data-f="setName" oninput="F41.u()" style="width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(19, 15, 52, 0.35); background-color: #FFFFFF; color: #130F34; font-family: Lora, Georgia, serif; font-size: 16px; box-sizing: border-box"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #4E4A57">Email</span><input type="email" autocomplete="email" data-f="setEmail" oninput="F41.u()" style="width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(19, 15, 52, 0.35); background-color: #FFFFFF; color: #130F34; font-family: Lora, Georgia, serif; font-size: 16px; box-sizing: border-box"></label>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #4E4A57">What do you need?</span>
+          <select data-f="setKind" onchange="F41.u()" style="width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(19, 15, 52, 0.35); background-color: #FFFFFF; color: #130F34; font-family: Lora, Georgia, serif; font-size: 16px; box-sizing: border-box">
+            <option>PCB design</option>
+            <option>Board bring-up</option>
+            <option>Embedded firmware</option>
+            <option>DFM review</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #4E4A57">The build, in a few lines</span><textarea rows="5" data-f="setMsg" oninput="F41.u()" style="width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(19, 15, 52, 0.35); background-color: #FFFFFF; color: #130F34; font-family: Lora, Georgia, serif; font-size: 16px; box-sizing: border-box; resize: vertical; line-height: 1.6"></textarea></label>
+        <a class="btn" id="mailto" href="mailto:jonathan@oa-tech.dev" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 14px; background: #130F34; color: #F5F3EE; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Open the email <span aria-hidden="true">→</span></a>
+      </form>
+    </div>
+  </section>
 
-<footer style="border-top:1px solid var(--color-divider);padding:clamp(48px,7vw,72px) clamp(20px,5vw,56px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:36px;font-size:12.5px;line-height:1.9">
-<div>
-<div style="font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:12px">OA&middot;Tech</div>
-<div style="color:var(--color-neutral-600)">Jonathan Olvera-Aguilera<br>Amherst, Massachusetts</div>
+  <footer style="padding: 96px 16px 16px">
+    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; max-width: 1408px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em">
+      <span>OA·Tech · Jonathan Olvera-Aguilera · Western Massachusetts</span>
+      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
+    </div>
+  </footer>
 </div>
-<div style="display:flex;flex-direction:column">
-<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Works</div>
-<a href="clearnote.html" style="text-decoration:none;color:var(--color-text)">ClearNote</a>
-<a href="gige.html" style="text-decoration:none;color:var(--color-text)">Mega&#8209;CAN</a>
-<a href="umr.html" style="text-decoration:none;color:var(--color-text)">UMass Robotics</a>
-<a href="actuator.html" style="text-decoration:none;color:var(--color-text)">Torque actuator</a>
-<a href="factory.html" style="text-decoration:none;color:var(--color-text)">The factory floor</a>
-</div>
-<div style="display:flex;flex-direction:column">
-<div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-neutral-600);margin-bottom:10px">Elsewhere</div>
-<a href="about.html" style="text-decoration:none;color:var(--color-text)">About</a>
-<a href="resume.pdf" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">R&eacute;sum&eacute; (PDF)</a>
-<a href="https://github.com/Ingenieria-Olvera" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">GitHub</a>
-<a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" target="_blank" rel="noopener" style="text-decoration:none;color:var(--color-text)">LinkedIn</a>
-<a href="freelance.html" style="text-decoration:none;color:var(--color-text)">Freelance</a>
-<a href="mailto:jonnyolv102306@gmail.com" style="text-decoration:none">jonnyolv102306@gmail.com</a>
-</div>
-<div style="color:var(--color-neutral-600);font-size:11px;line-height:1.8">Set in Cormorant Garamond and Lora.</div>
-</footer>
 
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{}">
-class Component extends DCLogic {
-  componentDidMount() { this._t = [60, 400].map(ms => setTimeout(() => { if (window.OA) OA.reveals(); }, ms)); }
-  componentWillUnmount() { (this._t || []).forEach(clearTimeout); }
-}
-
+<script>
+window.F41={u:function(){
+  function v(k){var el=document.querySelector('[data-f="'+k+'"]');return el?el.value:'';}
+  var name=v('setName'),email=v('setEmail'),kind=v('setKind')||'PCB design',msg=v('setMsg');
+  var subject='Project inquiry: '+kind+(name?' ('+name+')':'');
+  var body=(msg||'')+'\n\n'+(name||'')+(email?'\n'+email:'');
+  document.getElementById('mailto').href='mailto:jonathan@oa-tech.dev?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}};
+(function(){var b=document.getElementById('copyEmail'),l=document.getElementById('copyLabel'),tm;
+b.addEventListener('click',function(){try{if(navigator.clipboard)navigator.clipboard.writeText('jonathan@oa-tech.dev');}catch(e){}
+l.textContent='Copied \u2713';clearTimeout(tm);tm=setTimeout(function(){l.textContent='jonathan@oa-tech.dev';},1800);});})();
+window.addEventListener('load',function(){(function w(){if(!window.OA){setTimeout(w,200);return;}OA.reveals();})();});
 </script>
 </body>
 </html>
