@@ -31,6 +31,7 @@ body{margin:0;background-color:#F5F3EE}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.pg{animation:none}.rv{transform:none}}
 </style>
+<link rel="stylesheet" href="assets/mobile.css">
 </head>
 <body>
 <div class="pg" style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
@@ -72,7 +73,8 @@ body{margin:0;background-color:#F5F3EE}
       <div class="am" id="am">
         <style>
           .am{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
-          @media (max-width:860px){.am{grid-template-columns:minmax(0,1fr)}}
+          @media (max-width:860px){.am{grid-template-columns:minmax(0,1fr)}.am-rail{max-height:420px}}
+          @media (max-width:600px){.am-stage{aspect-ratio:4/3;max-height:none}}
           .am-stage{position:relative;background:#EDEAE2;border:1px solid rgba(19,15,52,.14);border-radius:22px;overflow:hidden;aspect-ratio:16/10;min-height:300px;max-height:72vh;width:100%}
           .am-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
           .am-stage canvas:active{cursor:grabbing}
@@ -112,7 +114,7 @@ body{margin:0;background-color:#F5F3EE}
         </div>
         <aside class="am-rail" aria-label="Parts"><ul id="am-parts"></ul></aside>
       </div>
-      <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fig. 1 · ARCH v2 layout model · every part at real scale (1 unit = 1 mm) · drag to rotate, scroll to zoom, hover a part</figcaption>
+      <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fig. 1 · ARCH v2 layout model · every part at real scale (1 unit = 1 mm) · drag to rotate, scroll or pinch to zoom, hover or tap a part</figcaption>
     </figure>
   </section>
 
@@ -204,7 +206,7 @@ body{margin:0;background-color:#F5F3EE}
   <footer style="padding: 96px 16px 16px">
     <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; max-width: 1408px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em">
       <span>OA·Tech · Jonathan Olvera-Aguilera · Western Massachusetts</span>
-      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
+      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://oa-tech.dev/resume.pdf" style="color: #130F34">Résumé</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
     </div>
   </footer>
 </div>
@@ -368,7 +370,8 @@ pbx(fpc,null,136,0.3,4,0,20.25,0);
 });
 
 /* ---- parts rail ---- */
-var DEFAULT_TEXT='<b>Frame about 144 x 46 x 140 mm</b> (placeholder). Hover a part.';
+var TOUCH=!!(window.matchMedia&&(matchMedia('(pointer: coarse)').matches||matchMedia('(hover: none)').matches));
+var DEFAULT_TEXT='<b>Frame about 144 x 46 x 140 mm</b> (placeholder). '+(TOUCH?'Tap a part.':'Hover a part.');
 var list=document.getElementById('am-parts');
 var rows={};
 ['Compute','Power','Audio','Optics','Sensing & links'].forEach(function(gname){
@@ -454,9 +457,13 @@ canvas.addEventListener('pointermove',function(e){
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
 });
 function endPtr(e){pts.delete(e.pointerId);}
+var downAt=null;
+canvas.addEventListener('pointerdown',function(e){downAt={x:e.clientX,y:e.clientY};});
+canvas.addEventListener('pointerup',function(e){ /* a tap (no drag) picks the part under the finger */
+  if(downAt&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<8)hover(e); downAt=null;});
 canvas.addEventListener('pointerup',endPtr);
 canvas.addEventListener('pointercancel',endPtr);
-canvas.addEventListener('pointerleave',function(){if(!pts.size)setHot(null);});
+canvas.addEventListener('pointerleave',function(e){if(!pts.size&&e.pointerType!=='touch')setHot(null);});
 canvas.addEventListener('wheel',function(e){
   e.preventDefault();goal.dist=clamp(goal.dist*Math.exp(e.deltaY*0.0012),150,900);userZoom=true;
 },{passive:false});

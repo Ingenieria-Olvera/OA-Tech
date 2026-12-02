@@ -62,6 +62,7 @@ html{scroll-behavior:smooth}
 .skip{position:absolute;right:24px;bottom:24px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(19,15,52,.35);background:transparent;color:#130F34;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;animation:fade-out .3s ease 2.45s forwards}
 @media (prefers-reduced-motion: reduce){.intro{display:none}}
 </style>
+<link rel="stylesheet" href="assets/mobile.css">
 </head>
 <body>
 <div style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
@@ -113,7 +114,7 @@ html{scroll-behavior:smooth}
     <figure style="width: 100%; max-width: 900px; margin: 0; display: flex; flex-direction: column; gap: 14px">
       <div style="position: relative; height: 520px">
         <span aria-hidden="true" style="position: absolute; z-index: 1; pointer-events: none; top: 4px; left: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #6E6A75">FIG. 01</span>
-        <span aria-hidden="true" style="position: absolute; z-index: 1; pointer-events: none; top: 4px; right: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #6E6A75">LIVE · FOLLOWS YOUR CURSOR</span>
+        <span aria-hidden="true" style="position: absolute; z-index: 1; pointer-events: none; top: 4px; right: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #6E6A75"><span class="hint-fine">LIVE · FOLLOWS YOUR CURSOR</span><span class="hint-touch">LIVE · TURNS AS YOU SCROLL</span></span>
         <img id="heroFallback" src="assets/clearnote-rev-b.png" alt="ClearNote rev B rigid-flex board" style="position: absolute; inset: 0; margin: auto; max-width: 86%; max-height: 100%; display: block; object-fit: contain; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)">
         <canvas id="hero3d" class="hero3d" hidden role="img" aria-label="ClearNote rigid-flex board, folded open on its flex hinge like a clamshell: e-ink panel above, 33-key keyboard below" style="position: absolute; top: -50px; bottom: -76px; left: -220px; right: -220px; display: block; width: calc(100% + 440px); height: 646px; background: transparent; touch-action: pan-y; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%)"></canvas>
       </div>
@@ -147,18 +148,21 @@ html{scroll-behavior:smooth}
     </div>
     <div>
       <div data-entry="0" class="entry" style="min-height: min(100vh, 900px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 clamp(20px, 5vw, 56px)">
+        <div class="m-plate"><img src="assets/clearnote-rev-b.png" alt="ClearNote rev B rigid-flex board, top view" loading="lazy"></div>
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6A75">01 · Rigid‑flex PCB / Firmware · Rev B</span>
         <h2 style="margin: 16px 0 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.02em">ClearNote</h2>
         <p style="margin: 0 0 22px; max-width: 34rem; font-size: 16px; line-height: 1.8; color: #6E6A75">A digital notepad built around E‑Ink, for studying without a glowing rectangle begging for attention. One device, one job: paper that remembers.</p>
         <a class="study" href="study-clearnote.html">Open the study <span aria-hidden="true">→</span></a>
       </div>
       <div data-entry="1" class="entry" style="min-height: min(100vh, 900px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 clamp(20px, 5vw, 56px)">
+        <div class="m-plate"><img src="assets/arch-v1-mirror.webp" alt="ARCH v1: printed glasses frame with an OLED above a 45° mirror" loading="lazy"></div>
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6A75">02 · Wearable prototype · 2025</span>
         <h2 style="margin: 16px 0 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.02em">ARCH v1</h2>
         <p style="margin: 0 0 22px; max-width: 34rem; font-size: 16px; line-height: 1.8; color: #6E6A75">Smart glasses off a breadboard: an OLED bounced off a 45° mirror into the lens, Bluetooth audio, and the song you are playing in the corner of your eye.</p>
         <a class="study" href="study-arch.html">Open the study <span aria-hidden="true">→</span></a>
       </div>
       <div data-entry="2" class="entry" style="min-height: min(100vh, 900px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 clamp(20px, 5vw, 56px)">
+        <div class="m-plate"><img src="assets/mega-can.png" alt="Mega-CAN gateway board, top view" loading="lazy"></div>
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6A75">03 · Board design / Firmware · UMass Robotics</span>
         <h2 style="margin: 16px 0 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.02em">Mega‑CAN</h2>
         <p style="margin: 0 0 22px; max-width: 34rem; font-size: 16px; line-height: 1.8; color: #6E6A75">The gateway at the center of the quadruped: one gigabit Ethernet link up to the Jetson, CAN buses out to the actuators. A 6‑layer board I co‑designed, and the Zephyr firmware that brings it up.</p>
@@ -233,7 +237,7 @@ html{scroll-behavior:smooth}
           
           
           
-            <div style="height: 210px; margin: 14px 14px 0; border: 1.5px dashed rgba(19, 15, 52, 0.3); border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6A75">ARCH v2 · 3D layout model inside</div>
+            <div style="height: 210px; background-color: #EDEAE2; display: flex; align-items: center; justify-content: center; padding: 18px; box-sizing: border-box"><img src="assets/arch-v2-model.webp" alt="ARCH v2 layout model: glasses frame with every internal part placed at real scale" style="max-width: 100%; max-height: 100%; display: block; object-fit: contain"></div>
           
           <div style="padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1">
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
@@ -323,19 +327,19 @@ html{scroll-behavior:smooth}
     </div>
     <div class="rv" data-reveal="" style="border-top: 1px solid #130F34">
       
-        <a class="row" href="library.html" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 22px 12px; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
+        <a class="row" href="library.html#0008" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 22px 12px; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6E6A75">RFD 0008</span>
           <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500; line-height: 1.15">EMBER: schematic check against the spec</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">EMBER · 2026-11-22</span></span>
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Discussion</span>
         </a>
       
-        <a class="row" href="library.html" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 22px 12px; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
+        <a class="row" href="library.html#0009" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 22px 12px; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6E6A75">RFD 0009</span>
           <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500; line-height: 1.15">U5: a crystal where an oscillator belonged</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Mega-CAN · 2026-11-18</span></span>
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
         </a>
       
-        <a class="row" href="library.html" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 22px 12px; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
+        <a class="row" href="library.html#0004" style="display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 22px 12px; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6E6A75">RFD 0004</span>
           <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500; line-height: 1.15">SEVEN motor sweep: what the jump needs</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">SEVEN · 2026-10-18</span></span>
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
@@ -367,7 +371,7 @@ html{scroll-behavior:smooth}
   <footer style="padding: 0 16px 16px">
     <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; max-width: 1408px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em">
       <span>OA·Tech · Jonathan Olvera-Aguilera · Western Massachusetts</span>
-      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
+      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://oa-tech.dev/resume.pdf" style="color: #130F34">Résumé</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
     </div>
   </footer>
 </div>
@@ -426,6 +430,25 @@ html{scroll-behavior:smooth}
   window.addEventListener('load',function(){ mountHero(); wire(); });
 })();
 
+</script>
+<style>.hint-touch{display:none}@media (pointer: coarse), (hover: none){.hint-fine{display:none}.hint-touch{display:inline}}</style>
+<script>
+/* Touch screens have no cursor for the hero to follow: feed it a gentle sway from scroll position and time. */
+(function(){
+  if(!window.matchMedia || !(matchMedia('(pointer: coarse)').matches || matchMedia('(hover: none)').matches)) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=document.getElementById('hero3d'); if(!c) return;
+  var t0=performance.now();
+  (function tick(){
+    var r=c.getBoundingClientRect();
+    if(r.bottom>0 && r.top<innerHeight){
+      var t=(performance.now()-t0)/1000, p=Math.max(-1,Math.min(1,(innerHeight/2-(r.top+r.height/2))/(innerHeight/2)));
+      var x=r.left+r.width/2+Math.sin(t*0.45)*innerWidth*0.32, y=r.top+r.height/2+p*innerHeight*0.45;
+      try{ window.dispatchEvent(new PointerEvent('pointermove',{clientX:x,clientY:y,pointerType:'mouse',bubbles:true})); }catch(e){}
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
 </script>
 </body>
 </html>
