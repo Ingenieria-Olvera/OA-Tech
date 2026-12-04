@@ -63,6 +63,16 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){.intro{display:none}}
 </style>
 <link rel="stylesheet" href="assets/mobile.css">
+<style>
+.hall-stats{margin:0 0 26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;width:100%;max-width:34rem}
+.hall-stats dt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#6E6A75}
+.hall-stats dd{margin:6px 0 0;font-size:13px;color:#6E6A75}
+.hall-stats dd.v{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;line-height:1;color:#130F34}
+.sig-card{width:100%;height:100%;min-height:220px;box-sizing:border-box;background:#F5F3EE;border:1px solid rgba(19,15,52,.14);border-radius:16px;box-shadow:0 18px 28px rgba(19,15,52,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.sig-word{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(48px,6vw,84px);line-height:1;letter-spacing:-.02em;color:#130F34}
+.sig-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#6E6A75}
+@media (max-width:520px){.hall-stats{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
 <div style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
@@ -141,7 +151,10 @@ html{scroll-behavior:smooth}
           <img src="assets/arch-v1-mirror.webp" alt="ARCH v1: printed glasses frame with an OLED above a 45° mirror" style="height: 100%; max-width: 100%; object-fit: contain; border-radius: 16px; display: block; filter: drop-shadow(0 18px 28px rgba(19, 15, 52, 0.16))">
         </div>
         <div class="plate" data-plate="2" style="position: absolute; inset: 0; opacity: 0; transform: scale(.96); display: flex; align-items: center; justify-content: center">
-          <img src="assets/mega-can.png" alt="Mega-CAN gateway board, top view" style="width: 100%; display: block; filter: drop-shadow(0 18px 28px rgba(19, 15, 52, 0.16))">
+          <video class="plate-video" src="assets/megacan-leg.mp4" poster="assets/megacan-leg.webp" autoplay muted loop playsinline preload="metadata" aria-label="Bench video: a Raspberry Pi 4 sends commands over gigabit Ethernet to Mega-CAN, which drives a Robstride 02 motor over CAN and swings a robot leg" style="width: 100%; display: block; border-radius: 12px; box-shadow: 0 18px 28px rgba(19, 15, 52, 0.16)"></video>
+        </div>
+        <div class="plate" data-plate="3" style="position: absolute; inset: 0; opacity: 0; transform: scale(.96); display: flex; align-items: center; justify-content: center">
+          <div class="sig-card"><span class="sig-word">Signify</span><span class="sig-sub">ASL → text → speech · in the browser</span></div>
         </div>
         <div id="b-cap" style="position: absolute; left: 0; bottom: -34px; opacity: 0; transition: opacity .5s ease; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6A75">Fig. 02 · ClearNote rev B</div>
       </div>
@@ -162,11 +175,23 @@ html{scroll-behavior:smooth}
         <a class="study" href="study-arch.html">Open the study <span aria-hidden="true">→</span></a>
       </div>
       <div data-entry="2" class="entry" style="min-height: min(100vh, 900px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 clamp(20px, 5vw, 56px)">
-        <div class="m-plate"><img src="assets/mega-can.png" alt="Mega-CAN gateway board, top view" loading="lazy"></div>
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6A75">03 · Board design / Firmware · UMass Robotics</span>
+        <div class="m-plate"><video src="assets/megacan-leg.mp4" poster="assets/megacan-leg.webp" autoplay muted loop playsinline preload="metadata" aria-label="Bench video: Mega-CAN driving a Robstride 02 leg from a Raspberry Pi" style="width: 100%; display: block"></video></div>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6A75">03 · Board design / Firmware · Bring-up done, integration next</span>
         <h2 style="margin: 16px 0 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.02em">Mega‑CAN</h2>
-        <p style="margin: 0 0 22px; max-width: 34rem; font-size: 16px; line-height: 1.8; color: #6E6A75">The gateway at the center of the quadruped: one gigabit Ethernet link up to the Jetson, CAN buses out to the actuators. A 6‑layer board I co‑designed, and the Zephyr firmware that brings it up.</p>
+        <p style="margin: 0 0 22px; max-width: 34rem; font-size: 16px; line-height: 1.8; color: #6E6A75">The gateway at the center of the quadruped: one gigabit Ethernet link up to the Jetson, CAN buses out to the actuators. A 6‑layer board I co‑designed, and the Zephyr firmware that brings it up. On the bench it now works end to end: a Raspberry Pi standing in for the Jetson drives a Robstride 02 leg over a 1000BASE‑T link and CAN 2.0B. Next: integration on the robot.</p>
+        <dl class="hall-stats">
+          <div><dt>Control rate</dt><dd class="v">500 Hz</dd><dd>0 of 2,500 packets lost</dd></div>
+          <div><dt>Round trip, p99</dt><dd class="v">1.00 ms</dd><dd>0.86 ms median</dd></div>
+          <div><dt>Leg sweep</dt><dd class="v">70°</dd><dd>0 of 2,711 packets lost</dd></div>
+        </dl>
         <a class="study" href="study-megacan.html">Open the study <span aria-hidden="true">→</span></a>
+      </div>
+      <div data-entry="3" class="entry" style="min-height: min(100vh, 900px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 clamp(20px, 5vw, 56px)">
+        <div class="m-plate"><div class="sig-card"><span class="sig-word">Signify</span><span class="sig-sub">ASL → text → speech · in the browser</span></div></div>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6A75">04 · Web frontend · HackUMass · Finished</span>
+        <h2 style="margin: 16px 0 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.02em">Signify</h2>
+        <p style="margin: 0 0 22px; max-width: 34rem; font-size: 16px; line-height: 1.8; color: #6E6A75">A HackUMass team project that turns American Sign Language into text and speech. Signs are recognised on the visitor’s own device, in the browser: nothing to install, and no video is uploaded. I built the frontend. A friend is now taking it into her grade‑school work.</p>
+        <a class="study" href="https://usesignify.com/" target="_blank" rel="noopener">Try it at usesignify.com <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -292,6 +317,13 @@ html{scroll-behavior:smooth}
         <a class="study" href="project-seven.html">All entries <span aria-hidden="true">→</span></a>
       </div>
       
+        <a class="row" href="study-megacan.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 18px 12px; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
+          <span style="flex: 0 0 110px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">2026-12-02</span>
+          <div style="flex: 0 0 150px; height: 84px; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 10px; overflow: hidden; background-color: #FFFFFF"><img src="assets/megacan-leg.webp" alt="Bench setup: Raspberry Pi, Mega-CAN and a Robstride 02 leg" loading="lazy" style="width: 100%; height: 100%; display: block; object-fit: cover"></div>
+          <span style="flex: 1 1 280px; font-size: 16px; line-height: 1.5">A Raspberry Pi drove a Robstride 02 leg over gigabit Ethernet and CAN: 500 Hz, 1.00 ms p99, 0 of 2,711 packets lost.</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Mega-CAN</span>
+        </a>
+      
         <a class="row" href="project-ember.html" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 18px 12px; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
           <span style="flex: 0 0 110px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">2026-11-22</span>
           <div style="flex: 0 0 150px; height: 84px; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 10px; overflow: hidden; background-color: #FFFFFF"><img src="assets/ember-blocks.svg" alt="EMBER block diagram" loading="lazy" style="width: 100%; height: 100%; display: block; object-fit: cover"></div>
@@ -414,7 +446,8 @@ html{scroll-behavior:smooth}
     if(springDelay) setTimeout(function(){ springDelay=0; startSprings(); },springDelay); else startSprings();
     var plates=[].slice.call(document.querySelectorAll('[data-plate]')), entries=[].slice.call(document.querySelectorAll('[data-entry]'));
     var cap=document.getElementById('b-cap'), works=document.getElementById('works'), cur=null;
-    var caps=['Fig. 02 · ClearNote rev B','Fig. 03 · ARCH v1','Fig. 04 · Mega‑CAN gateway'];
+    var caps=['Fig. 02 · ClearNote rev B','Fig. 03 · ARCH v1','Fig. 04 · Mega‑CAN: Pi → gigabit Ethernet → CAN → Robstride 02','Fig. 05 · Signify'];
+    [].slice.call(document.querySelectorAll('video[autoplay]')).forEach(function(v){ v.muted=true; var p=v.play(); if(p&&p.catch) p.catch(function(){}); });
     function set(i){ if(i===cur) return; cur=i;
       plates.forEach(function(p,j){ p.style.opacity=j===i?'1':'0'; p.style.transform=j===i?'none':'scale(.96)'; });
       entries.forEach(function(e,j){ e.classList.toggle('on',j===i); });
