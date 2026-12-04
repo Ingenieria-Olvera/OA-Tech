@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OA·Tech · AR glasses · Shop</title>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/oa.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background-color:#F5F3EE}
+.pg{animation:pgin .6s cubic-bezier(.22,.61,.36,1) both}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.navlink{text-decoration:none;padding:12px 4px;color:inherit}
+.navlink:hover{color:#211A5C;text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
+.btn{transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,15,52,.18)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.study{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:inherit;text-decoration:underline;text-decoration-color:#B8733A;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.study:hover{color:#211A5C}
+.study span{display:inline-block;transition:transform .2s ease}
+.study:hover span{transform:translateX(4px)}
+.lk{color:#130F34;text-decoration:none}
+.lk:hover{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:4px}
+.pn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#130F34;padding:24px 0;transition:color .2s ease}
+.pn:hover{color:#211A5C}
+.pn:hover .pn-t{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.pg{animation:none}.rv{transform:none}}
+</style>
+<link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body>
+<div class="pg" style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
+  <header style="padding: 16px 16px 0">
+    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <a href="index.html" style="flex: 1 1 0; display: flex; align-items: center; gap: 14px; text-decoration: none; color: #130F34">
+          <svg class="hdr-logo" role="img" aria-label="OA·Tech logo" viewBox="100 230 1300 960" style="height: 44px; width: auto; display: block; overflow: visible"><circle cx="558.89" cy="758.34" r="384.5" fill="none" stroke="#130F34" stroke-width="51"></circle><line x1="926.69" y1="878.04" x2="1084.94" y2="277.95" stroke="#130F34" stroke-width="46.5"></line><line x1="1361.6" y1="1092.7" x2="1108.16" y2="277.95" stroke="#130F34" stroke-width="75"></line><circle cx="782.37" cy="1122.84" r="284.1" fill="#EDEAE2"></circle><line x1="109.27" y1="1122.84" x2="1343.44" y2="488.71" stroke="#EDEAE2" stroke-width="29.25"></line><line x1="109.27" y1="1122.84" x2="1343.65" y2="488.56" stroke="#130F34" stroke-width="17.25"></line><polygon points="1339.3,480.6 1357.45,481.53 1347.57,496.78" fill="#130F34"></polygon><circle cx="1084.94" cy="277.95" r="23.2" fill="#130F34"></circle></svg>
+          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em">OA·Tech</span>
+        </a>
+        <nav aria-label="Main" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
+          <a class="navlink" href="index.html#works">Works</a>
+          <a class="navlink" href="index.html#shop" aria-current="page" style="text-decoration: underline; text-decoration-color: #B8733A; text-underline-offset: 6px">Shop</a>
+          <a class="navlink" href="library.html">Library</a>
+          <a class="navlink" href="freelance.html">Freelance</a>
+        </nav>
+        <div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
+          <a class="navlink" href="https://oa-tech.dev/resume.pdf">Résumé</a>
+          <a class="btn" href="freelance.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: #130F34; color: #F5F3EE; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 80px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 22px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75; font-size: 12px"><a class="lk" href="index.html" style="color: #6E6A75">The Shop</a> / AR glasses</span>
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(56px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.02em">AR glasses</h1>
+    <p style="margin: 0; max-width: 44rem; font-size: 20px; line-height: 1.6; color: #4E4A57">ARCH v2: glasses-first smart glasses. A simple monochrome heads-up display, bone conduction audio and a pocket charging case, built from the board up.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: 16px; background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; overflow: hidden">
+      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Stage</span><span style="font-size: 17px">Logged</span></div>
+      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Started</span><span style="font-size: 17px">Feb 2025</span></div>
+      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Last update</span><span style="font-size: 17px">2026-11-30</span></div>
+      <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fields</span><span style="font-size: 17px">Optics · Electrical · Firmware</span></div>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box">
+    <figure class="rv" data-reveal style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+      <div class="am" id="am">
+        <style>
+          .am{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+          @media (max-width:860px){.am{grid-template-columns:minmax(0,1fr)}.am-rail{max-height:420px}}
+          @media (max-width:600px){.am-stage{aspect-ratio:4/3;max-height:none}}
+          .am-stage{position:relative;background:#EDEAE2;border:1px solid rgba(19,15,52,.14);border-radius:22px;overflow:hidden;aspect-ratio:16/10;min-height:300px;max-height:72vh;width:100%}
+          .am-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+          .am-stage canvas:active{cursor:grabbing}
+          .am-read{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;font-size:13px;line-height:1.5;background:#FBFAF7;border-top:1px solid rgba(19,15,52,.14);color:#4E4A57;min-height:2.8em}
+          .am-read b{color:#130F34;font-weight:600}
+          .am-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px}
+          .am-tools button{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#130F34;background:transparent;border:1px solid #130F34;border-radius:999px;padding:7px 13px;cursor:pointer}
+          .am-tools button:hover{background:#130F34;color:#F5F3EE}
+          .am-tools button:focus-visible,.am input:focus-visible{outline:2px solid #130F34;outline-offset:2px}
+          .am-tog{display:flex;align-items:center;gap:7px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4E4A57}
+          .am input{accent-color:#130F34}
+          .am-rail{background:#EDEAE2;border:1px solid rgba(19,15,52,.14);border-radius:18px;padding:14px 14px 10px;min-width:0;max-height:640px;overflow:auto}
+          .am-rail ul{list-style:none;margin:0;padding:0}
+          .am-grp{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#6E6A75;margin:12px 0 4px}
+          .am-grp:first-child{margin-top:0}
+          .am-part{padding:5px 6px;border-radius:8px;border:1px solid transparent}
+          .am-part.hot{border-color:#130F34;background:#F5F3EE}
+          .am-part label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;color:#130F34}
+          .am-chip{width:10px;height:10px;border-radius:3px;flex:none}
+          .am-pd{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#6E6A75;margin:1px 0 0 36px;overflow-wrap:anywhere;line-height:1.45}
+        </style>
+        <div>
+          <div class="am-stage" id="am-stage">
+            <canvas id="am-c" aria-label="Interactive 3D model of the ARCH v2 glasses with internal parts"></canvas>
+            <div class="am-read" id="am-read">Loading the 3D model…</div>
+          </div>
+          <div class="am-tools">
+            <span role="group" aria-label="Camera views" style="display: flex; gap: 6px; flex-wrap: wrap">
+              <button type="button" data-am-view="iso">Angled</button>
+              <button type="button" data-am-view="front">Front</button>
+              <button type="button" data-am-view="side">Side</button>
+              <button type="button" data-am-view="top">Top</button>
+            </span>
+            <label class="am-tog" for="am-xray"><input type="checkbox" id="am-xray" checked>See through frame</label>
+            <label class="am-tog" for="am-auto"><input type="checkbox" id="am-auto">Auto-rotate</label>
+          </div>
+        </div>
+        <aside class="am-rail" aria-label="Parts"><ul id="am-parts"></ul></aside>
+      </div>
+      <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fig. 1 · ARCH v2 layout model · every part at real scale (1 unit = 1 mm) · drag to rotate, scroll or pinch to zoom, hover or tap a part</figcaption>
+    </figure>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+      <div class="rv" data-reveal style="display: flex; flex-direction: column; gap: 16px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">What it is</span>
+        <p style="margin: 0; font-size: 18px; line-height: 1.8">The display shows what matters and gets out of the way; heavy compute lives on a machine at home. Architecture is locked and display sourcing is open. Rev A is pre-schematic. In the model above, parts with datasheet dimensions are marked as such; the rest are placeholders until the board exists.</p>
+      </div><div class="rv" data-reveal style="display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Where this started</span><p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">ARCH v1 (Feb to May 2025) was a 3D-printed frame with an OLED panel reflecting off a 45° mirror into the lens, plus Bluetooth audio, media keys and an AI assistant hook. It worked. A transparent OLED attempt did not, because the eye cannot focus on an image sitting on the lens itself. That lesson is why v2 uses a real waveguide combiner. The whole v1 build, with photos, is in the Hall: <a class="lk" href="study-arch.html">ARCH v1</a>. Its code is at <a class="lk" href="https://github.com/Ingenieria-Olvera/Arch" target="_blank" rel="noopener">github.com/Ingenieria-Olvera/Arch</a>.</p>
+      </div>
+      <div class="rv" data-reveal style="display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">System decisions</span><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 36px; line-height: 1.05">One brain, one flex, two cells</h2><div tabindex="0" role="region" aria-label="System decisions" style="overflow-x: auto; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 14px; background-color: #FBFAF7"><table style="border-collapse: collapse; width: 100%">
+<thead><tr><th scope="col" style="text-align: left; padding: 10px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #6E6A75; border-bottom: 1px solid #130F34">Block</th><th scope="col" style="text-align: left; padding: 10px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #6E6A75; border-bottom: 1px solid #130F34">Choice</th><th scope="col" style="text-align: left; padding: 10px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #6E6A75; border-bottom: 1px solid #130F34">Status</th></tr></thead><tbody><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Compute</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">ESP32-S3FH4R2 (QFN56, 7 × 7 mm, 4 MB flash + 2 MB PSRAM in package), ESP-IDF on FreeRTOS. One brain in one temple; the other temple is peripheral-only.</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B43; white-space: nowrap">Decided</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Link</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">Glasses to phone over BLE, phone to home desktop over Tailscale. Heavy compute stays off the glasses.</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B43; white-space: nowrap">Decided</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Audio</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">Hybrid: bone conduction for mids and highs, a small open-ear speaker for bass. Digital crossover (biquads in firmware) into two I2S amps on one stereo bus. Transducer decoupled from the frame in silicone.</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B43; white-space: nowrap">Decided</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Mics</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">Two PDM MEMS mics on the opposite temple from the transducer, echo cancellation in firmware.</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B43; white-space: nowrap">Decided</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Power</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">Two matched LiPo cells in parallel (one per ear tip) into a single PMIC with USB power path.</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B43; white-space: nowrap">Decided</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Interconnect</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">One rolled-annealed-copper FPC across the front, service loops at the hinges. Target: 20 folds a day for 5 years (about 36,500 cycles).</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B43; white-space: nowrap">Decided</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Boards</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">4-layer rigid boards in each temple; flex bought separately.</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #1F6B43; white-space: nowrap">Decided</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Case</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">Pogo pins in the case, flat gold pads on the glasses: VBUS, D−, D+, GND. Native USB means charging and flashing over the same four pads. Hall sensor for lid-closed sleep. v1 case is a passive dock.</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A5A00; white-space: nowrap">Pad location open</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Display</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">Side-mounted projector into a waveguide lens, monochrome HUD (the Even G2 approach, not full AR).</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A3362A; white-space: nowrap">Sourcing open</span></td></tr><tr><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 600; white-space: nowrap">Camera</td><td style="padding: 12px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top; font-size: 15px; line-height: 1.6; color: #2E2A3D; min-width: 260px">Footprint and connector reserved; not populated in rev A.</td><td style="padding: 14px 14px; border-bottom: 1px solid rgba(19, 15, 52, 0.12); vertical-align: top"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A5A00; white-space: nowrap">Deferred</span></td></tr></tbody></table></div>
+      </div>
+      <div class="rv" data-reveal style="display: flex; flex-direction: column; gap: 16px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">The hard part</span><h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 36px; line-height: 1.05">The display</h2><p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">A diffractive waveguide is made with lithography; it cannot be built on a bench. It is also matched to its own projector, so lenses pulled from one product will not work with another light engine. The real question is where to buy a matched projector-plus-waveguide set at one-unit quantities.</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px"><div style="background-color: #FBFAF7; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A5A00; white-space: nowrap">Leading option</span><h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.15">Micro-LED light engine + waveguide</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E4A57">Monochrome micro-LED projectors exist in very small packages (one reference engine is 8.2 × 8.8 × 10.5 mm). Pricing and small-order access unconfirmed; inquiry pending.</p></div><div style="background-color: #FBFAF7; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A3362A; white-space: nowrap">Evaluated, on hold</span><h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.15">0.23″ micro-OLED waveguide module</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E4A57">Side-mounted engine on a 1.7 mm plate, 640 × 400 full color, 24° FOV, 600+ nits, 10.6 g, about $500 for one. Needs a MIPI stream, which the ESP32-S3 cannot drive. No datasheet yet.</p></div><div style="background-color: #FBFAF7; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #A3362A; white-space: nowrap">Ruled out</span><h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.15">Reusing retail smart-glasses lenses</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E4A57">Not sold as spare parts as far as I could find, and matched to a proprietary projector.</p></div><div style="background-color: #FBFAF7; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A5A00; white-space: nowrap">Fallback</span><h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 22px; line-height: 1.15">Reflective combiner (the v1 method)</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4E4A57">Proven in v1. Lets the electronics move forward against a standard display header while sourcing lands.</p></div></div></div>
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #130F34; padding-bottom: 14px">
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75; font-size: 12px">Build log · newest first</span>
+          <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #6E6A75">6 entries</span>
+        </div>
+        <div style="border-left: 1.5px solid rgba(19, 15, 52, 0.3); margin-left: 7px; padding-left: 36px; display: flex; flex-direction: column; gap: 56px">
+            <article class="rv" data-reveal style="position: relative; display: flex; flex-direction: column; gap: 12px">
+              <span aria-hidden="true" style="position: absolute; left: -45px; top: 3px; width: 15px; height: 15px; border-radius: 999px; background-color: #130F34; border: 1.5px solid #130F34; box-sizing: border-box"></span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">2026-11-30</span>
+              <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.1">Opened the build log</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4E4A57">Published the layout model and this page as the start of an open record for ARCH.</p>
+            </article>
+            <article class="rv" data-reveal style="position: relative; display: flex; flex-direction: column; gap: 12px">
+              <span aria-hidden="true" style="position: absolute; left: -45px; top: 3px; width: 15px; height: 15px; border-radius: 999px; background-color: #F5F3EE; border: 1.5px solid #130F34; box-sizing: border-box"></span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">2026-11-27 · Evaluated</span>
+              <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.1">A micro-OLED waveguide module, and the ESP32-C5</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4E4A57">The 0.23″ module is the right physical layout, but it is a full-color video engine with a MIPI input: more display and more compute than a text HUD needs. The ESP32-C5 has dual-band Wi-Fi 6 and BLE in a 6 × 6 mm QFN48, but one RISC-V core and no camera or LCD interface listed, and as a module (15.4 × 21.3 mm) it is larger than a bare S3. Staying on the S3 for now.</p>
+            </article>
+            <article class="rv" data-reveal style="position: relative; display: flex; flex-direction: column; gap: 12px">
+              <span aria-hidden="true" style="position: absolute; left: -45px; top: 3px; width: 15px; height: 15px; border-radius: 999px; background-color: #F5F3EE; border: 1.5px solid #130F34; box-sizing: border-box"></span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">2026-11-27 · What broke</span>
+              <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.1">The bone transducer does not fit</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4E4A57">Built the 3D layout model. Main finding: the temple interior is about 6 × 10 mm, so the off-the-shelf bone transducer (21.5 × 14.5 × 7.9 mm, 9.6 g) does not fit. Need a part around 5 mm thick. Added a 14 mm plastic-only antenna zone behind the MCU.</p>
+            </article>
+            <article class="rv" data-reveal style="position: relative; display: flex; flex-direction: column; gap: 12px">
+              <span aria-hidden="true" style="position: absolute; left: -45px; top: 3px; width: 15px; height: 15px; border-radius: 999px; background-color: #F5F3EE; border: 1.5px solid #130F34; box-sizing: border-box"></span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Nov 2026 · Decision</span>
+              <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.1">Charging case: pads, not a port</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4E4A57">Pogo pins in the case, pads on the glasses, with TVS and reverse-polarity protection at the pads since they touch skin.</p>
+            </article>
+            <article class="rv" data-reveal style="position: relative; display: flex; flex-direction: column; gap: 12px">
+              <span aria-hidden="true" style="position: absolute; left: -45px; top: 3px; width: 15px; height: 15px; border-radius: 999px; background-color: #F5F3EE; border: 1.5px solid #130F34; box-sizing: border-box"></span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Sep 2026 · Decision</span>
+              <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.1">Locked the core architecture</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4E4A57">Single ESP32-S3 brain, one FPC across the bridge, hybrid bone plus air audio, parallel cells, 4-layer boards.</p>
+            </article>
+            <article class="rv" data-reveal style="position: relative; display: flex; flex-direction: column; gap: 12px">
+              <span aria-hidden="true" style="position: absolute; left: -45px; top: 3px; width: 15px; height: 15px; border-radius: 999px; background-color: #F5F3EE; border: 1.5px solid #130F34; box-sizing: border-box"></span>
+              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Feb–May 2025 · Started</span>
+              <h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 32px; line-height: 1.1">ARCH v1 built and working</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4E4A57">45° mirror combiner, Bluetooth audio, media keys. The transparent-OLED attempt failed: the eye cannot focus on an image on the lens.</p>
+            </article>
+        </div>
+      </div>
+    </div>
+    <aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Linked notes</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E4A57">No notes yet.</p>
+        <a class="study" href="library.html" style="margin-top: 4px">All notes <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">What it taught me</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E4A57">The eye cannot focus on an image sitting on the lens; a combiner has to put it at a distance.</p><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E4A57">A waveguide and its projector are a matched set. Buy them together or not at all.</p><p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E4A57">The temple is about 6 × 10 mm inside, so the parts have to fit the frame, not the other way round.</p>
+      </div>
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Next on the bench</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E4A57">Get datasheets and small-order pricing for a monochrome light engine with its matched waveguide. Find a bone transducer around 5 mm thick and set a per-temple weight budget. Start schematic capture for the compute temple in Altium.</p>
+      </div>
+      <div class="rv" data-reveal style="border: 1px dashed rgba(19, 15, 52, 0.3); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Connected projects</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="lk" href="study-clearnote.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid #130F34; border-radius: 999px; padding: 6px 12px">ClearNote</a><a class="lk" href="study-arch.html" style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; border: 1px solid #130F34; border-radius: 999px; padding: 6px 12px">ARCH in the Hall</a></div>
+      </div>
+    </aside>
+  </section>
+
+  <nav aria-label="More projects" style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; margin-top: 112px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 40px; border-top: 1px solid #130F34; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
+      <a class="pn" href="project-actuator.html"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">← Previous</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1.05">Torque actuator</span></a>
+      <a class="pn" href="index.html" style="align-items: center; text-align: center; justify-content: center"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Back to</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500">All of the Shop</span></a>
+      <a class="pn" href="project-umr.html" style="align-items: flex-end; text-align: right"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Next →</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1.05">OA-Tech × UMass Robotics</span></a>
+    </div>
+  </nav>
+
+  <footer style="padding: 96px 16px 16px">
+    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; max-width: 1408px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em">
+      <span>OA·Tech · Jonathan Olvera-Aguilera · Western Massachusetts</span>
+      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://oa-tech.dev/resume.pdf" style="color: #130F34">Résumé</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>window.addEventListener("load",function(){(function w(){if(!window.OA){setTimeout(w,200);return;}OA.reveals();})();});</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ARCH v2 layout model (from the ARCH artifact, re-skinned for V4.1). Needs three.js r128 as window.THREE. */
+(function(){
+var readout=document.getElementById('am-read');
+if(!readout) return;
+if(!window.THREE){readout.textContent='The 3D library did not load. Reload the page.';return;}
+var T=window.THREE;
+var stage=document.getElementById('am-stage'),canvas=document.getElementById('am-c');
+var renderer;
+try{renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}
+catch(e){readout.textContent='This browser could not start WebGL, so the 3D model is unavailable.';return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new T.Scene();
+var camera=new T.PerspectiveCamera(30,1.5,1,3000);
+scene.add(new T.HemisphereLight(0xffffff,0x8a8478,0.95));
+var key=new T.DirectionalLight(0xffffff,0.85);key.position.set(140,220,280);scene.add(key);
+var back=new T.DirectionalLight(0xffffff,0.3);back.position.set(-220,-80,-140);scene.add(back);
+var rig=new T.Group();scene.add(rig);
+
+/* ---- helpers ---- */
+var shellMats=[];
+var SH=new T.MeshStandardMaterial({color:0x130F34,roughness:.5,metalness:.2,transparent:true,opacity:.12,depthWrite:false,side:T.DoubleSide});
+shellMats.push(SH);
+function hex(n){return '#'+('000000'+n.toString(16)).slice(-6);}
+function drawRR(p,w,h,r,oy){oy=oy||0;var x=-w/2,y=-h/2+oy;
+  p.moveTo(x+r,y);p.lineTo(x+w-r,y);p.quadraticCurveTo(x+w,y,x+w,y+r);
+  p.lineTo(x+w,y+h-r);p.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  p.lineTo(x+r,y+h);p.quadraticCurveTo(x,y+h,x,y+h-r);
+  p.lineTo(x,y+r);p.quadraticCurveTo(x,y,x+r,y);return p;}
+function bx(parent,w,h,d,x,y,z,m,edge){
+  var mesh=new T.Mesh(new T.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);parent.add(mesh);
+  if(edge){mesh.add(new T.LineSegments(new T.EdgesGeometry(mesh.geometry),
+    new T.LineBasicMaterial({color:0x130F34,transparent:true,opacity:.4})));}
+  return mesh;}
+function tipFrame(parent,s){var g=new T.Group();g.position.set(s*68,4,-105);g.rotation.x=-0.35;parent.add(g);return g;}
+
+/* ---- frame shell: rims, bridge, end pieces, temples, ear tips ---- */
+var rimShape=drawRR(new T.Shape(),56,46,11);
+rimShape.holes.push(drawRR(new T.Path(),51,38,8,-1.5));
+var rimGeo=new T.ExtrudeGeometry(rimShape,{depth:5,bevelEnabled:false,curveSegments:10});
+rimGeo.translate(0,0,-2.5);
+[-1,1].forEach(function(s){
+  var rim=new T.Mesh(rimGeo,SH);rim.position.x=s*36;rig.add(rim);
+  bx(rig,8,28,12,s*68,9,0,SH);
+  bx(rig,6,10,99,s*68,4,-55.5,SH);
+  bx(tipFrame(rig,s),6,9,30,0,0,-15,SH);
+});
+bx(rig,18,8,5,0,18,0,SH);
+
+/* ---- part registry ---- */
+var parts=[];
+function newPart(id,name,group,color,dims,note){
+  var mat=new T.MeshStandardMaterial({color:color,roughness:.5,metalness:.15,emissive:color,emissiveIntensity:0});
+  var g=new T.Group();rig.add(g);
+  var p={id:id,name:name,group:group,color:color,dims:dims,note:note,g:g,mat:mat,mats:[mat],meshes:[]};
+  parts.push(p);return p;}
+function pbx(p,parent,w,h,d,x,y,z,mat){
+  var m=bx(parent||p.g,w,h,d,x,y,z,mat||p.mat,true);
+  if(mat&&p.mats.indexOf(mat)<0)p.mats.push(mat);
+  m.userData.part=p;p.meshes.push(m);return m;}
+function ghost(color,op){return new T.MeshStandardMaterial({color:color,emissive:color,emissiveIntensity:0,transparent:true,opacity:op,depthWrite:false,roughness:.6});}
+
+var SC=-1,SP=1,cx=SC*68,px=SP*68;
+/* ---- compute temple (x negative) ---- */
+var mcu=newPart('mcu','ESP32-S3FH4R2 + compute board','Compute',0x3b82f6,
+  'chip 7 x 7 mm QFN56 / board about 26 x 7 x 1.6 mm (placeholder)',
+  'Single brain. The board also carries two I2S amps (MAX98357A class).');
+pbx(mcu,null,1.6,7,26,cx-1.4,4,-21);
+pbx(mcu,null,1.2,7,7,cx,4,-17.5);
+pbx(mcu,null,1,3,3,cx-0.2,4,-26);
+pbx(mcu,null,1,3,3,cx-0.2,4,-30);
+
+var ant=newPart('ant','Antenna keepout','Compute',0xef6a5a,
+  '14 mm of plastic-only frame on the outer face (placeholder)',
+  'Wi-Fi and BLE antenna zone. No metal, no battery next to it.');
+pbx(ant,null,3,9,14,cx-1.5,4,-43,ghost(0xef6a5a,.3));
+
+var drv=newPart('drv','Peripheral board','Compute',0x38bdf8,
+  'about 22 x 7 x 1.6 mm (placeholder)',
+  'Display driver, mic interface, FPC landing. No compute on this side.');
+pbx(drv,null,1.6,7,22,px+1.4,4,-19);
+pbx(drv,null,1,4,4,px,4,-14);
+pbx(drv,null,1,4,4,px,4,-24);
+
+/* ---- power ---- */
+var pmic=newPart('pmic','PMIC / charger board','Power',0xf59e0b,
+  'about 10 x 7 x 1.6 mm (placeholder)',
+  'Charger, 3.3 V rail, power path for the pogo pads.');
+pbx(pmic,null,1.6,7,10,cx-1.4,4,-57);
+pbx(pmic,null,1,4,4,cx-0.2,4,-57);
+
+var b1=newPart('batt1','LiPo cell, compute temple','Power',0xfb923c,
+  '4 x 7 x 26 mm in the ear tip, about 100-150 mAh (assumed)',
+  'Two matched cells in parallel into one PMIC.');
+pbx(b1,tipFrame(b1.g,SC),4,7,26,0,0.3,-15);
+var b2=newPart('batt2','LiPo cell, peripheral temple','Power',0xfdba74,
+  '4 x 7 x 26 mm in the ear tip, about 100-150 mAh (assumed)',
+  'Matched to the first cell. Balances weight across both sides.');
+pbx(b2,tipFrame(b2.g,SP),4,7,26,0,0.3,-15);
+
+var pogo=newPart('pogo','Pogo pads (VBUS, D-, D+, GND)','Power',0xfacc15,
+  '4 pads, 1.8 x 1.8 mm each, on the ear tip underside (location TBD)',
+  'Flat gold pads on the glasses, spring pins in the case.');
+var pf=tipFrame(pogo.g,SC);
+[-19,-21.6,-24.2,-26.8].forEach(function(z){pbx(pogo,pf,1.8,0.5,1.8,0,-4.7,z);});
+
+/* ---- audio ---- */
+var bone=newPart('bone','Bone conduction transducer','Audio',0xa855f7,
+  'target 14 x 10 x 5 mm; the listed part is 21.5 x 14.5 x 7.9 mm, 9.6 g',
+  'Rides on the inner face against the skull behind the temple bone. Decouple it with silicone.');
+pbx(bone,null,5,10,14,cx+0.5,4,-69);
+var spk=newPart('spk','Bass speaker (open-ear)','Audio',0xc084fc,
+  '9 x 7 x 3.5 mm (placeholder)',
+  'Fills in low frequencies that bone conduction misses. Aims at the ear canal.');
+pbx(spk,null,3.5,7,9,cx+1.25,4,-85);
+
+/* ---- optics ---- */
+var proj=newPart('proj','Micro-LED projectors (2)','Optics',0x22c55e,
+  '8.2 x 8.8 x 10.5 mm each (reference-kit projector)',
+  'One in each front corner, firing into the lens edge.');
+[SC,SP].forEach(function(s){pbx(proj,null,8.2,8.8,10.5,s*68,14,0);});
+
+var wg=newPart('wg','Waveguide lenses (2)','Optics',0x4ade80,
+  'about 2 mm thick, 51 x 38 mm opening (frame size is a placeholder)',
+  'The part you cannot make yourself. Must be bought as a matched set with the projector.');
+var lensMat=ghost(0x7fd6ff,.2);wg.mats.push(lensMat);
+var patchMat=ghost(0x4ade80,.55);wg.mats.push(patchMat);
+var lensGeo=new T.ExtrudeGeometry(drawRR(new T.Shape(),51,38,8,-1.5),{depth:1.6,bevelEnabled:false});
+lensGeo.translate(0,0,-0.8);
+[SC,SP].forEach(function(s){
+  var m=new T.Mesh(lensGeo,lensMat);m.position.x=s*36;m.userData.part=wg;wg.g.add(m);wg.meshes.push(m);
+  pbx(wg,null,26,14,0.4,s*34,-1,0.4,patchMat);
+  pbx(wg,null,6,9,0.4,s*59,12,0.4,patchMat);
+});
+
+/* ---- sensing and links ---- */
+var mics=newPart('mics','MEMS microphones (2)','Sensing & links',0x14b8a6,
+  '3.2 x 1.5 x 3.5 mm each (placeholder)',
+  'Both on the peripheral temple, 28 mm apart, away from the bone transducer to limit echo.');
+pbx(mics,null,3.2,1.5,3.5,px+0.5,-0.4,-12);
+pbx(mics,null,3.2,1.5,3.5,px+0.5,-0.4,-40);
+
+var cam=newPart('cam','Camera (optional, not in rev A)','Sensing & links',0xf472b6,
+  '6 x 6 x 5 mm DVP module (placeholder)',
+  'Footprint and FPC connector reserved. Add a hardware recording LED if it ever ships.');
+pbx(cam,null,6,6,5,0,18,3,ghost(0xf472b6,.4));
+
+var fpc=newPart('fpc','FPC across the bridge','Sensing & links',0xe0a030,
+  '136 x 4 x 0.3 mm, rolled annealed copper',
+  'One flex through the top of the front, with a service loop at each hinge.');
+pbx(fpc,null,136,0.3,4,0,20.25,0);
+[SC,SP].forEach(function(s){
+  pbx(fpc,null,4,11.6,0.3,s*68,14.5,-1);
+  pbx(fpc,null,4,0.3,22,s*68,8.7,-17);
+});
+
+/* ---- parts rail ---- */
+var TOUCH=!!(window.matchMedia&&(matchMedia('(pointer: coarse)').matches||matchMedia('(hover: none)').matches));
+var DEFAULT_TEXT='<b>Frame about 144 x 46 x 140 mm</b> (placeholder). '+(TOUCH?'Tap a part.':'Hover a part.');
+var list=document.getElementById('am-parts');
+var rows={};
+['Compute','Power','Audio','Optics','Sensing & links'].forEach(function(gname){
+  var h=document.createElement('li');h.className='am-grp';h.textContent=gname;list.appendChild(h);
+  parts.filter(function(p){return p.group===gname;}).forEach(function(p){
+    var li=document.createElement('li');li.className='am-part';
+    var lab=document.createElement('label');lab.setAttribute('for','am-cb-'+p.id);
+    var cb=document.createElement('input');cb.type='checkbox';cb.id='am-cb-'+p.id;cb.checked=true;
+    var chip=document.createElement('span');chip.className='am-chip';chip.style.background=hex(p.color);
+    var pn=document.createElement('span');pn.textContent=p.name;
+    lab.appendChild(cb);lab.appendChild(chip);lab.appendChild(pn);
+    var pd=document.createElement('div');pd.className='am-pd';pd.textContent=p.dims;
+    li.appendChild(lab);li.appendChild(pd);list.appendChild(li);rows[p.id]=li;
+    cb.addEventListener('change',function(){p.g.visible=cb.checked;});
+    li.addEventListener('mouseenter',function(){setHot(p);});
+    li.addEventListener('mouseleave',function(){setHot(null);});
+    cb.addEventListener('focus',function(){setHot(p);});
+    cb.addEventListener('blur',function(){setHot(null);});
+  });
+});
+
+function setHot(p){
+  parts.forEach(function(q){
+    q.mats.forEach(function(m){m.emissiveIntensity=(q===p)?0.55:0;});
+    rows[q.id].classList.toggle('hot',q===p);
+  });
+  if(p){
+    var b=document.createElement('b');b.textContent=p.name;
+    readout.textContent='';readout.appendChild(b);
+    readout.appendChild(document.createTextNode(' · '+p.dims+'. '+p.note));
+  }else{readout.innerHTML=DEFAULT_TEXT;}
+}
+setHot(null);
+
+/* ---- toggles ---- */
+document.getElementById('am-xray').addEventListener('change',function(e){
+  shellMats.forEach(function(m){
+    m.transparent=e.target.checked;m.opacity=e.target.checked?0.12:1;m.depthWrite=!e.target.checked;m.needsUpdate=true;
+  });
+});
+var auto=false;
+document.getElementById('am-auto').addEventListener('change',function(e){auto=e.target.checked;});
+
+/* ---- orbit camera ---- */
+var target=new T.Vector3(0,2,-50);
+var cur={yaw:-0.75,pitch:0.32,dist:440},goal={yaw:-0.75,pitch:0.32,dist:440};
+var base=440,userZoom=false;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ease=reduce?1:0.14;
+var VIEWS={iso:{yaw:-0.75,pitch:0.32},front:{yaw:0,pitch:0.04},side:{yaw:-Math.PI/2,pitch:0.02},top:{yaw:0,pitch:1.5}};
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+document.querySelectorAll('[data-am-view]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var v=VIEWS[btn.getAttribute('data-am-view')];
+    goal.yaw=v.yaw;goal.pitch=v.pitch;goal.dist=base;userZoom=false;
+  });
+});
+function resize(){
+  var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+  base=430/Math.min(1,(w/h)/1.45);
+  if(!userZoom){goal.dist=base;cur.dist=base;}
+}
+if(window.ResizeObserver){new ResizeObserver(resize).observe(stage);}
+window.addEventListener('resize',resize);resize();
+
+var pts=new Map();
+canvas.addEventListener('pointerdown',function(e){
+  canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+});
+canvas.addEventListener('pointermove',function(e){
+  if(!pts.has(e.pointerId)){hover(e);return;}
+  var p=pts.get(e.pointerId);
+  if(pts.size===1){
+    goal.yaw-=(e.clientX-p.x)*0.007;
+    goal.pitch=clamp(goal.pitch+(e.clientY-p.y)*0.006,-1.45,1.5);
+    cur.yaw=goal.yaw;cur.pitch=goal.pitch;
+  }else if(pts.size===2){
+    var other=null;pts.forEach(function(v,id){if(id!==e.pointerId)other=v;});
+    var d0=Math.hypot(p.x-other.x,p.y-other.y),d1=Math.hypot(e.clientX-other.x,e.clientY-other.y);
+    if(d1>0){goal.dist=clamp(goal.dist*d0/d1,150,900);cur.dist=goal.dist;userZoom=true;}
+  }
+  pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+});
+function endPtr(e){pts.delete(e.pointerId);}
+var downAt=null;
+canvas.addEventListener('pointerdown',function(e){downAt={x:e.clientX,y:e.clientY};});
+canvas.addEventListener('pointerup',function(e){ /* a tap (no drag) picks the part under the finger */
+  if(downAt&&Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y)<8)hover(e); downAt=null;});
+canvas.addEventListener('pointerup',endPtr);
+canvas.addEventListener('pointercancel',endPtr);
+canvas.addEventListener('pointerleave',function(e){if(!pts.size&&e.pointerType!=='touch')setHot(null);});
+canvas.addEventListener('wheel',function(e){
+  e.preventDefault();goal.dist=clamp(goal.dist*Math.exp(e.deltaY*0.0012),150,900);userZoom=true;
+},{passive:false});
+
+/* ---- hover picking ---- */
+var ray=new T.Raycaster(),ndc=new T.Vector2();
+function hover(e){
+  var r=canvas.getBoundingClientRect();
+  ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc,camera);
+  var meshes=[];parts.forEach(function(p){if(p.g.visible)p.meshes.forEach(function(m){meshes.push(m);});});
+  var hit=ray.intersectObjects(meshes,false)[0];
+  setHot(hit?hit.object.userData.part:null);
+}
+
+/* ---- render loop (paused while off screen) ---- */
+var visible=true;
+if(window.IntersectionObserver){new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(stage);}
+function frame(){
+  requestAnimationFrame(frame);
+  if(!visible)return;
+  if(auto&&!pts.size)goal.yaw+=0.004;
+  cur.yaw+=(goal.yaw-cur.yaw)*ease;cur.pitch+=(goal.pitch-cur.pitch)*ease;cur.dist+=(goal.dist-cur.dist)*ease;
+  camera.position.set(
+    target.x+cur.dist*Math.cos(cur.pitch)*Math.sin(cur.yaw),
+    target.y+cur.dist*Math.sin(cur.pitch),
+    target.z+cur.dist*Math.cos(cur.pitch)*Math.cos(cur.yaw));
+  camera.lookAt(target);
+  renderer.render(scene,camera);
+}
+frame();
+})();
+
+</script>
+</body>
+</html>

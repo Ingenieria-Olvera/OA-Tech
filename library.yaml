@@ -1,0 +1,157 @@
+# OA-Tech Library manifest.
+# A note goes public ONLY if it is listed here with publish: true.
+# source: path inside your Obsidian vault (the Mechatronics folder). No source = a stub card with a placeholder body.
+# state: Prediscussion | Discussion | Draft | Published
+# images: rename an embedded image to a file already in assets/notes/ (optional)
+#
+# PREVIEW LIST: proposed by Claude on 2026-11-30. Jonny to approve / cut before going live.
+
+projects: [Mega-CAN, ClearNote, SEVEN, EMBER, PARROT, UMass Robotics]
+
+notes:
+  # ---------- Mega-CAN ----------
+  - no: "0001"
+    title: "Mega-CAN V1 → V2: lessons learned"
+    project: Mega-CAN
+    field: Electrical, Firmware
+    state: Published
+    date: 2026-11-12
+    source: Electrical Engineering/UMR/R.O.V.E.R/GIGE Board/V2_LESSONS_LEARNED.md
+    publish: true
+  - no: "0010"
+    title: "Board bring-up, in order"
+    project: Mega-CAN
+    field: Electrical, Test
+    state: Published
+    date: 2026-10-21
+    source: Electrical Engineering/UMR/R.O.V.E.R/GIGE Board/Board Testing Best Practices.md
+    publish: false   # held: wait until Ian OKs being named
+  - no: "0011"
+    title: "Controlled impedance and magnetics"
+    project: Mega-CAN
+    field: Electrical
+    state: Published
+    date: 2026-06-21
+    source: Electrical Engineering/UMR/R.O.V.E.R/GIGE Board/Dawg Research/Controlled Impedence.md
+    publish: true
+  - no: "0012"
+    title: "Ethernet signal path, PHY to Jetson"
+    project: Mega-CAN
+    field: Electrical, Networking
+    state: Published
+    date: 2026-07-26
+    source: Electrical Engineering/UMR/R.O.V.E.R/GIGE Board/Dawg Research/Ethernet Signal Path and Protocol Layers - Fundamentals.md
+    publish: true
+  - no: "0006"
+    title: "CAN bus termination"
+    project: Mega-CAN
+    field: Electrical
+    state: Published
+    date: 2026-10-20
+    publish: true
+  - no: "0009"
+    title: "U5: a crystal where an oscillator belonged"
+    project: Mega-CAN
+    field: Electrical, Manufacturing
+    state: Published
+    date: 2026-11-18
+    publish: true
+
+  # ---------- ClearNote ----------
+  - no: "0002"
+    title: "Rigid-flex: the GND_FLEX polygon"
+    project: ClearNote
+    field: Electrical
+    state: Published
+    date: 2026-07-09
+    source: Electrical Engineering/Projects/Clear Note/RigidFlex GND_FLEX Record 7_9_26.md
+    publish: true
+  - no: "0007"
+    title: "FPC bend design and stiffeners"
+    project: ClearNote
+    field: Mechanical, Electrical
+    state: Published
+    date: 2026-08-20
+    source: Electrical Engineering/Projects/Clear Note/Session Review 8_20_26 - FPC Bend Design.md
+    publish: true
+  - no: "0013"
+    title: "Firmware: Arduino sketches → ESP-IDF"
+    project: ClearNote
+    field: Firmware
+    state: Discussion
+    date: 2026-07-14
+    source: Electrical Engineering/Projects/Clear Note/CODE Docs/Embedded Architecture - Old vs ESP-IDF.md
+    publish: true
+    withhold_code: true
+  - no: "0014"
+    title: "Road to the PCBWay order"
+    project: ClearNote
+    field: Electrical, Manufacturing
+    state: Published
+    date: 2026-11-30
+    source: Electrical Engineering/Projects/Clear Note/Session Recap 11_30_26 - Road to PCBWay Order.md
+    publish: true   # CHECK: written by Claude for you; mentions the sponsorship
+
+  # ---------- SEVEN (HERMES) ----------
+  - no: "0004"
+    title: "Sim results: hip roll + motor sweep"
+    project: SEVEN
+    field: Simulation
+    state: Draft
+    date: 2026-10-18
+    source: Electrical Engineering/Projects/The SEVEN/White Paper Logs/2026-10-18 - Sim Results (hip roll + motor sweep).md
+    images: {"2026-10-18 hip roll.png": seven-hiproll.webp, "2026-10-18 motor sweep.png": seven-sweep.webp, "2026-10-18 jump 8108 11to1.png": seven-jump.webp}
+    publish: true
+  - no: "0005"
+    title: "V2 direction: joints and actuators"
+    project: SEVEN
+    field: Robotics, Mechanical
+    state: Published
+    date: 2026-10-10
+    source: Electrical Engineering/Projects/The SEVEN/White Paper Logs/2026-10-10 - The 7 V2 log.md
+    publish: true
+  - {no: "0020", title: "HERMES whitepaper: index", project: SEVEN, field: Robotics, state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/00 - HERMES Whitepaper (Index).md", publish: true}
+  - {no: "0021", title: "HERMES 01: identity and system architecture", project: SEVEN, field: Robotics, state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/01 - Identity and System Architecture.md", publish: true}
+  - {no: "0022", title: "HERMES 02: actuators and motor selection", project: SEVEN, field: "Electrical, Mechanical", state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/02 - Actuators and Motor Selection.md", publish: true}
+  - {no: "0023", title: "HERMES 03: cycloidal reducer", project: SEVEN, field: Mechanical, state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/03 - Cycloidal Reducer Design.md", publish: true}
+  - {no: "0024", title: "HERMES 04: leg kinematics and knee drive", project: SEVEN, field: Mechanical, state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/04 - Leg Kinematics and Knee Drive.md", publish: true}
+  - {no: "0025", title: "HERMES 05: wheels, head, neck and eyes", project: SEVEN, field: Mechanical, state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/05 - Wheels, Head, Neck and Eyes.md", publish: true}
+  - {no: "0026", title: "HERMES 06: body layout and CAD mockup", project: SEVEN, field: Mechanical, state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/06 - Body Layout and CAD Mockup Review.md", publish: true}
+  - {no: "0027", title: "HERMES 07: MuJoCo HM-1", project: SEVEN, field: Simulation, state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/07 - Simulation (MuJoCo HM-1).md", publish: true}
+  - {no: "0028", title: "HERMES 08: references", project: SEVEN, field: Research, state: Draft, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/08 - References.md", publish: true}
+  - {no: "0029", title: "HERMES 09: open decisions and roadmap", project: SEVEN, field: Robotics, state: Discussion, date: 2026-10-29, source: "Electrical Engineering/Projects/The SEVEN/HERMES Whitepaper/09 - Open Decisions and Roadmap.md", publish: true}
+
+  # ---------- EMBER / PARROT ----------
+  - {no: "0008", title: "Schematic check against the spec", project: EMBER, field: Electrical, state: Published, date: 2026-11-22, publish: true}
+  - {no: "0003", title: "Phase 1 scoping", project: PARROT, field: "Robotics, Mechanical", state: Prediscussion, date: 2026-11-30, publish: true}
+
+  # ---------- UMass Robotics ----------
+  - no: "0015"
+    title: "Rover foot: schematic review"
+    project: UMass Robotics
+    field: Electrical
+    state: Published
+    date: 2026-11-17
+    source: Electrical Engineering/UMR/R.O.V.E.R/ToF/Rover_Foot_Design_Review.md
+    publish: true   # CHECK: club board; fine to post?
+    withhold_code: true
+  - no: "0016"
+    title: "EKF + Madgwick sensor fusion"
+    project: UMass Robotics
+    field: Software, Controls
+    state: Published
+    date: 2026-09-08
+    source: Electrical Engineering/UMR/R.O.V.E.R/IMU Board/EKF and Madgwick Sensor Fusion (IMU-MADGWICK-EFK-CODE).md
+    publish: false   # CHECK: club code
+  - no: "0017"
+    title: "Doggy + MuJoCo: run and program it"
+    project: UMass Robotics
+    field: Simulation
+    state: Published
+    date: 2026-10-16
+    source: Electrical Engineering/UMR/Doggy MuJoCo Guide.md
+    publish: false   # CHECK: club robot
+
+  # ---------- Proposed to keep PRIVATE (listed so you can flip them) ----------
+  - {no: "0030", title: "6-layer stackup for the fab", project: Mega-CAN, field: Electrical, state: Draft, source: "Electrical Engineering/UMR/R.O.V.E.R/GIGE Board/Dawg Research/Layer stack stuff.md", publish: false}   # pasted chat, 3 of 5 images missing
+  - {no: "0031", title: "Advanced PCB design concepts", project: ClearNote, field: Electrical, state: Draft, source: "Electrical Engineering/Projects/Clear Note/PCB_Advanced_Design_Concepts.md", publish: false}   # reads like a generic article, not your notes

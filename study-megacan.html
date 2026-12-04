@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OA·Tech · Mega‑CAN · Study</title>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/oa.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background-color:#F5F3EE}
+.pg{animation:pgin .6s cubic-bezier(.22,.61,.36,1) both}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.navlink{text-decoration:none;padding:12px 4px;color:inherit}
+.navlink:hover{color:#211A5C;text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
+.btn{transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,15,52,.18)}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.study{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:inherit;text-decoration:underline;text-decoration-color:#B8733A;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.study:hover{color:#211A5C}
+.study span{display:inline-block;transition:transform .2s ease}
+.study:hover span{transform:translateX(4px)}
+.lk{color:#130F34;text-decoration:none}
+.lk:hover{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:4px}
+.pn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#130F34;padding:24px 0;transition:color .2s ease}
+.pn:hover{color:#211A5C}
+.pn:hover .pn-t{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.pg{animation:none}.rv{transform:none}}
+</style>
+<link rel="stylesheet" href="assets/mobile.css">
+</head>
+<body>
+<div class="pg" style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
+  <header style="padding: 16px 16px 0">
+    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <a href="index.html" style="flex: 1 1 0; display: flex; align-items: center; gap: 14px; text-decoration: none; color: #130F34">
+          <svg class="hdr-logo" role="img" aria-label="OA·Tech logo" viewBox="100 230 1300 960" style="height: 44px; width: auto; display: block; overflow: visible"><circle cx="558.89" cy="758.34" r="384.5" fill="none" stroke="#130F34" stroke-width="51"></circle><line x1="926.69" y1="878.04" x2="1084.94" y2="277.95" stroke="#130F34" stroke-width="46.5"></line><line x1="1361.6" y1="1092.7" x2="1108.16" y2="277.95" stroke="#130F34" stroke-width="75"></line><circle cx="782.37" cy="1122.84" r="284.1" fill="#EDEAE2"></circle><line x1="109.27" y1="1122.84" x2="1343.44" y2="488.71" stroke="#EDEAE2" stroke-width="29.25"></line><line x1="109.27" y1="1122.84" x2="1343.65" y2="488.56" stroke="#130F34" stroke-width="17.25"></line><polygon points="1339.3,480.6 1357.45,481.53 1347.57,496.78" fill="#130F34"></polygon><circle cx="1084.94" cy="277.95" r="23.2" fill="#130F34"></circle></svg>
+          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em">OA·Tech</span>
+        </a>
+        <nav aria-label="Main" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
+          <a class="navlink" href="index.html#works" aria-current="page" style="text-decoration: underline; text-decoration-color: #B8733A; text-underline-offset: 6px">Works</a>
+          <a class="navlink" href="index.html#shop">Shop</a>
+          <a class="navlink" href="library.html">Library</a>
+          <a class="navlink" href="freelance.html">Freelance</a>
+        </nav>
+        <div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
+          <a class="navlink" href="https://oa-tech.dev/resume.pdf">Résumé</a>
+          <a class="btn" href="freelance.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: #130F34; color: #F5F3EE; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 80px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 22px">
+    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75; font-size: 12px"><a class="lk" href="index.html" style="color: #6E6A75">Works</a> / 03 · Board design / Firmware · UMass Robotics</span>
+    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(56px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.02em">Mega‑CAN</h1>
+    <p style="margin: 0; max-width: 46rem; font-size: 20px; line-height: 1.6; color: #4E4A57">The gateway at the center of the quadruped: one gigabit Ethernet link up to the Jetson, CAN buses out to the actuators. A 6-layer board, and the Zephyr firmware that brings it up.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: 16px; background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; overflow: hidden">
+      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Revision</span><span style="font-size: 17px">V1</span></div>
+      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Status</span><span style="font-size: 17px">Bring-up · PHY clock fix next</span></div>
+      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">MCU</span><span style="font-size: 17px">PIC32CZ CA80 · Cortex-M7 @ 240 MHz</span></div>
+      <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Firmware</span><span style="font-size: 17px">Zephyr RTOS · custom board</span></div>
+    </div>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box">
+    <figure class="rv" data-reveal style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; padding: 48px; display: flex; align-items: center; justify-content: center"><img src="assets/mega-can.png" alt="Mega-CAN gateway board, top view" style="max-width: 100%; max-height: 560px; display: block; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(19, 15, 52, 0.16))"></div>
+      <figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75"><span>Fig. 1 · Mega‑CAN</span><span>Ethernet up · CAN out · 50 ms motor watchdog</span></figcaption>
+    </figure>
+  </section>
+
+  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 72px">
+      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">01</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">The problem</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">The quadruped’s brain, a Jetson, talks Ethernet. Its actuators talk CAN. Mega-CAN sits between them: one gigabit link up, CAN buses out to the motors. If the Jetson goes quiet for 50 ms, every motor switches off.</p>
+      </section>
+      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">In 3D</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">Inspect the board</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">The whole board, exported from the STEP and rendered live. Drag it around, then pull it apart: every part lifts off on its own path, so you can see what sits on each side.</p>
+        <div class="mv" data-model="assets/models/gige.glb" data-label="Mega-CAN" data-span="1.9" data-caption="Mega-CAN · exported from the STEP · rendered live in the browser"></div>
+      </section>
+      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">02</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">The design</h2>
+        <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.7; color: #2E2A3D"><li style="padding-left: 4px"><strong>MCU:</strong> Microchip PIC32CZ CA80, a Cortex-M7 run at 240 MHz from an external 24 MHz oscillator through its PLL.</li><li style="padding-left: 4px"><strong>Ethernet:</strong> the chip’s GMAC to an external PHY. Zephyr had no driver for this part, so one was ported (GMII and MII).</li><li style="padding-left: 4px"><strong>CAN:</strong> six controllers. Two form a bridge self-test; four are motor buses for Robstride actuators.</li><li style="padding-left: 4px"><strong>Protocol:</strong> a versioned UDP packet format, with a fake board in Python so the software team could code against it before hardware existed.</li></ul>
+        <figure style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px">
+          <div style="padding: 16px; background-color: #FFFFFF; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; overflow: hidden"><img src="assets/umr-rover-system.svg" alt="Rover electrical system: the Jetson, Mega-CAN and the CAN buses out to the actuators" loading="lazy" style="width: 100%; height: auto; display: block"></div>
+          <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fig. 2 · Where Mega-CAN sits: one Ethernet link up, CAN buses out</figcaption>
+        </figure>
+      </section>
+      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">03</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">Bring-up and testing</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">Board 1 shorted on its first power-up and was set aside. Board 2 connected over SWD, then refused every debug connection after its first flash. The faults turned out to be separate, and each one was found and proven before moving on:</p>
+        <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.7; color: #2E2A3D"><li style="padding-left: 4px"><strong>Flash corruption.</strong> The programmer assumed 128 KiB erase sectors; the chip erases in 4 KiB blocks. Read-back showed 27,611 of 38,548 bytes wrong. The flashing script now erases and verifies.</li><li style="padding-left: 4px"><strong>“No UART output.”</strong> The board was talking. The USB debug probe drops serial data unless DTR is set, proven by injecting 2,550 bytes through it.</li><li style="padding-left: 4px"><strong>Silent Ethernet PHY.</strong> Every MDIO read came back 0xFFFF. The 25 MHz part at U5 should be an active oscillator; the assembler auto-matched a passive crystal from the BOM.</li></ul>
+        <figure style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px">
+          <div style="background-color: #000000; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; overflow: hidden"><img src="assets/megacan-scope-u5.webp" alt="Oscilloscope capture of a roughly 24 MHz clock waveform" loading="lazy" style="width: 100%; height: auto; display: block"></div>
+          <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fig. 3 · The 24 MHz clock, measured good. The clock was never the problem</figcaption>
+        </figure>
+      </section>
+      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">04</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">The firmware</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">Zephyr on a custom board definition. A gateway receives versioned UDP packets from the Jetson and turns each one into Robstride CAN frames on the right bus. A 50 ms watchdog stops every motor if the Jetson goes quiet, so a dropped link never leaves a leg driving.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #6E6A75">Schematics and source stay with UMass Robotics; this page covers what works, what broke and why.</p>
+      </section>
+      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">05</span>
+        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">What I would change</h2>
+        <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.7; color: #2E2A3D"><li style="padding-left: 4px">Stop bench power from back-feeding the onboard buck: a jumper or ideal diode between the converter and the 5 V rail.</li><li style="padding-left: 4px">Reverse-polarity protection on every power entry, with a keyed bench connector.</li><li style="padding-left: 4px">Never leave a regulator EN pin floating, and pull power-good lines to 3.3 V, not 5 V.</li><li style="padding-left: 4px">Lock critical BOM lines (oscillators especially) so an assembler can’t substitute a different part.</li></ul>
+      </section>
+    </div>
+    <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 24px">
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">From the Library</span>
+        <a class="lk" href="library.html#0001" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0001 · Mega-CAN V1 → V2: lessons learned</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Published</span></a>
+        <a class="lk" href="library.html#0009" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0009 · U5: a crystal where an oscillator belonged</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Published</span></a>
+        <a class="lk" href="library.html#0006" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0006 · CAN bus termination</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Published</span></a>
+        <a class="study" href="library.html" style="margin-top: 4px">All notes <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Still on the bench</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E4A57">The build log continues in the Shop.</p>
+        <a class="study" href="project-umr.html">Open the build log <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="rv" data-reveal style="border: 1px dashed rgba(19, 15, 52, 0.3); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Files</span>
+        <span style="font-size: 15px; color: #4E4A57">Files go up once the board is built.</span>
+      </div>
+      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Want something like this?</span>
+        <a class="study" href="freelance.html">Freelance <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
+  </section>
+
+  <nav aria-label="More works" style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; margin-top: 112px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 40px; border-top: 1px solid #130F34; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
+      <a class="pn" href="study-arch.html"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">← Previous</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1.05">ARCH v1</span></a>
+      <a class="pn" href="index.html" style="align-items: center; text-align: center; justify-content: center"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Back to</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500">All works</span></a>
+      <a class="pn" href="study-clearnote.html" style="align-items: flex-end; text-align: right"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Next →</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1.05">ClearNote</span></a>
+    </div>
+  </nav>
+
+  <footer style="padding: 96px 16px 16px">
+    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; max-width: 1408px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em">
+      <span>OA·Tech · Jonathan Olvera-Aguilera · Western Massachusetts</span>
+      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://oa-tech.dev/resume.pdf" style="color: #130F34">Résumé</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
+    </div>
+  </footer>
+</div>
+
+<script>window.addEventListener("load",function(){(function w(){if(!window.OA){setTimeout(w,200);return;}OA.reveals();})();});</script>
+<script src="assets/model-viewer.js"></script>
+</body>
+</html>

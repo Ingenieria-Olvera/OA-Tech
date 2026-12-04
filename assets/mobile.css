@@ -1,0 +1,77 @@
+/* OA·Tech — phones and tablets.
+   Pages are hand-written HTML with inline styles, so these rules use !important on purpose.
+   Breakpoints: 860px (tablet portrait and down), 600px (phones). Touch rules key off pointer: coarse. */
+
+/* ---------- touch: bigger hit areas, everywhere ---------- */
+@media (pointer: coarse), (hover: none) {
+  a.study, a.lk, .navlink, footer a { display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; }
+  footer span[style*="gap: 20px"] { gap: 6px 18px !important; }
+  .mv button, .am-tools button { min-height: 44px; padding: 0 16px; }
+  .chipbtn { min-height: 44px; }
+  .notebtn { min-height: 56px; }
+  [style*="font-size: 10.5px"] { font-size: 11.5px !important; }
+  .am-part label { min-height: 40px; }
+}
+
+/* ---------- tablet portrait and down ---------- */
+@media (max-width: 860px) {
+  /* Header: logo + call to action on one row, the nav as a full-width row that can scroll sideways */
+  header > div > div { padding: 10px 14px !important; gap: 6px 12px !important; }
+  header > div > div > a:first-child { flex: 1 1 auto !important; gap: 10px !important; }
+  header > div > div > a:first-child svg { height: 36px !important; }
+  header > div > div > a:first-child span { font-size: 24px !important; }
+  header nav[aria-label="Main"] {
+    order: 3; flex: 1 1 100% !important; flex-wrap: nowrap !important; justify-content: flex-start !important;
+    gap: 2px !important; overflow-x: auto; scrollbar-width: none; font-size: 18px !important; letter-spacing: 0.06em !important;
+    margin: 0 -6px; -webkit-overflow-scrolling: touch;
+  }
+  header nav[aria-label="Main"]::-webkit-scrollbar { display: none; }
+  header nav[aria-label="Main"] a { flex: none; padding: 0 10px; }
+  header > div > div > div:last-child { flex: 0 0 auto !important; gap: 12px !important; font-size: 18px !important; }
+  header .btn { min-height: 44px !important; padding: 0 16px !important; }
+
+  /* Hero: keep the 3D ClearNote inside the screen */
+  #top { padding: 40px 20px 48px !important; gap: 36px !important; }
+  #top figure > div:first-child { height: clamp(260px, 62vw, 460px) !important; }
+  #hero3d { left: -24px !important; right: -24px !important; top: -12px !important; bottom: -24px !important;
+            width: calc(100% + 48px) !important; height: calc(100% + 36px) !important; }
+
+  /* The Hall: on a narrow screen the sticky scroll-swap becomes three stacked entries, each with its own picture */
+  #works { display: block !important; }
+  #works > div:first-child { display: none !important; }
+  #works .entry { min-height: 0 !important; padding: 44px 20px 48px !important; opacity: 1 !important; transform: none !important;
+                  border-bottom: 1px solid rgba(19, 15, 52, 0.14); }
+  #works .m-plate { display: block !important; }
+
+  /* Section padding that was sized for desktop */
+  section[style*="padding: 120px 40px"] { padding: 72px 20px 0 !important; }
+
+  /* Note rows (landing teaser): number on its own line above the title */
+  a.row { grid-template-columns: minmax(0, 1fr) auto !important; gap: 6px 14px !important; padding: 18px 4px !important; }
+  a.row > span:first-child { grid-column: 1 / -1; }
+
+  /* Library list: tighter columns */
+  .notebtn { grid-template-columns: 48px minmax(0, 1fr) auto !important; gap: 10px !important; padding: 14px 14px !important; }
+
+  /* Library note bodies: wide tables scroll sideways instead of crushing their columns */
+  .md .ntable table { min-width: 600px; }
+  .md .ntable { -webkit-overflow-scrolling: touch; }
+  .md pre { font-size: 12.5px; }
+  .md h2 { font-size: 26px; } .md h3 { font-size: 21px; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+  header > div > div > div:last-child > a.navlink { display: none !important; } /* Résumé moves to the footer on phones */
+  a.row > span:last-child { justify-self: start; }
+  a.row { grid-template-columns: minmax(0, 1fr) !important; }
+  .notebtn { grid-template-columns: 40px minmax(0, 1fr) !important; }
+  .notebtn > span:last-child { grid-column: 2; justify-self: start; }
+  footer > div { padding: 18px 20px !important; }
+  .md { font-size: 16px !important; line-height: 1.75 !important; }
+}
+
+/* Hidden on desktop: the per-entry pictures for the stacked Hall */
+.m-plate { display: none; width: 100%; margin: 0 0 26px; border-radius: 18px; background: #EDEAE2;
+           border: 1px solid rgba(19, 15, 52, 0.14); padding: 18px; box-sizing: border-box; }
+.m-plate img { width: 100%; max-height: 300px; object-fit: contain; display: block; margin: 0 auto; }
