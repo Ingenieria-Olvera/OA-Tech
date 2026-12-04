@@ -18,6 +18,22 @@ notes:
     date: 2026-11-12
     source: Electrical Engineering/UMR/R.O.V.E.R/GIGE Board/V2_LESSONS_LEARNED.md
     publish: true
+  - no: "0032"
+    title: "First motion: Ethernet to CAN to a robot leg (bench data, 2026-12-02)"
+    project: Mega-CAN
+    field: Electrical, Firmware, Test
+    state: Published
+    date: 2026-12-02
+    source: Electrical Engineering/UMR/R.O.V.E.R/GIGE Board/Mega-CAN White Paper Data 2026-12-02.md
+    publish: true
+  - no: "0033"
+    title: "CAN and leg bring-up: a Robstride 02 on Mega-CAN"
+    project: Mega-CAN
+    field: Electrical, Firmware
+    state: Published
+    date: 2026-12-02
+    source: Electrical Engineering/UMR/R.O.V.E.R/GIGE Board/Mega-CAN CAN and Leg Bring-up.md
+    publish: true
   - no: "0010"
     title: "Board bring-up, in order"
     project: Mega-CAN

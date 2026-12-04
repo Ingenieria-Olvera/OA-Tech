@@ -17,7 +17,7 @@ the `legacy-vite-site` branch.
   and no source code unless a project is deliberately opened up. Notes marked `withhold_code` lose
   their code blocks on the page and in `notes/`.
 - The site doubles as the portfolio attached to job applications, so its copy must match the resume
-  exactly. Do not upgrade claims: Mega-CAN is fabricated with bench bring-up in progress; ClearNote is
+  exactly. Do not upgrade claims: Mega-CAN is fabricated and bench-proven end to end with one motor (2026-12-02); integration on the robot is next; ClearNote is
   not yet fabricated; the torque actuator is a calculated design study (finished in CAD); the
   CircuitHub title is Production Operator.
 - Don't name people (mentors, teammates, clients) until they've agreed to it.
