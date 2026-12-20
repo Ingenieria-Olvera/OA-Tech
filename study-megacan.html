@@ -4,181 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OA·Tech · Mega‑CAN · Study</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/oa.js"></script>
-
+<meta name="description" content="Mega-CAN: 6-layer gigabit Ethernet-to-CAN gateway bridging Jetson compute to twelve Robstride actuators, verified at 500 Hz with zero packet loss.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-<style>
-body{margin:0;background-color:#F5F3EE}
-.pg{animation:pgin .6s cubic-bezier(.22,.61,.36,1) both}
-@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.navlink{text-decoration:none;padding:12px 4px;color:inherit}
-.navlink:hover{color:#211A5C;text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
-.btn{transition:transform .15s ease, box-shadow .15s ease}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,15,52,.18)}
-.btn:active{transform:translateY(1px);box-shadow:none}
-.study{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:inherit;text-decoration:underline;text-decoration-color:#B8733A;text-decoration-thickness:1.5px;text-underline-offset:5px}
-.study:hover{color:#211A5C}
-.study span{display:inline-block;transition:transform .2s ease}
-.study:hover span{transform:translateX(4px)}
-.lk{color:#130F34;text-decoration:none}
-.lk:hover{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:4px}
-.pn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#130F34;padding:24px 0;transition:color .2s ease}
-.pn:hover{color:#211A5C}
-.pn:hover .pn-t{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.pg{animation:none}.rv{transform:none}}
-</style>
-<link rel="stylesheet" href="assets/mobile.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/study-v5.css">
+<script src="assets/model-viewer.js" defer></script>
+<script src="assets/study-v5.js" defer></script>
 </head>
 <body>
-<div class="pg" style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
-  <header style="padding: 16px 16px 0">
-    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px">
-      <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-        <a href="index.html" style="flex: 1 1 0; display: flex; align-items: center; gap: 14px; text-decoration: none; color: #130F34">
-          <svg class="hdr-logo" role="img" aria-label="OA·Tech logo" viewBox="100 230 1300 960" style="height: 44px; width: auto; display: block; overflow: visible"><circle cx="558.89" cy="758.34" r="384.5" fill="none" stroke="#130F34" stroke-width="51"></circle><line x1="926.69" y1="878.04" x2="1084.94" y2="277.95" stroke="#130F34" stroke-width="46.5"></line><line x1="1361.6" y1="1092.7" x2="1108.16" y2="277.95" stroke="#130F34" stroke-width="75"></line><circle cx="782.37" cy="1122.84" r="284.1" fill="#EDEAE2"></circle><line x1="109.27" y1="1122.84" x2="1343.44" y2="488.71" stroke="#EDEAE2" stroke-width="29.25"></line><line x1="109.27" y1="1122.84" x2="1343.65" y2="488.56" stroke="#130F34" stroke-width="17.25"></line><polygon points="1339.3,480.6 1357.45,481.53 1347.57,496.78" fill="#130F34"></polygon><circle cx="1084.94" cy="277.95" r="23.2" fill="#130F34"></circle></svg>
-          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em">OA·Tech</span>
-        </a>
-        <nav aria-label="Main" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
-          <a class="navlink" href="index.html#works" aria-current="page" style="text-decoration: underline; text-decoration-color: #B8733A; text-underline-offset: 6px">Works</a>
-          <a class="navlink" href="index.html#shop">Shop</a>
-          <a class="navlink" href="library.html">Library</a>
-          <a class="navlink" href="freelance.html">Freelance</a>
+
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <div class="m-sheet" id="menuSheet" aria-hidden="true">
+    <div class="m-sheet-top">
+      <span class="serif" style="font-size: 22px; font-weight: 600;">OA·Tech</span>
+      <button class="m-close" id="closeMenu" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="m-sheet-nav" aria-label="Mobile Navigation">
+      <a href="#overview" class="m-sheet-link"><span>01 · Overview</span><span class="mono" style="color: var(--signal);">Gateway</span></a>
+      <a href="#specs" class="m-sheet-link"><span>02 · Specifications</span><span class="mono" style="color: var(--signal);">PIC32CZ</span></a>
+      <a href="#architecture" class="m-sheet-link"><span>03 · Architecture</span><span class="mono" style="color: var(--signal);">3D + Faults</span></a>
+      <a href="#realworld" class="m-sheet-link"><span>04 · Bench Motion</span><span class="mono" style="color: var(--signal);">500 Hz</span></a>
+      <a href="#nextrev" class="m-sheet-link"><span>05 · Next Revision</span><span class="mono" style="color: var(--signal);">V2 Plan</span></a>
+    </nav>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+      <a href="freelance.html" class="cta-steel" style="width: 100%; background: var(--bg); color: var(--void);">Open Technical Brief →</a>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+        <a href="index.html" class="cta-steel" style="padding: 8px;">Home</a>
+        <a href="library.html" class="cta-steel" style="padding: 8px;">Library</a>
+        <a href="resume.pdf" class="cta-steel" style="padding: 8px;">Résumé</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOID HERO -->
+  <section class="void-band">
+    <header class="hdr">
+      <a href="index.html" class="brand serif">
+        <img src="assets/oa-tech-logo.svg" alt="" style="height: 26px; filter: invert(1);">
+        <span>OA·Tech</span>
+      </a>
+      <nav class="nav" aria-label="Main Navigation">
+        <a href="index.html#megacan">Works</a>
+        <a href="study-megacan.html" class="on">Mega-CAN</a>
+        <a href="study-clearnote.html">ClearNote</a>
+        <a href="project-actuator.html">Actuator</a>
+        <a href="library.html">Library</a>
+        <a href="resume.pdf">Résumé</a>
+      </nav>
+      <div class="hdr-actions">
+        <a href="freelance.html" class="cta-steel">Technical Brief</a>
+        <button class="menu-btn" id="openMenu" type="button">Menu ≡</button>
+      </div>
+    </header>
+
+    <div class="hero-in">
+      <div class="mono" style="color: var(--signal);"><a href="index.html">Works</a> / 01 · Board Design &amp; Firmware · UMass Robotics</div>
+      <h1>Mega‑CAN</h1>
+      <p>The gateway at the center of the quadruped: one gigabit Ethernet link up to the Jetson, four CAN buses out to the actuators. A 6-layer board, and the Zephyr firmware that brings it up.</p>
+
+      <a href="#realworld" class="proof-banner">
+        <span class="proof-pill">Verified · 2 Dec 2026</span>
+        <span>Driving a Robstride 02 motor on the bench: gigabit Ethernet in, CAN out, 500 Hz with no packets lost. <strong style="color: var(--signal); font-weight: 500;">Jump to bench proof ↓</strong></span>
+      </a>
+
+      <div class="spec-strip">
+        <div class="spec-cell"><span class="mono">Revision</span><strong>V1 · Rework Verified</strong></div>
+        <div class="spec-cell"><span class="mono">MCU</span><strong>PIC32CZ CA80 · 240 MHz</strong></div>
+        <div class="spec-cell"><span class="mono">Bench Proof</span><strong>500 Hz · 1.00 ms p99</strong></div>
+        <div class="spec-cell"><span class="mono">Firmware</span><strong>Zephyr RTOS · Custom Board</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIM LEFT SCROLL-SPY TOC + WIDE RIGHT STUDY -->
+  <main class="study-wrap">
+    <aside class="toc-rail">
+      <div>
+        <div class="mono" style="color: var(--titanium); font-size: 9.5px; margin-bottom: 10px;">Contents</div>
+        <nav class="toc-list" id="tocNav" aria-label="Section Table of Contents">
+          <a href="#overview" class="toc-link active">01 · Overview</a>
+          <a href="#specs" class="toc-link">02 · Specifications</a>
+          <a href="#architecture" class="toc-link">03 · Architecture</a>
+          <a href="#realworld" class="toc-link">04 · Bench Proof</a>
+          <a href="#nextrev" class="toc-link">05 · Next Revision</a>
         </nav>
-        <div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
-          <a class="navlink" href="https://oa-tech.dev/resume.pdf">Résumé</a>
-          <a class="btn" href="freelance.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: #130F34; color: #F5F3EE; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">Get in touch</a>
-        </div>
       </div>
-    </div>
-  </header>
 
-  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 80px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 22px">
-    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75; font-size: 12px"><a class="lk" href="index.html" style="color: #6E6A75">Works</a> / 03 · Board design / Firmware · UMass Robotics</span>
-    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(56px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.02em">Mega‑CAN</h1>
-    <p style="margin: 0; max-width: 46rem; font-size: 20px; line-height: 1.6; color: #4E4A57">The gateway at the center of the quadruped: one gigabit Ethernet link up to the Jetson, CAN buses out to the actuators. A 6-layer board, and the Zephyr firmware that brings it up.</p>
-    <a href="#first-motion" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 20px; border: 1px solid #130F34; border-radius: 14px; text-decoration: none; color: #130F34; max-width: 46rem"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Verified · 2 Dec 2026</span><span style="font-size: 16px; line-height: 1.5">Driving a Robstride 02 motor on the bench: gigabit Ethernet in, CAN out, 500 Hz with no packets lost. <span style="text-decoration: underline; text-decoration-color: #B8733A; text-underline-offset: 4px">See the video and numbers ↓</span></span></a>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: 16px; background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; overflow: hidden">
-      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Revision</span><span style="font-size: 17px">V1</span></div>
-      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Status</span><span style="font-size: 17px">Bring-up done · integration next</span></div>
-      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">MCU</span><span style="font-size: 17px">PIC32CZ CA80 · Cortex-M7 @ 240 MHz</span></div>
-      <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Firmware</span><span style="font-size: 17px">Zephyr RTOS · custom board</span></div>
-    </div>
-  </section>
+      <div class="toc-note">
+        <div class="mono" style="font-size: 9.5px; color: var(--steel); margin-bottom: 4px;">IP Boundary</div>
+        Schematics &amp; source stay with UMass Robotics. Architecture, register forensics, and bench metrics are open.
+      </div>
 
-  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box">
-    <figure class="rv" data-reveal style="margin: 0; display: flex; flex-direction: column; gap: 12px">
-      <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; padding: 48px; display: flex; align-items: center; justify-content: center"><img src="assets/mega-can.png" alt="Mega-CAN gateway board, top view" style="max-width: 100%; max-height: 560px; display: block; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(19, 15, 52, 0.16))"></div>
-      <figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75"><span>Fig. 1 · Mega‑CAN</span><span>Ethernet up · CAN out · 50 ms motor watchdog</span></figcaption>
-    </figure>
-  </section>
-
-  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 88px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
-    <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 72px">
-      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">01</span>
-        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">The problem</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">The quadruped’s brain, a Jetson, talks Ethernet. Its actuators talk CAN. Mega-CAN sits between them: one gigabit link up, CAN buses out to the motors. If the Jetson goes quiet for 50 ms, every motor switches off.</p>
-      </section>
-      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">In 3D</span>
-        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">Inspect the board</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">The whole board, exported from the STEP and rendered live. Drag it around, then pull it apart: every part lifts off on its own path, so you can see what sits on each side.</p>
-        <div class="mv" data-model="assets/models/gige.glb" data-label="Mega-CAN" data-span="1.9" data-caption="Mega-CAN · exported from the STEP · rendered live in the browser"></div>
-      </section>
-      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">02</span>
-        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">The design</h2>
-        <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.7; color: #2E2A3D"><li style="padding-left: 4px"><strong>MCU:</strong> Microchip PIC32CZ CA80, a Cortex-M7 run at 240 MHz from an external 24 MHz oscillator through its PLL.</li><li style="padding-left: 4px"><strong>Ethernet:</strong> the chip’s GMAC to an external PHY. Zephyr had no driver for this part, so one was ported (GMII and MII).</li><li style="padding-left: 4px"><strong>CAN:</strong> six controllers. Two form a bridge self-test; four are motor buses for Robstride actuators.</li><li style="padding-left: 4px"><strong>Protocol:</strong> a versioned UDP packet format, with a fake board in Python so the software team could code against it before hardware existed.</li></ul>
-        <figure style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px">
-          <div style="padding: 16px; background-color: #FFFFFF; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; overflow: hidden"><img src="assets/umr-rover-system.svg" alt="Rover electrical system: the Jetson, Mega-CAN and the CAN buses out to the actuators" loading="lazy" style="width: 100%; height: auto; display: block"></div>
-          <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fig. 2 · Where Mega-CAN sits: one Ethernet link up, CAN buses out</figcaption>
-        </figure>
-      </section>
-      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">03</span>
-        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">Bring-up and testing</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">Board 1 shorted on its first power-up and was set aside. Board 2 connected over SWD, then refused every debug connection after its first flash. The faults turned out to be separate, and each one was found and proven before moving on:</p>
-        <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.7; color: #2E2A3D"><li style="padding-left: 4px"><strong>Flash corruption.</strong> The programmer assumed 128 KiB erase sectors; the chip erases in 4 KiB blocks. Read-back showed 27,611 of 38,548 bytes wrong. The flashing script now erases and verifies.</li><li style="padding-left: 4px"><strong>“No UART output.”</strong> The board was talking. The USB debug probe drops serial data unless DTR is set, proven by injecting 2,550 bytes through it.</li><li style="padding-left: 4px"><strong>Silent Ethernet PHY.</strong> Every MDIO read came back 0xFFFF. The 25 MHz part at U5 should be an active oscillator; the assembler auto-matched a passive crystal from the BOM. One rework, and the PHY linked at 1000BASE-T on the first try.</li><li style="padding-left: 4px"><strong>A driver ported from a sister chip.</strong> Zephyr’s Ethernet driver came from the SAM E70 MAC, and the PIC32CZ differs in quiet ways: a timer clock its reset needs, write-to-clear interrupt flags, ring alignment, buffer sizing, and a data-bus-width bit the datasheet says must always be 1. With that bit wrong, every received frame was rejected. Eight driver and firmware fixes in all, each found by reading registers on the running chip.</li><li style="padding-left: 4px"><strong>Every 17th reply sent three times.</strong> Sequence-numbered, byte-checked traffic showed duplicates at an exact period of 17: one lap of the 33-slot transmit ring. Finished descriptors were recycled without their “used” bit. After the fix: 25,600 packets, 0 missing, 0 corrupt, 0 duplicated.</li></ul>
-        <figure style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px">
-          <div style="background-color: #000000; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; overflow: hidden"><img src="assets/megacan-scope-u5.webp" alt="Oscilloscope capture of a roughly 24 MHz clock waveform" loading="lazy" style="width: 100%; height: auto; display: block"></div>
-          <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fig. 3 · The 24 MHz clock, measured good. The clock was never the problem</figcaption>
-        </figure>
-      </section>
-      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">04</span>
-        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">The firmware</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">Zephyr on a custom board definition. A gateway receives versioned UDP packets from the Jetson and turns each one into Robstride CAN frames on the right bus. A 50 ms watchdog stops every motor if the Jetson goes quiet, so a dropped link never leaves a leg driving.</p>
-        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #6E6A75">Schematics and source stay with UMass Robotics; this page covers what works, what broke and why.</p>
-      </section>
-      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">05</span>
-        <h2 id="first-motion" style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05; scroll-margin-top: 24px">First motion</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 1.8; color: #2E2A3D">On 2 December the whole path ran on hardware. A Raspberry Pi 4, standing in for the Jetson, sends command packets over a 1000BASE-T link; the gateway turns them into Robstride CAN frames at 1 Mbit/s and sends the motor’s state back. One Robstride 02 on one bus drives a leg linkage.</p>
-        <figure style="margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px">
-          <div style="background-color: #000000; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; overflow: hidden"><video controls muted loop playsinline preload="metadata" poster="assets/megacan-leg.webp" src="assets/megacan-leg.mp4" aria-label="Bench video: the Raspberry Pi drives the Robstride 02 leg through Mega-CAN" style="width: 100%; height: auto; display: block"></video></div>
-          <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fig. 4 · Pi → gigabit Ethernet → Mega-CAN → CAN 2.0B → Robstride 02</figcaption>
-        </figure>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); margin-top: 8px; background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 16px; overflow: hidden">
-          <div style="padding: 18px 20px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Control link, 500 Hz</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1">0 / 2,500 lost</span></div>
-          <div style="padding: 18px 20px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Round trip</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1">0.86 / 1.00 ms</span><span style="font-size: 13px; color: #6E6A75">median / p99, of a 2 ms tick</span></div>
-          <div style="padding: 18px 20px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Leg sweep</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1">70°</span><span style="font-size: 13px; color: #6E6A75">0 of 2,711 packets lost</span></div>
-          <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Ping from the Pi</span><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 500; line-height: 1">0.33 ms</span></div>
-        </div>
-        <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #4E4A57">What this does not show yet: one motor on one bus, an unloaded leg on a bench supply, and traffic far below gigabit (the robot needs under 1 Mbit/s; byte-checked tests ran to about 12 Mbit/s each way). Next is integration: the other eleven motors, joint limits, and regeneration protection before fast or loaded motion.</p>
-      </section>
-      <section class="rv" data-reveal style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">06</span>
-        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 40px; line-height: 1.05">What I would change</h2>
-        <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.7; color: #2E2A3D"><li style="padding-left: 4px">Stop bench power from back-feeding the onboard buck: a jumper or ideal diode between the converter and the 5 V rail.</li><li style="padding-left: 4px">Reverse-polarity protection on every power entry, with a keyed bench connector.</li><li style="padding-left: 4px">Never leave a regulator EN pin floating, and pull power-good lines to 3.3 V, not 5 V.</li><li style="padding-left: 4px">Lock critical BOM lines (oscillators especially) so an assembler can’t substitute a different part.</li></ul>
-      </section>
-    </div>
-    <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 24px">
-      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">From the Library</span>
-        <a class="lk" href="library.html#0032" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0032 · First motion: the bench data</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Published</span></a>
-        <a class="lk" href="library.html#0033" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0033 · CAN and leg bring-up</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Published</span></a>
-        <a class="lk" href="library.html#0001" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0001 · Mega-CAN V1 → V2: lessons learned</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Published</span></a>
-        <a class="lk" href="library.html#0009" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0009 · U5: a crystal where an oscillator belonged</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Published</span></a>
-        <a class="lk" href="library.html#0006" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0006 · CAN bus termination</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Published</span></a>
-        <a class="study" href="library.html" style="margin-top: 4px">All notes <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Still on the bench</span>
-        <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4E4A57">The build log continues in the Shop.</p>
-        <a class="study" href="project-umr.html">Open the build log <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="rv" data-reveal style="border: 1px dashed rgba(19, 15, 52, 0.3); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Files</span>
-        <span style="font-size: 15px; color: #4E4A57">Files go up once the board is built.</span>
-      </div>
-      <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Want something like this?</span>
-        <a class="study" href="freelance.html">Freelance <span aria-hidden="true">→</span></a>
+      <div class="toc-note">
+        <div class="mono" style="font-size: 9.5px; color: var(--steel); margin-bottom: 4px;">Ongoing Build</div>
+        Full rover &amp; quadruped electrical integration continues in the <a href="project-umr.html">UMass Robotics log →</a>
       </div>
     </aside>
+
+    <div>
+      <!-- 01 OVERVIEW -->
+      <section id="overview" class="sec-block reveal">
+        <span class="mono" style="color: var(--steel);">01 · Overview</span>
+        <h2>One gigabit link up. Four CAN buses out.</h2>
+        <p>The quadruped’s brain, a Jetson, talks Ethernet. Its actuators talk CAN. Mega-CAN sits between them: one gigabit Ethernet uplink to compute, CAN 2.0B buses out to the motors. If the Jetson goes quiet for 50 ms, every motor switches off cleanly.</p>
+
+        <!-- Image slot: assets/mega-can.png (Mega-CAN top board photograph/render) -->
+        <figure class="plate-fig" data-media-slot="megacan-board-top">
+          <div class="plate-box">
+            <img id="img-megacan-top" src="assets/mega-can.png" alt="Mega-CAN 6-layer gateway board, top view">
+          </div>
+          <figcaption class="plate-cap">
+            <span>Fig. 1 · Mega‑CAN Gateway Board (Rev V1)</span>
+            <span>Ethernet Up · CAN Out · 50 ms Motor Watchdog</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 02 SPECIFICATIONS -->
+      <section id="specs" class="sec-block reveal">
+        <span class="mono" style="color: var(--steel);">02 · Specifications</span>
+        <h2>Electrical &amp; Firmware Architecture</h2>
+        <p>Hardware and firmware co-designed around deterministic packet delivery and verifiable register state from day one.</p>
+        <table class="spec-table">
+          <tr><th>Microcontroller</th><td>Microchip PIC32CZ CA80 — Arm Cortex-M7 running at 240 MHz via PLL from an external 24 MHz oscillator (4 KiB erase blocks)</td></tr>
+          <tr><th>Ethernet Interface</th><td>Chip GMAC to an external 1000BASE-T gigabit PHY over GMII / MII (custom-ported Zephyr driver)</td></tr>
+          <tr><th>Actuator Buses</th><td>Six CAN controllers: two form an internal bridge self-test, four drive external Robstride actuator buses at 1 Mbit/s</td></tr>
+          <tr><th>Control Protocol</th><td>Versioned UDP packet format with a software Python fake-board mirror so controls could build prior to hardware</td></tr>
+          <tr><th>Safety Watchdog</th><td>50 ms link-loss timeout inside Zephyr drops motor drive cleanly so a quiet link never leaves a leg powered</td></tr>
+          <tr><th>Measured Timing</th><td>500 Hz control loop · 0.86 ms median / 1.00 ms p99 round-trip · 0.33 ms Pi ping · 0 / 2,711 packets lost</td></tr>
+          <tr><th>Board Stackup</th><td>6-layer impedance-controlled PCB · Design files withheld until open release / post-build</td></tr>
+        </table>
+      </section>
+
+      <!-- 03 ARCHITECTURE & BRING-UP FORENSICS -->
+      <section id="architecture" class="sec-block reveal">
+        <span class="mono" style="color: var(--steel);">03 · Architecture &amp; Bring-Up</span>
+        <h2>3D Assembly Inspection &amp; Fault Forensics</h2>
+        <p>The complete board exported from the STEP model and rendered live—drag to inspect both sides, or pull Explode to lift components along their assembly paths.</p>
+
+        <div class="chamber-box">
+          <div class="mv" data-model="assets/models/gige.glb" data-label="Mega-CAN" data-span="1.9" data-caption="Mega-CAN · exported from STEP · rendered live in browser"></div>
+        </div>
+
+        <!-- Image slot: assets/umr-rover-system.svg (Mega-CAN system architecture diagram) -->
+        <figure class="plate-fig" data-media-slot="megacan-system-topology">
+          <div class="plate-box" style="background: #FFF;">
+            <img id="img-megacan-topology" src="assets/umr-rover-system.svg" alt="Rover electrical system: Jetson, Mega-CAN, and CAN actuator buses" loading="lazy">
+          </div>
+          <figcaption class="plate-cap">
+            <span>Fig. 2 · System Topology</span>
+            <span>Jetson → 1000BASE-T → Mega‑CAN → 4× Actuator Buses</span>
+          </figcaption>
+        </figure>
+
+        <p style="margin-top: 28px;">Board 1 shorted on its first power-up and was set aside. Board 2 connected over SWD, then refused every debug connection after its first flash. Every fault was isolated down to hardware or chip registers before advancing:</p>
+
+        <div class="fault-list">
+          <div class="fault-item open">
+            <button class="fault-btn" type="button"><span><strong>01 · Flash Corruption (4 KiB vs 128 KiB Sectors)</strong></span><span class="mono fault-sym">−</span></button>
+            <div class="fault-body">The flashing tool assumed 128 KiB erase sectors; the PIC32CZ erases in 4 KiB blocks. Read-back showed 27,611 of 38,548 bytes wrong. Updated the flashing script to erase explicitly and verify read-back on every write.</div>
+          </div>
+          <div class="fault-item">
+            <button class="fault-btn" type="button"><span><strong>02 · “No UART Output” (Probe DTR Gating)</strong></span><span class="mono fault-sym">+</span></button>
+            <div class="fault-body">The board was already talking. The USB debug probe dropped serial output unless DTR was asserted by the host—proven by injecting 2,550 bytes cleanly across the link.</div>
+          </div>
+          <div class="fault-item">
+            <button class="fault-btn" type="button"><span><strong>03 · Silent Ethernet PHY (Passive Crystal at U5)</strong></span><span class="mono fault-sym">+</span></button>
+            <div class="fault-body">Every MDIO read returned <code>0xFFFF</code>. The 25 MHz clock device at U5 required an active CMOS oscillator, but BOM auto-matching substituted a passive crystal. One hot-air rework brought up 1000BASE-T on the first try.</div>
+          </div>
+          <div class="fault-item">
+            <button class="fault-btn" type="button"><span><strong>04 · SAM E70 → PIC32CZ GMAC Driver Port (8 Fixes)</strong></span><span class="mono fault-sym">+</span></button>
+            <div class="fault-body">Zephyr’s base driver targeted SAM E70, whereas PIC32CZ required eight register-level fixes: reset timer clock enable, write-to-clear interrupt flags, ring alignment, buffer sizing, and the datasheet-mandated <code>DBW = 1</code> data-bus-width bit (without which every received frame was dropped).</div>
+          </div>
+          <div class="fault-item">
+            <button class="fault-btn" type="button"><span><strong>05 · Every 17th Reply Tripled (33-Slot TX Ring)</strong></span><span class="mono fault-sym">+</span></button>
+            <div class="fault-body">Sequence-numbered echo stress testing revealed duplicate frames every 17 packets—one lap of the 33-slot transmit ring—because finished descriptors were recycled without their “used” bit. Fixed descriptor recycling and verified across 25,600 packets: 0 missing, 0 corrupt, 0 duplicated.</div>
+          </div>
+        </div>
+
+        <!-- Image slot: assets/megacan-scope-u5.webp (24 MHz oscilloscope clock waveform capture) -->
+        <figure class="plate-fig" data-media-slot="megacan-scope-clock">
+          <div class="plate-box" style="background: #000;">
+            <img id="img-megacan-scope-u5" src="assets/megacan-scope-u5.webp" alt="Oscilloscope capture of 24 MHz MCU clock waveform" loading="lazy">
+          </div>
+          <figcaption class="plate-cap">
+            <span>Fig. 3 · 24 MHz Clock Measured Clean</span>
+            <span>The oscillator on the MCU was never the fault</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- 04 BENCH PROOF & REAL-WORLD USE -->
+      <section id="realworld" class="sec-block reveal">
+        <span class="mono" style="color: var(--steel);">04 · Bench Proof &amp; Real-World Application</span>
+        <h2>First Motion on Hardware (2 Dec 2026)</h2>
+        <p>On 2 December the full stack ran end-to-end on physical hardware: a Raspberry Pi 4 standing in for the Jetson sends versioned UDP commands over 1000BASE-T; Mega-CAN translates them to 1 Mbit/s CAN 2.0B frames driving a Robstride 02 leg linkage and returns motor state.</p>
+
+        <div class="use-grid">
+          <div class="use-card">
+            <span class="mono" style="color: var(--steel); font-size: 9.5px;">Application 01</span>
+            <h3>Quadruped Locomotion</h3>
+            <p>Closes the 500 Hz command and state-feedback loop between high-level Jetson inference and 12 Robstride actuators.</p>
+          </div>
+          <div class="use-card">
+            <span class="mono" style="color: var(--steel); font-size: 9.5px;">Application 02</span>
+            <h3>Hardware-in-Loop Validation</h3>
+            <p>Versioned UDP schema + Python fake-board mirror let software teams test packet framing before board bring-up finished.</p>
+          </div>
+        </div>
+
+        <!-- Video slot: assets/megacan-leg.mp4 & poster assets/megacan-leg.webp (Auto-loops in view; click to pause/play) -->
+        <figure class="plate-fig" data-media-slot="megacan-bench-motion">
+          <div class="vid-box" role="button" tabindex="0" aria-label="Toggle playback of Mega-CAN bench leg sweep video">
+            <video id="vid-megacan-leg" data-autovideo muted loop playsinline preload="metadata" poster="assets/megacan-leg.webp" src="assets/megacan-leg.mp4" aria-label="Bench video: Raspberry Pi drives Robstride 02 leg through Mega-CAN"></video>
+            <div class="vid-hud"><span class="vid-dot"></span><span class="vid-hud-text">AUTO-LOOP · CLICK TO PAUSE</span></div>
+          </div>
+          <figcaption class="plate-cap">
+            <span>Fig. 4 · End-to-End Bench Motion</span>
+            <span>Pi 4 → Gigabit Ethernet → Mega‑CAN → CAN 2.0B → Robstride 02</span>
+          </figcaption>
+        </figure>
+
+        <div class="bench-stats">
+          <div class="bench-cell"><span class="mono" style="color: var(--titanium); font-size: 9.5px;">500 Hz Control Link</span><span class="bench-val">0 / 2,500</span><span style="font-size: 12.5px; color: var(--titanium);">packets lost</span></div>
+          <div class="bench-cell"><span class="mono" style="color: var(--titanium); font-size: 9.5px;">Round Trip Latency</span><span class="bench-val">0.86 / 1.00 ms</span><span style="font-size: 12.5px; color: var(--titanium);">median / p99 (2 ms tick)</span></div>
+          <div class="bench-cell"><span class="mono" style="color: var(--titanium); font-size: 9.5px;">Leg Sweep</span><span class="bench-val">70°</span><span style="font-size: 12.5px; color: var(--titanium);">0 of 2,711 lost</span></div>
+          <div class="bench-cell"><span class="mono" style="color: var(--titanium); font-size: 9.5px;">Ping from Pi</span><span class="bench-val">0.33 ms</span><span style="font-size: 12.5px; color: var(--titanium);">byte-checked to ~12 Mbit/s</span></div>
+        </div>
+
+        <p style="font-size: 15px; color: #555A63;"><strong>Scope of current verification:</strong> One motor on one CAN bus driving an unloaded leg off a bench power supply, well below gigabit saturation (the robot requires under 1 Mbit/s; byte-checked stress tests ran to ~12 Mbit/s each way). Next is full-robot integration: adding the remaining eleven actuators, joint limits, and regeneration protection prior to loaded dynamic motion.</p>
+      </section>
+
+      <!-- 05 NEXT REVISION -->
+      <section id="nextrev" class="sec-block reveal" style="margin-bottom: 16px;">
+        <span class="mono" style="color: var(--steel);">05 · Next Revision (V2)</span>
+        <h2>What Changes Next</h2>
+        <p>Hardware changes captured from V1 bench forensics prior to the next spin:</p>
+        <ul class="rev-list">
+          <li>Isolate the onboard 5 V buck converter with an ideal diode or jumper to stop bench supplies from back-feeding the regulator.</li>
+          <li>Add reverse-polarity protection on every power entry paired with a keyed bench power connector.</li>
+          <li>Never leave a regulator EN pin floating, and reference all power-good pull-ups strictly to 3.3 V rather than 5 V.</li>
+          <li>Lock critical BOM oscillator part numbers explicitly so automated turnkey substitution cannot fit passive crystals.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- FEATURED RESOURCES -->
+  <section class="resources-sec reveal">
+    <div class="res-head">
+      <div>
+        <div class="mono" style="color: var(--steel);">Research &amp; Raw Bench Notes</div>
+        <h2>Featured Resources</h2>
+      </div>
+      <a href="library.html" class="mono" style="color: var(--steel); border-bottom: 1px solid var(--signal); padding-bottom: 3px;">All Library Notes →</a>
+    </div>
+
+    <div class="res-grid">
+      <a href="library.html#0032" class="res-card wp">
+        <div class="res-plate"><span class="mono">WHITEPAPER · IN PREPARATION</span></div>
+        <div class="res-meta"><span>Whitepaper</span><span>·</span><span>~8 min read</span></div>
+        <h3>Deterministic Ethernet-to-CAN Architecture for Legged Systems</h3>
+        <p class="res-quote">“Consolidating V1 bench timing, ring descriptor fixes, and 50 ms watchdog isolation ahead of full 12-axis integration.”</p>
+      </a>
+
+      <a href="library.html#0032" class="res-card">
+        <div class="res-plate"><span class="mono" style="color: var(--titanium);">BENCH DATA · RFD 0032</span></div>
+        <div class="res-meta"><span>RFD 0032 · Published</span><span>·</span><span>6 min read</span></div>
+        <h3>First motion: Ethernet to CAN bench data</h3>
+        <p class="res-quote">“0 of 2,711 packets lost across 70° leg travel—proving the whole path from Pi 4 to actuator.”</p>
+      </a>
+
+      <a href="library.html#0009" class="res-card">
+        <div class="res-plate"><span class="mono" style="color: var(--titanium);">FORENSICS · RFD 0009</span></div>
+        <div class="res-meta"><span>RFD 0009 · Published</span><span>·</span><span>3 min read</span></div>
+        <h3>U5: a crystal where an oscillator belonged</h3>
+        <p class="res-quote">“Every rail checked clean while MDIO returned 0xFFFF—one rework on the 25 MHz clock brought up 1000BASE-T.”</p>
+      </a>
+    </div>
+
+    <div class="extra-rfds">
+      <span class="mono" style="color: var(--titanium); font-size: 10px;">More Linked Records:</span>
+      <div class="rfd-pills">
+        <a href="library.html#0033" class="rfd-pill">RFD 0033 · CAN &amp; leg bring-up</a>
+        <a href="library.html#0001" class="rfd-pill">RFD 0001 · V1 → V2 lessons</a>
+        <a href="library.html#0006" class="rfd-pill">RFD 0006 · CAN bus termination</a>
+        <a href="project-umr.html" class="rfd-pill">Shop · UMass Robotics Build Log</a>
+      </div>
+    </div>
   </section>
 
-  <nav aria-label="More works" style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; margin-top: 112px">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 40px; border-top: 1px solid #130F34; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-      <a class="pn" href="study-arch.html"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">← Previous</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1.05">ARCH v1</span></a>
-      <a class="pn" href="index.html" style="align-items: center; text-align: center; justify-content: center"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Back to</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500">All works</span></a>
-      <a class="pn" href="study-signify.html" style="align-items: flex-end; text-align: right"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Next →</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1.05">Signify</span></a>
+  <!-- PREV / NEXT STUDY NAV -->
+  <nav class="pn-band" aria-label="More Studies">
+    <div class="pn-grid">
+      <a href="study-arch.html" class="pn-link">
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">← Previous Study</span>
+        <span class="pn-title">ARCH v1</span>
+      </a>
+      <a href="index.html" class="pn-link" style="align-items: center; text-align: center;">
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">Back to</span>
+        <span class="pn-title" style="font-size: 26px;">All Works</span>
+      </a>
+      <a href="study-clearnote.html" class="pn-link" style="align-items: flex-end; text-align: right;">
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">Next Study →</span>
+        <span class="pn-title">ClearNote rev B</span>
+      </a>
     </div>
   </nav>
 
-  <footer style="padding: 96px 16px 16px">
-    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; max-width: 1408px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em">
-      <span>OA·Tech · Jonathan Olvera-Aguilera · Western Massachusetts</span>
-      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://oa-tech.dev/resume.pdf" style="color: #130F34">Résumé</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
+  <!-- CLOSING CTA BAND -->
+  <section class="bd-cta-band">
+    <div class="bd-cta-in">
+      <div class="bd-cta-art">
+        <img src="assets/mega-can.png" alt="Mega-CAN board specimen cutout">
+      </div>
+      <div>
+        <div class="mono" style="color: var(--signal); margin-bottom: 10px;">Commissions &amp; Collaboration</div>
+        <h2>Questions on the architecture?</h2>
+        <p style="color: var(--platinum); margin: 0; max-width: 26rem; font-size: 15.5px;">If you are building deterministic hardware or need bring-up support, reach out directly with a brief.</p>
+        <a href="freelance.html" class="ring-cta">
+          <span class="ring-circle">→</span>
+          <span>Services &amp; Technical Brief</span>
+        </a>
+      </div>
     </div>
-  </footer>
-</div>
+  </section>
 
-<script>window.addEventListener("load",function(){(function w(){if(!window.OA){setTimeout(w,200);return;}OA.reveals();})();});</script>
-<script src="assets/model-viewer.js"></script>
+  <footer class="ftr">
+    <span>OA·TECH · JONATHAN OLVERA-AGUILERA · WESTERN MASSACHUSETTS</span>
+    <span class="ftr-links">
+      <a href="index.html">Works</a>
+      <a href="library.html">Library</a>
+      <a href="freelance.html">Freelance</a>
+      <a href="resume.pdf">Résumé</a>
+      <a href="https://github.com/Ingenieria-Olvera" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:jonathan@oa-tech.dev">Email</a>
+    </span>
+  </footer>
+
 </body>
 </html>

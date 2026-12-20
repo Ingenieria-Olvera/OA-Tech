@@ -3,101 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OA·Tech · Project PARROT · Shop</title>
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/oa.js"></script>
-
+<title>OA·Tech · Project PARROT · Sealed Program</title>
+<meta name="description" content="Project PARROT: long-horizon sealed robotics platform listed Nov 2026; architecture revealed once physical demonstration speaks for itself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-<style>
-body{margin:0;background-color:#F5F3EE}
-.pg{animation:pgin .6s cubic-bezier(.22,.61,.36,1) both}
-@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.navlink{text-decoration:none;padding:12px 4px;color:inherit}
-.navlink:hover{color:#211A5C;text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
-.btn{transition:transform .15s ease, box-shadow .15s ease}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,15,52,.18)}
-.btn:active{transform:translateY(1px);box-shadow:none}
-.study{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:inherit;text-decoration:underline;text-decoration-color:#B8733A;text-decoration-thickness:1.5px;text-underline-offset:5px}
-.study:hover{color:#211A5C}
-.study span{display:inline-block;transition:transform .2s ease}
-.study:hover span{transform:translateX(4px)}
-.lk{color:#130F34;text-decoration:none}
-.lk:hover{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:4px}
-.pn{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#130F34;padding:24px 0;transition:color .2s ease}
-.pn:hover{color:#211A5C}
-.pn:hover .pn-t{text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion: reduce){.pg{animation:none}.rv{transform:none}}
-</style>
-<link rel="stylesheet" href="assets/mobile.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/study-v5.css">
+<script src="assets/study-v5.js" defer></script>
 </head>
 <body>
-<div class="pg" style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
-  <header style="padding: 16px 16px 0">
-    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px">
-      <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-        <a href="index.html" style="flex: 1 1 0; display: flex; align-items: center; gap: 14px; text-decoration: none; color: #130F34">
-          <svg class="hdr-logo" role="img" aria-label="OA·Tech logo" viewBox="100 230 1300 960" style="height: 44px; width: auto; display: block; overflow: visible"><circle cx="558.89" cy="758.34" r="384.5" fill="none" stroke="#130F34" stroke-width="51"></circle><line x1="926.69" y1="878.04" x2="1084.94" y2="277.95" stroke="#130F34" stroke-width="46.5"></line><line x1="1361.6" y1="1092.7" x2="1108.16" y2="277.95" stroke="#130F34" stroke-width="75"></line><circle cx="782.37" cy="1122.84" r="284.1" fill="#EDEAE2"></circle><line x1="109.27" y1="1122.84" x2="1343.44" y2="488.71" stroke="#EDEAE2" stroke-width="29.25"></line><line x1="109.27" y1="1122.84" x2="1343.65" y2="488.56" stroke="#130F34" stroke-width="17.25"></line><polygon points="1339.3,480.6 1357.45,481.53 1347.57,496.78" fill="#130F34"></polygon><circle cx="1084.94" cy="277.95" r="23.2" fill="#130F34"></circle></svg>
-          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em">OA·Tech</span>
-        </a>
-        <nav aria-label="Main" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
-          <a class="navlink" href="index.html#works">Works</a>
-          <a class="navlink" href="index.html#shop" aria-current="page" style="text-decoration: underline; text-decoration-color: #B8733A; text-underline-offset: 6px">Shop</a>
-          <a class="navlink" href="library.html">Library</a>
-          <a class="navlink" href="freelance.html">Freelance</a>
-        </nav>
-        <div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
-          <a class="navlink" href="https://oa-tech.dev/resume.pdf">Résumé</a>
-          <a class="btn" href="freelance.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: #130F34; color: #F5F3EE; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">Get in touch</a>
-        </div>
+
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <div class="m-sheet" id="menuSheet" aria-hidden="true">
+    <div class="m-sheet-top">
+      <span class="serif" style="font-size: 22px; font-weight: 600;">OA·Tech</span>
+      <button class="m-close" id="closeMenu" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="m-sheet-nav" aria-label="Mobile Navigation">
+      <a href="#overview" class="m-sheet-link"><span>01 · Status</span><span class="mono" style="color: var(--signal);">Sealed</span></a>
+      <a href="#architecture" class="m-sheet-link"><span>02 · Early Scoping</span><span class="mono" style="color: var(--signal);">RFD 0003</span></a>
+      <a href="index.html#programs" class="m-sheet-link"><span>Active R&amp;D</span><span class="mono" style="color: var(--signal);">All</span></a>
+      <a href="library.html" class="m-sheet-link"><span>Library</span><span class="mono" style="color: var(--signal);">Vault</span></a>
+    </nav>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+      <a href="freelance.html" class="cta-steel" style="width: 100%; background: var(--bg); color: var(--void);">Open Technical Brief →</a>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+        <a href="index.html" class="cta-steel" style="padding: 8px;">Home</a>
+        <a href="library.html" class="cta-steel" style="padding: 8px;">Library</a>
+        <a href="resume.pdf" class="cta-steel" style="padding: 8px;">Résumé</a>
       </div>
     </div>
-  </header>
+  </div>
 
-  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 80px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 22px">
-    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75; font-size: 12px"><a class="lk" href="index.html" style="color: #6E6A75">The Shop</a> / Project PARROT</span>
-    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(56px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.02em">Project PARROT</h1>
-    <p style="margin: 0; max-width: 44rem; font-size: 20px; line-height: 1.6; color: #4E4A57">Long arc. Listed now, revealed when there is something real to show.</p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: 16px; background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; overflow: hidden">
-      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Stage</span><span style="font-size: 17px">Sealed</span></div>
-      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Started</span><span style="font-size: 17px">Nov 2026</span></div>
-      <div style="padding: 20px 24px; border-right: 1px solid rgba(19, 15, 52, 0.14); display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Last update</span><span style="font-size: 17px">Nov 2026</span></div>
-      <div style="padding: 20px 24px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Fields</span><span style="font-size: 17px">Long arc</span></div>
+  <!-- VOID HERO -->
+  <section class="void-band">
+    <header class="hdr">
+      <a href="index.html" class="brand serif">
+        <img src="assets/oa-tech-logo.svg" alt="" style="height: 26px; filter: invert(1);">
+        <span>OA·Tech</span>
+      </a>
+      <nav class="nav" aria-label="Main Navigation">
+        <a href="index.html#programs">Works</a>
+        <a href="study-megacan.html">Mega-CAN</a>
+        <a href="project-parrot.html" class="on">PARROT</a>
+        <a href="library.html">Library</a>
+        <a href="resume.pdf">Résumé</a>
+      </nav>
+      <div class="hdr-actions">
+        <a href="freelance.html" class="cta-steel">Technical Brief</a>
+        <button class="menu-btn" id="openMenu" type="button">Menu ≡</button>
+      </div>
+    </header>
+
+    <div class="hero-in">
+      <div class="mono" style="color: var(--signal);"><a href="index.html#programs">Active R&amp;D</a> / PRG-02 · Withheld Platform</div>
+      <h1>Project PARROT</h1>
+      <p>Long-horizon hardware platform. Listed intentionally without claims, schematics, or premature renders—revealed only when physical demonstration speaks for itself.</p>
+
+      <div class="spec-strip">
+        <div class="spec-cell"><span class="mono">Stage</span><strong>Sealed</strong></div>
+        <div class="spec-cell"><span class="mono">Listed</span><strong>Nov 2026</strong></div>
+        <div class="spec-cell"><span class="mono">Arc</span><strong>Long-Horizon Platform</strong></div>
+        <div class="spec-cell"><span class="mono">Disclosure</span><strong>Demo-Gated</strong></div>
+      </div>
     </div>
   </section>
 
-  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box">
-    <div class="rv" data-reveal style="height: 420px; border-radius: 22px; background-color: #130F34; color: #F5F3EE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 32px; box-sizing: border-box">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase">Sealed</span>
-      <p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; font-weight: 500; line-height: 1.1">Details soon.</p>
-      <p style="margin: 0; max-width: 32rem; font-size: 16px; line-height: 1.7; color: #CFCBE0">Listed Nov 2026. The build log opens when the first demo is ready.</p>
-    </div>
-  </section>
-  <section style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; padding-top: 56px">
-    <div class="rv" data-reveal style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 18px; padding: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
-      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Early scoping note</span>
-      <a class="lk" href="library.html#0003" style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px"><span>RFD 0003 · Phase 1 scoping</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Prediscussion</span></a>
-    </div>
-  </section>
+  <!-- SLIM LEFT TOC + MONOLITH -->
+  <main class="study-wrap">
+    <aside class="toc-rail">
+      <div>
+        <div class="mono" style="color: var(--titanium); font-size: 9.5px; margin-bottom: 10px;">Contents</div>
+        <nav class="toc-list" id="tocNav" aria-label="Section Table of Contents">
+          <a href="#overview" class="toc-link active">01 · Classification</a>
+          <a href="#architecture" class="toc-link">02 · Scoping Record</a>
+        </nav>
+      </div>
 
-  <nav aria-label="More projects" style="max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; margin-top: 112px">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 40px; border-top: 1px solid #130F34; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-      <a class="pn" href="project-ember.html"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">← Previous</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1.05">EMBER</span></a>
-      <a class="pn" href="index.html" style="align-items: center; text-align: center; justify-content: center"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Back to</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 500">All of the Shop</span></a>
-      <a class="pn" href="project-actuator.html" style="align-items: flex-end; text-align: right"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Next →</span><span class="pn-t" style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1.05">Torque actuator</span></a>
+      <div class="toc-note">
+        <div class="mono" style="font-size: 9.5px; color: var(--steel); margin-bottom: 4px;">Release Policy</div>
+        Public build logs open exclusively once end-to-end bench or field footage exists.
+      </div>
+    </aside>
+
+    <div>
+      <section id="overview" class="sec-block reveal">
+        <span class="mono" style="color: var(--steel);">01 · Classification</span>
+        <h2>Built in silence. Proven first.</h2>
+
+        <div class="seal-monolith">
+          <span class="mono" style="color: var(--signal); letter-spacing: 0.28em;">CLASSIFIED · PRG-02</span>
+          <div class="serif" style="font-size: clamp(34px, 4vw, 48px); font-weight: 500; line-height: 1.05;">Details soon.</div>
+          <p style="margin: 0; max-width: 30rem; color: #9EA4B0; font-size: 15px;">Listed Nov 2026. Architecture, mechanics, and test data remain sealed until the first working demonstration is ready.</p>
+          <button type="button" class="mono seal-badge" id="parrotSeal">CLASSIFIED · SEALED</button>
+        </div>
+      </section>
+
+      <section id="architecture" class="sec-block reveal" style="margin-bottom: 16px;">
+        <span class="mono" style="color: var(--steel);">02 · Early Scoping Record</span>
+        <h2>Public Index</h2>
+        <table class="spec-table">
+          <tr><th>Phase 1 Scoping</th><td><a href="library.html#0003" style="color: var(--steel); border-bottom: 1px solid var(--signal);">RFD 0003 · Phase 1 scoping (Prediscussion) →</a></td></tr>
+          <tr><th>Availability</th><td>Build log opens upon first hardware demonstration</td></tr>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <!-- PREV / NEXT -->
+  <nav class="pn-band" aria-label="More Projects">
+    <div class="pn-grid">
+      <a href="project-ember.html" class="pn-link">
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">← Previous Study</span>
+        <span class="pn-title">EMBER</span>
+      </a>
+      <a href="index.html#programs" class="pn-link" style="align-items: center; text-align: center;">
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">Back to</span>
+        <span class="pn-title" style="font-size: 26px;">Active R&amp;D</span>
+      </a>
+      <a href="project-actuator.html" class="pn-link" style="align-items: flex-end; text-align: right;">
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">Next Study →</span>
+        <span class="pn-title">Torque Actuator</span>
+      </a>
     </div>
   </nav>
 
-  <footer style="padding: 96px 16px 16px">
-    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; max-width: 1408px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em">
-      <span>OA·Tech · Jonathan Olvera-Aguilera · Western Massachusetts</span>
-      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://oa-tech.dev/resume.pdf" style="color: #130F34">Résumé</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
+  <!-- CLOSING CTA BAND -->
+  <section class="bd-cta-band">
+    <div class="bd-cta-in">
+      <div class="bd-cta-art">
+        <div style="text-align: center;">
+          <div class="mono" style="color: var(--signal); letter-spacing: 0.25em;">SEALED</div>
+          <div class="serif" style="font-size: 40px; color: var(--bg); margin-top: 6px;">PRG-02</div>
+        </div>
+      </div>
+      <div>
+        <div class="mono" style="color: var(--signal); margin-bottom: 10px;">Explore Verified Hardware</div>
+        <h2>Inspect what is already running on the bench.</h2>
+        <p style="color: var(--platinum); margin: 0; max-width: 26rem; font-size: 15.5px;">Read the open register-level forensics on Mega-CAN or browse all public RFDs in the Library.</p>
+        <a href="study-megacan.html" class="ring-cta">
+          <span class="ring-circle">→</span>
+          <span>Open Mega-CAN Study</span>
+        </a>
+      </div>
     </div>
-  </footer>
-</div>
+  </section>
 
-<script>window.addEventListener("load",function(){(function w(){if(!window.OA){setTimeout(w,200);return;}OA.reveals();})();});</script>
+  <footer class="ftr">
+    <span>OA·TECH · JONATHAN OLVERA-AGUILERA · WESTERN MASSACHUSETTS</span>
+    <span class="ftr-links">
+      <a href="index.html">Works</a>
+      <a href="library.html">Library</a>
+      <a href="freelance.html">Freelance</a>
+      <a href="resume.pdf">Résumé</a>
+      <a href="https://github.com/Ingenieria-Olvera" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:jonathan@oa-tech.dev">Email</a>
+    </span>
+  </footer>
+
 </body>
 </html>

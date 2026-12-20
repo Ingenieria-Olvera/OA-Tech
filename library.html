@@ -3,384 +3,922 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OA·Tech · Library</title>
-
+<title>OA·Tech · The Vault · Bench Notes &amp; Monographs</title>
+<meta name="description" content="The Vault: OA-Tech engineering archive of bench bring-up logs, silicon failure analyses, schematic reviews, and RFD monographs across robotics, PCB design, and RTOS firmware.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Lora:ital,wght@0,400;0,500;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/study-v5.css">
+<script src="assets/notes.js" defer></script>
+<script src="assets/study-v5.js" defer></script>
 <style>
-body{margin:0;background-color:#F5F3EE}
-.navlink{text-decoration:none;padding:12px 4px;color:inherit}
-.navlink:hover{color:#211A5C;text-decoration:underline;text-decoration-color:#B8733A;text-underline-offset:6px}
-.btn{transition:transform .15s ease, box-shadow .15s ease}
-.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(19,15,52,.18)}
-.study{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:inherit;text-decoration:underline;text-decoration-color:#B8733A;text-decoration-thickness:1.5px;text-underline-offset:5px}
-.study:hover{color:#211A5C}
-.chipbtn{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #130F34;cursor:pointer;transition:background-color .2s ease,color .2s ease}
-.notebtn{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid rgba(19,15,52,.10);transition:background-color .2s ease}
-.notebtn:hover{background-color:#EDEAE2}
-.notebtn:focus-visible{outline:2px solid #B8733A;outline-offset:-2px}
-.lk{color:#130F34}
-#libq:focus{outline:2px solid #B8733A;outline-offset:2px}
-.scroller{scrollbar-width:thin;scrollbar-color:rgba(19,15,52,.3) transparent}
-.pg{animation:pgin .6s cubic-bezier(.22,.61,.36,1) both}
-@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.pg{animation:none}}
+  [hidden] { display: none !important; }
+
+  /* VAULT MASTHEAD */
+  .vault-mast {
+    max-width: var(--max); margin: 0 auto;
+    padding: 56px clamp(20px, 5vw, 56px) 52px;
+    display: grid; grid-template-columns: 1.5fr 0.7fr; gap: 36px; align-items: end;
+  }
+  .vault-mast h1 {
+    font-size: clamp(46px, 6.2vw, 76px); line-height: .96; letter-spacing: -.025em;
+    color: var(--bg); margin: 12px 0 16px;
+  }
+  .vault-mast p {
+    font-size: 16.5px; color: var(--platinum); line-height: 1.66; max-width: 44rem; margin: 0;
+  }
+  .vault-stat-card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(166,182,196,.22);
+    border-radius: 4px; padding: 20px 22px;
+  }
+  .vault-stat-row {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 8px 0; border-bottom: 1px solid rgba(166,182,196,.12);
+  }
+  .vault-stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .vault-stat-row strong {
+    font-family: var(--serif); font-size: 26px; font-weight: 500; color: var(--bg); line-height: 1;
+  }
+
+  /* VAULT MAIN INDEX */
+  .vault-body {
+    max-width: var(--max); margin: 0 auto; padding: 56px clamp(20px, 5vw, 56px) 84px;
+  }
+  .vault-sec-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+    border-bottom: 1px solid var(--hair); padding-bottom: 16px; margin-bottom: 28px;
+  }
+  .vault-sec-head h2 { font-size: clamp(30px, 3.8vw, 44px); margin: 6px 0 0; }
+
+  /* FEATURED DISPATCHES (BOSTON DYNAMICS / JOURNAL ARCHIVE INSPIRATION) */
+  .feat-grid {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; margin-bottom: 68px;
+  }
+  .feat-hero {
+    display: flex; flex-direction: column; text-decoration: none;
+    background: var(--vellum); border: 1px solid var(--hair); border-radius: 4px; overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .feat-hero:hover {
+    transform: translateY(-2px); border-color: var(--steel);
+    box-shadow: 0 18px 40px -24px rgba(11,13,18,.28);
+  }
+  .feat-hero-plate {
+    position: relative; aspect-ratio: 16 / 9; background: var(--void); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feat-hero-plate img {
+    width: 100%; height: 100%; object-fit: cover; opacity: .9;
+    transition: transform .5s ease;
+  }
+  .feat-hero:hover .feat-hero-plate img { transform: scale(1.03); }
+  .feat-pill {
+    position: absolute; top: 14px; left: 14px;
+    font-family: var(--mono); font-size: 9.5px; letter-spacing: .13em; text-transform: uppercase;
+    padding: 5px 10px; border-radius: 2px;
+    background: rgba(11,13,18,.84); color: var(--signal);
+    border: 1px solid rgba(81,175,196,.42);
+    backdrop-filter: blur(6px);
+  }
+  .feat-hero-body { padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .feat-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .11em; text-transform: uppercase;
+    color: var(--steel);
+  }
+  .feat-hero-body h3 {
+    font-family: var(--serif); font-size: clamp(26px, 2.8vw, 34px); font-weight: 500;
+    line-height: 1.12; color: var(--primary); margin: 2px 0;
+  }
+  .feat-hero-body p { font-size: 15px; line-height: 1.65; color: #363A43; margin: 0; }
+  .feat-foot {
+    margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(23,25,31,.08);
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--steel); display: flex; justify-content: space-between;
+  }
+
+  .feat-stack { display: flex; flex-direction: column; gap: 14px; }
+  .feat-mini {
+    display: grid; grid-template-columns: 112px 1fr; gap: 16px; align-items: center;
+    padding: 14px; background: var(--vellum); border: 1px solid var(--hair); border-radius: 4px;
+    text-decoration: none; transition: border-color .2s, background .2s, transform .2s;
+  }
+  .feat-mini:hover { border-color: var(--steel); background: #FFFFFF; transform: translateX(2px); }
+  .feat-mini-img {
+    width: 112px; height: 84px; background: var(--void); border-radius: 3px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feat-mini-img img { width: 100%; height: 100%; object-fit: cover; }
+  .feat-mini h4 {
+    font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.18;
+    color: var(--primary); margin: 4px 0;
+  }
+  .feat-mini p {
+    font-size: 13px; line-height: 1.48; color: var(--titanium); margin: 0;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+
+  /* BROWSE ALL RECORDS (FILTERS + GRID) */
+  .browse-wrap {
+    display: grid; grid-template-columns: 260px 1fr; gap: 44px; align-items: start;
+  }
+  .filter-rail {
+    position: sticky; top: 82px; display: flex; flex-direction: column; gap: 22px;
+    background: var(--vellum); border: 1px solid var(--hair); border-radius: 4px; padding: 20px;
+  }
+  .filter-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--hair); padding-bottom: 10px;
+  }
+  .clear-btn {
+    border: none; background: transparent; cursor: pointer;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--steel); padding: 2px 4px; border-bottom: 1px solid var(--signal);
+  }
+  .filter-group h4 {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--primary); margin: 0 0 10px; font-weight: 500;
+  }
+  .chk-list { display: flex; flex-direction: column; gap: 7px; }
+  .chk-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13px; color: #363A43; cursor: pointer; user-select: none;
+  }
+  .chk-left { display: flex; align-items: center; gap: 8px; }
+  .chk-item input { accent-color: var(--steel); width: 14px; height: 14px; cursor: pointer; }
+  .chk-cnt {
+    font-family: var(--mono); font-size: 10px; color: var(--titanium);
+  }
+
+  .browse-toolbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    margin-bottom: 22px;
+  }
+  .search-box {
+    flex: 1; min-width: 240px; max-width: 440px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1.5px solid var(--primary); padding: 6px 2px;
+  }
+  .search-box input {
+    width: 100%; border: none; background: transparent; outline: none;
+    font-family: var(--sans); font-size: 14.5px; color: var(--primary);
+  }
+  .search-box input::placeholder { color: var(--titanium); }
+  .sort-sel {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+    border: 1px solid var(--hair); background: var(--vellum); color: var(--primary);
+    padding: 8px 12px; border-radius: 3px; cursor: pointer;
+  }
+
+  .rec-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .rec-card {
+    display: flex; flex-direction: column; text-decoration: none;
+    background: var(--vellum); border: 1px solid var(--hair); border-radius: 4px;
+    padding: 20px 22px; transition: border-color .2s, transform .2s, background .2s;
+  }
+  .rec-card:hover { border-color: var(--steel); background: #FFFFFF; transform: translateY(-2px); }
+  .rec-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .rec-no {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; color: var(--steel); font-weight: 500;
+  }
+  .state-badge {
+    font-family: var(--mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 2px; border: 1px solid var(--hair); color: var(--titanium);
+    background: var(--bg);
+  }
+  .state-badge.pub { color: #164e36; border-color: rgba(22,78,54,.28); background: rgba(22,78,54,.06); }
+  .state-badge.draft { color: var(--steel); border-color: rgba(53,74,97,.32); background: rgba(53,74,97,.07); }
+  .rec-card h3 {
+    font-family: var(--serif); font-size: 23px; font-weight: 500; line-height: 1.18;
+    color: var(--primary); margin: 0 0 8px;
+  }
+  .rec-card p {
+    font-size: 13.5px; line-height: 1.58; color: #363A43; margin: 0 0 16px;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .rec-foot {
+    margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(23,25,31,.07);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 10px; letter-spacing: .09em; color: var(--titanium);
+  }
+  .empty-state {
+    background: var(--vellum); border: 1px dashed var(--hair); border-radius: 4px;
+    padding: 40px 24px; text-align: center; grid-column: 1 / -1;
+  }
+
+  /* PROJECT LOG MONOGRAPH READER (VIEW B) */
+  .back-bar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    margin-bottom: 18px;
+  }
+  .crumb-btn {
+    border: 1px solid rgba(166,182,196,.28); background: rgba(255,255,255,.05);
+    color: var(--bg); font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+    text-transform: uppercase; padding: 8px 14px; border-radius: 3px; cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .crumb-btn:hover { border-color: var(--signal); background: rgba(81,175,196,.12); }
+
+  .doc-col { min-width: 0; }
+  .rail-box {
+    background: var(--vellum); border: 1px solid var(--hair); border-radius: 4px; padding: 14px;
+  }
+  .rail-box + .rail-box { margin-top: 14px; }
+  .rail-link {
+    display: flex; flex-direction: column; gap: 2px; padding: 8px 0;
+    border-bottom: 1px solid rgba(23,25,31,.07); text-decoration: none;
+  }
+  .rail-link:last-child { border-bottom: none; padding-bottom: 0; }
+  .rail-link span.r-title { font-size: 13px; color: var(--primary); line-height: 1.35; }
+  .rail-link:hover span.r-title { color: var(--steel); text-decoration: underline; }
+
+  /* MONOGRAPH PROSE STYLES (.md INJECTED FROM assets/notes.js) */
+  .md { color: #20232A; font-size: 15.5px; line-height: 1.72; }
+  .md > :first-child { margin-top: 0; }
+  .md h1 { font-family: var(--serif); font-size: 32px; font-weight: 500; margin: 28px 0 12px; color: var(--primary); }
+  .md h2 {
+    font-family: var(--serif); font-size: clamp(26px, 3vw, 33px); font-weight: 500;
+    line-height: 1.15; color: var(--primary);
+    margin: 44px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--hair);
+    scroll-margin-top: 90px;
+  }
+  .md h3 {
+    font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.25;
+    color: var(--primary); margin: 28px 0 10px; scroll-margin-top: 90px;
+  }
+  .md h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); margin: 22px 0 8px; }
+  .md p { max-width: 68ch; margin: 12px 0; }
+  .md ul, .md ol { max-width: 68ch; margin: 12px 0; padding-left: 22px; }
+  .md li { margin: 6px 0; }
+  .md strong { color: var(--primary); font-weight: 600; }
+  .md a { color: var(--steel); text-decoration: underline; text-underline-offset: 3px; }
+  .md blockquote {
+    max-width: 66ch; margin: 22px 0; padding: 14px 20px;
+    background: var(--vellum); border-left: 3px solid var(--steel); border-radius: 0 4px 4px 0;
+    color: #2c313b;
+  }
+  .md blockquote p { margin: 4px 0; }
+  .md code {
+    font-family: var(--mono); font-size: 12.5px;
+    background: rgba(23,25,31,.06); border: 1px solid rgba(23,25,31,.1);
+    padding: 1.5px 5px; border-radius: 3px; color: var(--primary);
+  }
+  .md pre, .md .codehilite pre {
+    background: var(--chamber); color: #E4E7EE;
+    border: 1px solid rgba(166,182,196,.18); border-radius: 6px;
+    padding: 18px 20px; overflow-x: auto; max-width: 100%; margin: 20px 0;
+    font-family: var(--mono); font-size: 12.5px; line-height: 1.62;
+  }
+  .md pre code {
+    background: transparent; border: none; padding: 0; color: inherit; font-size: inherit;
+  }
+  .md .ntable {
+    overflow-x: auto; margin: 22px 0; max-width: 100%;
+    border: 1px solid var(--hair); border-radius: 4px; background: var(--vellum);
+  }
+  .md .ntable table, .md table {
+    width: 100%; border-collapse: collapse; min-width: 480px;
+    font-size: 13.5px; background: var(--vellum);
+  }
+  .md th, .md td {
+    padding: 11px 14px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid var(--hair);
+  }
+  .md thead th {
+    background: var(--stone); font-family: var(--mono); font-size: 10px;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--primary); font-weight: 500;
+  }
+  .md tr:last-child td { border-bottom: none; }
+  .md figure.nimg {
+    margin: 26px 0; padding: 14px; background: var(--vellum);
+    border: 1px solid var(--hair); border-radius: 4px;
+  }
+  .md figure.nimg img {
+    width: 100%; height: auto; max-height: 520px; object-fit: contain;
+    display: block; border-radius: 3px; background: #fff;
+  }
+  .md figure.nimg figcaption {
+    margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--titanium);
+    letter-spacing: .04em;
+  }
+  .md .stub {
+    background: var(--vellum); border: 1px solid var(--hair); border-left: 3px solid var(--signal);
+    border-radius: 4px; padding: 24px 26px; margin-top: 12px;
+  }
+
+  @media (max-width: 980px) {
+    .vault-mast { grid-template-columns: 1fr; padding-top: 38px; padding-bottom: 40px; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .browse-wrap { grid-template-columns: 1fr; gap: 28px; }
+    .filter-rail { position: static; }
+  }
+  @media (max-width: 640px) {
+    .rec-grid { grid-template-columns: 1fr; }
+    .feat-mini { grid-template-columns: 88px 1fr; gap: 12px; }
+    .feat-mini-img { width: 88px; height: 70px; }
+    .md table { min-width: 380px; }
+  }
 </style>
-<link rel="stylesheet" href="assets/mobile.css">
 </head>
-<body><style>
-.md{max-width:46rem;font-family:Lora,Georgia,serif;font-size:17px;line-height:1.8;color:#130F34;overflow-wrap:anywhere}
-.md>*:first-child{margin-top:0}
-.md h1,.md h2,.md h3,.md h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15;margin:1.8em 0 .5em}
-.md h1{font-size:34px}.md h2{font-size:30px}.md h3{font-size:24px}.md h4{font-size:20px}
-.md p{margin:0 0 1em}.md ul,.md ol{margin:0 0 1em;padding-left:1.4em}.md li{margin:.25em 0}
-.md a{color:#130F34;text-decoration:underline;text-decoration-color:rgba(19,15,52,.35);text-underline-offset:3px}
-.md a:hover{text-decoration-color:#130F34}
-.md strong{font-weight:600}
-.md hr{border:0;border-top:1px solid rgba(19,15,52,.14);margin:2em 0}
-.md blockquote{margin:0 0 1em;padding:12px 18px;border-left:3px solid #130F34;background:#F1EEE6;border-radius:0 12px 12px 0}
-.md blockquote p:last-child{margin:0}
-.md code{font-family:'IBM Plex Mono',monospace;font-size:.84em;background:#F1EEE6;border:1px solid rgba(19,15,52,.1);border-radius:6px;padding:1px 5px}
-.md pre,.md .codehilite{margin:0 0 1.2em;border-radius:14px;background:#F1EEE6 !important;border:1px solid rgba(19,15,52,.14)}
-.md pre{padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.6}
-.md .codehilite pre{margin:0;border:0;background:transparent !important}
-.md pre code{background:none;border:0;padding:0;font-size:inherit}
-.md .ntable{overflow-x:auto;margin:0 0 1.2em;border:1px solid rgba(19,15,52,.14);border-radius:14px}
-.md table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
-.md th,.md td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(19,15,52,.1)}
-.md th{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;background:#EDEAE2}
-.md tr:last-child td{border-bottom:0}
-.md figure.nimg{margin:1.4em 0;display:flex;flex-direction:column;gap:10px}
-.md figure.nimg img{width:100%;height:auto;border-radius:14px;border:1px solid rgba(19,15,52,.14);background:#fff}
-.md figure.nimg figcaption{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6E6A75}
-.md .stub{padding:28px;border:1.5px dashed rgba(19,15,52,.3);border-radius:16px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;color:#6E6A75}
-</style>
-<script src="assets/notes.js"></script>
+<body>
 
-<div class="pg" style="width: 100%; min-height: 100vh; overflow-x: clip; background-color: #F5F3EE; color: #130F34; font-family: Lora, Georgia, serif; box-sizing: border-box">
+  <div class="scroll-bar" id="scrollBar"></div>
 
-  <header style="padding: 16px 16px 0">
-    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px">
-      <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-        <a href="index.html" style="flex: 1 1 0; display: flex; align-items: center; gap: 14px; text-decoration: none; color: #130F34">
-          <svg class="hdr-logo" role="img" aria-label="OA·Tech logo" viewBox="100 230 1300 960" style="height: 44px; width: auto; display: block; overflow: visible"><circle cx="558.89" cy="758.34" r="384.5" fill="none" stroke="#130F34" stroke-width="51"></circle><line x1="926.69" y1="878.04" x2="1084.94" y2="277.95" stroke="#130F34" stroke-width="46.5"></line><line x1="1361.6" y1="1092.7" x2="1108.16" y2="277.95" stroke="#130F34" stroke-width="75"></line><circle cx="782.37" cy="1122.84" r="284.1" fill="#EDEAE2"></circle><line x1="109.27" y1="1122.84" x2="1343.44" y2="488.71" stroke="#EDEAE2" stroke-width="29.25"></line><line x1="109.27" y1="1122.84" x2="1343.65" y2="488.56" stroke="#130F34" stroke-width="17.25"></line><polygon points="1339.3,480.6 1357.45,481.53 1347.57,496.78" fill="#130F34"></polygon><circle cx="1084.94" cy="277.95" r="23.2" fill="#130F34"></circle></svg>
-          <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 600; letter-spacing: 0.02em">OA·Tech</span>
+  <div class="m-sheet" id="menuSheet" aria-hidden="true">
+    <div class="m-sheet-top">
+      <span class="serif" style="font-size: 22px; font-weight: 600;">OA·Tech</span>
+      <button class="m-close" id="closeMenu" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="m-sheet-nav" aria-label="Mobile Navigation">
+      <a href="index.html#megacan" class="m-sheet-link"><span>01 · Selected Works</span><span class="mono" style="color: var(--signal);">Index</span></a>
+      <a href="study-megacan.html" class="m-sheet-link"><span>02 · Mega-CAN</span><span class="mono" style="color: var(--signal);">Gateway</span></a>
+      <a href="study-clearnote.html" class="m-sheet-link"><span>03 · ClearNote</span><span class="mono" style="color: var(--signal);">Rev B</span></a>
+      <a href="project-actuator.html" class="m-sheet-link"><span>04 · Actuator</span><span class="mono" style="color: var(--signal);">Drive</span></a>
+      <a href="library.html" class="m-sheet-link"><span>05 · The Vault</span><span class="mono" style="color: var(--signal);">RFDs</span></a>
+    </nav>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+      <a href="freelance.html" class="cta-steel" style="width: 100%; background: var(--bg); color: var(--void);">Open Technical Brief →</a>
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
+        <a href="index.html" class="cta-steel" style="padding: 8px;">Home</a>
+        <a href="library.html" class="cta-steel" style="padding: 8px;">Vault</a>
+        <a href="resume.pdf" class="cta-steel" style="padding: 8px;">Résumé</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARED HEADER SHELL (VOID DARK BAND ON TOP) -->
+  <section class="void-band" id="topShell">
+    <header class="hdr">
+      <a href="index.html" class="brand serif">
+        <img src="assets/oa-tech-logo.svg" alt="" style="height: 26px; filter: invert(1);">
+        <span>OA·Tech</span>
+      </a>
+      <nav class="nav" aria-label="Main Navigation">
+        <a href="index.html#megacan">Works</a>
+        <a href="study-megacan.html">Mega-CAN</a>
+        <a href="study-clearnote.html">ClearNote</a>
+        <a href="project-actuator.html">Actuator</a>
+        <a href="library.html" class="on">Library</a>
+        <a href="resume.pdf">Résumé</a>
+      </nav>
+      <div class="hdr-actions">
+        <a href="freelance.html" class="cta-steel">Technical Brief</a>
+        <button class="menu-btn" id="openMenu" type="button">Menu ≡</button>
+      </div>
+    </header>
+
+    <!-- VIEW A MASTHEAD: VAULT INDEX -->
+    <div class="vault-mast" id="vaultHero">
+      <div>
+        <div class="mono" style="color: var(--signal);">02 / Engineering Monograph &amp; RFD Archive</div>
+        <h1>The Vault.</h1>
+        <p>Raw bench notebooks, schematic errata, Zephyr timing logs, and system design records behind OA·Tech hardware. Every claim on the main portfolio resolves down to an unredacted engineering note here.</p>
+      </div>
+      <div class="vault-stat-card" aria-label="Archive Telemetry">
+        <div class="vault-stat-row">
+          <span class="mono" style="color: var(--titanium); font-size: 10px;">Indexed Records</span>
+          <strong id="vaultTotalCount">—</strong>
+        </div>
+        <div class="vault-stat-row">
+          <span class="mono" style="color: var(--titanium); font-size: 10px;">Published Notes</span>
+          <strong id="vaultPubCount">—</strong>
+        </div>
+        <div class="vault-stat-row">
+          <span class="mono" style="color: var(--titanium); font-size: 10px;">Hardware Systems</span>
+          <strong id="vaultSysCount">6</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW B MASTHEAD: PROJECT LOG MONOGRAPH -->
+    <div class="hero-in" id="logHero" hidden>
+      <div class="back-bar">
+        <div class="mono" id="logCrumb" style="color: var(--signal);">Vault / Record</div>
+        <button type="button" class="crumb-btn" id="backToVault">← Back to Vault Index</button>
+      </div>
+      <h1 id="logTitle">Loading Record…</h1>
+      <p id="logLead"></p>
+      <div class="spec-strip">
+        <div class="spec-cell"><span class="mono">Document ID</span><strong id="metaId">—</strong></div>
+        <div class="spec-cell"><span class="mono">Parent System</span><strong id="metaProj">—</strong></div>
+        <div class="spec-cell"><span class="mono">Discipline</span><strong id="metaField">—</strong></div>
+        <div class="spec-cell"><span class="mono">State · Read Time</span><strong id="metaState">—</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW A BODY: FEATURED DISPATCHES + BROWSE ALL RECORDS -->
+  <main class="vault-body" id="vaultView">
+    <section aria-labelledby="featHeading">
+      <div class="vault-sec-head">
+        <div>
+          <div class="mono" style="color: var(--steel);">Flagship Research &amp; Bench Verification</div>
+          <h2 id="featHeading">Featured Dispatches</h2>
+        </div>
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">Select any dispatch to open monograph reader</span>
+      </div>
+
+      <div class="feat-grid" id="featGrid">
+        <!-- Populated cleanly from window.OA_NOTES -->
+      </div>
+    </section>
+
+    <section aria-labelledby="browseHeading">
+      <div class="vault-sec-head">
+        <div>
+          <div class="mono" style="color: var(--steel);">Complete Technical Index</div>
+          <h2 id="browseHeading">Browse All Records</h2>
+        </div>
+        <span class="mono" id="filterStatus" style="color: var(--titanium); font-size: 10.5px;">Loading…</span>
+      </div>
+
+      <div class="browse-wrap">
+        <aside class="filter-rail" aria-label="Filter Archive">
+          <div class="filter-head">
+            <span class="mono" style="font-size: 10.5px; letter-spacing: .12em; color: var(--primary); font-weight: 500;">Filters</span>
+            <button type="button" class="clear-btn" id="clearFilters" hidden>Clear All</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>Project / System</h4>
+            <div class="chk-list" id="projChecks"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Discipline</h4>
+            <div class="chk-list" id="fieldChecks"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Document State</h4>
+            <div class="chk-list" id="stateChecks"></div>
+          </div>
+        </aside>
+
+        <div>
+          <div class="browse-toolbar">
+            <label class="search-box" for="libq">
+              <span class="mono" style="color: var(--titanium); font-size: 11px;">FIND</span>
+              <input id="libq" type="search" placeholder="Search titles, MCU, PHY, RTOS, failure logs, RFD number…" autocomplete="off">
+            </label>
+            <select id="sortSel" class="sort-sel" aria-label="Sort records">
+              <option value="no-asc">Order: RFD 0001 → Latest</option>
+              <option value="no-desc">Order: Latest → RFD 0001</option>
+              <option value="pub-first">Order: Published First</option>
+            </select>
+          </div>
+
+          <div class="rec-grid" id="recGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW B BODY: PROJECT LOG MONOGRAPH READER -->
+  <div id="logView" hidden>
+    <main class="study-wrap">
+      <aside class="toc-rail">
+        <div id="tocBox">
+          <div class="mono" style="color: var(--titanium); font-size: 9.5px; margin-bottom: 10px;">Contents</div>
+          <nav class="toc-list" id="tocNav" aria-label="Record Outline"></nav>
+        </div>
+
+        <div class="rail-box" id="originStudyBox" hidden>
+          <div class="mono" style="font-size: 9.5px; color: var(--steel); margin-bottom: 6px;">Origin Study</div>
+          <p id="originStudyDesc" style="margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--titanium);"></p>
+          <a id="originStudyLink" href="#" class="mono" style="font-size: 10px; color: var(--steel); border-bottom: 1px solid var(--signal); padding-bottom: 2px;">Open Study →</a>
+        </div>
+
+        <div class="rail-box" id="relatedBox" hidden>
+          <div class="mono" style="font-size: 9.5px; color: var(--steel); margin-bottom: 6px;">Related System Logs</div>
+          <div id="relatedLinks"></div>
+        </div>
+      </aside>
+
+      <article class="doc-col">
+        <div class="md" id="noteBody"></div>
+      </article>
+    </main>
+
+    <nav class="pn-band" aria-label="Adjacent Vault Records">
+      <div class="pn-grid">
+        <a href="#0001" class="pn-link" id="pnPrev">
+          <span class="mono" style="color: var(--titanium); font-size: 10px;">← Previous Record</span>
+          <span class="pn-title" id="pnPrevTitle">—</span>
         </a>
-        <nav aria-label="Main" style="flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
-          <a class="navlink" href="index.html#works">Works</a>
-          <a class="navlink" href="index.html#shop">Shop</a>
-          <a class="navlink" href="library.html" aria-current="page" style="text-decoration: underline; text-decoration-color: #B8733A; text-underline-offset: 6px">Library</a>
-          <a class="navlink" href="freelance.html">Freelance</a>
-        </nav>
-        <div style="flex: 1 1 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 500; letter-spacing: 0.14em">
-          <a class="navlink" href="https://oa-tech.dev/resume.pdf">Résumé</a>
-          <a class="btn" href="freelance.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 14px; background: #130F34; color: #F5F3EE; text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">Get in touch</a>
-        </div>
+        <a href="library.html" class="pn-link" id="pnIndex" style="align-items: center; text-align: center;">
+          <span class="mono" style="color: var(--titanium); font-size: 10px;">Return to</span>
+          <span class="pn-title" style="font-size: 26px;">Vault Index</span>
+        </a>
+        <a href="#0002" class="pn-link" id="pnNext" style="align-items: flex-end; text-align: right;">
+          <span class="mono" style="color: var(--titanium); font-size: 10px;">Next Record →</span>
+          <span class="pn-title" id="pnNextTitle">—</span>
+        </a>
       </div>
-    </div>
-  </header>
+    </nav>
+  </div>
 
-  <section style="max-width: 1200px; margin: 0 auto; padding: 80px 40px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-    <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Notes from the work</span>
-    <h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(56px, 7vw, 104px); line-height: 0.95; letter-spacing: -0.02em">Library</h1>
-    <p style="margin: 0; max-width: 42rem; font-size: 19px; line-height: 1.6; color: #4E4A57">What each build taught me, written down as it happened. Raw notes, each tied to the project it came from.</p>
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px">
-      <label for="libq" style="position: absolute; left: -9999px">Search notes</label>
-      <input id="libq" type="search" placeholder="Search notes…" oninput="OA41.search(this.value)" style="flex: 1 1 280px; max-width: 360px; min-height: 46px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(19, 15, 52, 0.35); background-color: #FFFFFF; color: #130F34; font-family: 'IBM Plex Mono', monospace; font-size: 13px; box-sizing: border-box">
-      
-        <button class="chipbtn" type="button" data-chip="All projects" aria-pressed="true" onClick="OA41.filter(&#x27;All&#x27;)" style="background-color: #130F34; color: #F5F3EE">All projects</button>
-      
-        <button class="chipbtn" type="button" data-chip="Mega-CAN" aria-pressed="false" onClick="OA41.filter(&#x27;Mega-CAN&#x27;)" style="background-color: transparent; color: #130F34">Mega-CAN</button>
-      
-        <button class="chipbtn" type="button" data-chip="ClearNote" aria-pressed="false" onClick="OA41.filter(&#x27;ClearNote&#x27;)" style="background-color: transparent; color: #130F34">ClearNote</button>
-      
-        <button class="chipbtn" type="button" data-chip="SEVEN" aria-pressed="false" onClick="OA41.filter(&#x27;SEVEN&#x27;)" style="background-color: transparent; color: #130F34">SEVEN</button>
-      
-        <button class="chipbtn" type="button" data-chip="EMBER" aria-pressed="false" onClick="OA41.filter(&#x27;EMBER&#x27;)" style="background-color: transparent; color: #130F34">EMBER</button>
-      
-        <button class="chipbtn" type="button" data-chip="PARROT" aria-pressed="false" onClick="OA41.filter(&#x27;PARROT&#x27;)" style="background-color: transparent; color: #130F34">PARROT</button>
-      
-        <button class="chipbtn" type="button" data-chip="UMass Robotics" aria-pressed="false" onClick="OA41.filter(&#x27;UMass Robotics&#x27;)" style="background-color: transparent; color: #130F34">UMass Robotics</button>
-      
+  <!-- CLOSING CTA BAND -->
+  <section class="bd-cta-band">
+    <div class="bd-cta-in">
+      <div class="bd-cta-art">
+        <img src="assets/mega-can.png" alt="Mega-CAN controller specimen cutout">
+      </div>
+      <div>
+        <div class="mono" style="color: var(--signal); margin-bottom: 10px;">Technical Consultation</div>
+        <h2>Need hardware brought up?</h2>
+        <p style="color: var(--platinum); margin: 0; max-width: 26rem; font-size: 15.5px;">Board design, custom Zephyr targets, and deterministic communications from schematic capture to bench proof.</p>
+        <a href="freelance.html" class="ring-cta">
+          <span class="ring-circle">→</span>
+          <span>Open Technical Brief</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section style="max-width: 1200px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
-    <div class="scroller" role="region" aria-label="Notes, grouped by project" tabindex="0" style="height: 480px; overflow-y: auto; background-color: #FBFAF7; border: 1px solid rgba(19, 15, 52, 0.18); border-radius: 20px">
-      
-        <div data-group="Mega-CAN">
-          <div style="position: sticky; top: 0; z-index: 1; background-color: #EDEAE2; padding: 12px 20px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-            <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600">Mega-CAN</span>
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75" data-count>5 notes</span>
-          </div>
-          
-            <button class="notebtn" type="button" data-no="0001" aria-current="true" onClick="OA41.pick(&#x27;0001&#x27;)" style="background-color: #E6E1F4">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0001</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Mega-CAN V1 → V2: lessons learned</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical, Firmware · 2026-11-12</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0011" aria-current="false" onClick="OA41.pick(&#x27;0011&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0011</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Controlled impedance and magnetics</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical · 2026-06-21</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0012" aria-current="false" onClick="OA41.pick(&#x27;0012&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0012</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Ethernet signal path, PHY to Jetson</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical, Networking · 2026-07-26</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0006" aria-current="false" onClick="OA41.pick(&#x27;0006&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0006</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">CAN bus termination</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical · 2026-10-20</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0009" aria-current="false" onClick="OA41.pick(&#x27;0009&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0009</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">U5: a crystal where an oscillator belonged</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical, Manufacturing · 2026-11-18</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-        </div>
-      
-        <div data-group="ClearNote">
-          <div style="position: sticky; top: 0; z-index: 1; background-color: #EDEAE2; padding: 12px 20px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-            <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600">ClearNote</span>
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75" data-count>4 notes</span>
-          </div>
-          
-            <button class="notebtn" type="button" data-no="0002" aria-current="false" onClick="OA41.pick(&#x27;0002&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0002</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Rigid-flex: the GND_FLEX polygon</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical · 2026-07-09</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0007" aria-current="false" onClick="OA41.pick(&#x27;0007&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0007</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">FPC bend design and stiffeners</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Mechanical, Electrical · 2026-08-20</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0013" aria-current="false" onClick="OA41.pick(&#x27;0013&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0013</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Firmware: Arduino sketches → ESP-IDF</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Firmware · 2026-07-14</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Discussion</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0014" aria-current="false" onClick="OA41.pick(&#x27;0014&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0014</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Road to the PCBWay order</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical, Manufacturing · 2026-11-30</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-        </div>
-      
-        <div data-group="SEVEN">
-          <div style="position: sticky; top: 0; z-index: 1; background-color: #EDEAE2; padding: 12px 20px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-            <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600">SEVEN</span>
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75" data-count>12 notes</span>
-          </div>
-          
-            <button class="notebtn" type="button" data-no="0004" aria-current="false" onClick="OA41.pick(&#x27;0004&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0004</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Sim results: hip roll + motor sweep</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Simulation · 2026-10-18</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0005" aria-current="false" onClick="OA41.pick(&#x27;0005&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0005</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">V2 direction: joints and actuators</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Robotics, Mechanical · 2026-10-10</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0020" aria-current="false" onClick="OA41.pick(&#x27;0020&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0020</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES whitepaper: index</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Robotics · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0021" aria-current="false" onClick="OA41.pick(&#x27;0021&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0021</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 01: identity and system architecture</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Robotics · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0022" aria-current="false" onClick="OA41.pick(&#x27;0022&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0022</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 02: actuators and motor selection</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical, Mechanical · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0023" aria-current="false" onClick="OA41.pick(&#x27;0023&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0023</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 03: cycloidal reducer</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Mechanical · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0024" aria-current="false" onClick="OA41.pick(&#x27;0024&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0024</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 04: leg kinematics and knee drive</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Mechanical · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0025" aria-current="false" onClick="OA41.pick(&#x27;0025&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0025</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 05: wheels, head, neck and eyes</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Mechanical · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0026" aria-current="false" onClick="OA41.pick(&#x27;0026&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0026</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 06: body layout and CAD mockup</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Mechanical · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0027" aria-current="false" onClick="OA41.pick(&#x27;0027&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0027</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 07: MuJoCo HM-1</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Simulation · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0028" aria-current="false" onClick="OA41.pick(&#x27;0028&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0028</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 08: references</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Research · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Draft</span>
-            </button>
-          
-            <button class="notebtn" type="button" data-no="0029" aria-current="false" onClick="OA41.pick(&#x27;0029&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0029</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">HERMES 09: open decisions and roadmap</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Robotics · 2026-10-29</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Discussion</span>
-            </button>
-          
-        </div>
-      
-        <div data-group="EMBER">
-          <div style="position: sticky; top: 0; z-index: 1; background-color: #EDEAE2; padding: 12px 20px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-            <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600">EMBER</span>
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75" data-count>1 note</span>
-          </div>
-          
-            <button class="notebtn" type="button" data-no="0008" aria-current="false" onClick="OA41.pick(&#x27;0008&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0008</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Schematic check against the spec</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical · 2026-11-22</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-        </div>
-      
-        <div data-group="PARROT">
-          <div style="position: sticky; top: 0; z-index: 1; background-color: #EDEAE2; padding: 12px 20px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-            <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600">PARROT</span>
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75" data-count>1 note</span>
-          </div>
-          
-            <button class="notebtn" type="button" data-no="0003" aria-current="false" onClick="OA41.pick(&#x27;0003&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0003</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Phase 1 scoping</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Robotics, Mechanical · 2026-11-30</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Prediscussion</span>
-            </button>
-          
-        </div>
-      
-        <div data-group="UMass Robotics">
-          <div style="position: sticky; top: 0; z-index: 1; background-color: #EDEAE2; padding: 12px 20px; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-            <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; font-weight: 600">UMass Robotics</span>
-            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75" data-count>1 note</span>
-          </div>
-          
-            <button class="notebtn" type="button" data-no="0015" aria-current="false" onClick="OA41.pick(&#x27;0015&#x27;)" style="background-color: transparent">
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #6E6A75">0015</span>
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Lora, Georgia, serif; font-size: 16px; color: #130F34">Rover foot: schematic review</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #6E6A75">Electrical · 2026-11-17</span></span>
-              <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #130F34; border: 1px solid #130F34; border-radius: 999px; padding: 4px 10px">Published</span>
-            </button>
-          
-        </div>
-      
-      
-        <p id="libEmpty" hidden style="margin: 0; padding: 40px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #6E6A75; text-align: center">No notes match that yet.</p>
-      
-    </div>
-
-    <article id="note" style="background-color: #FBFAF7; border: 1px solid rgba(19, 15, 52, 0.18); border-radius: 22px; padding: clamp(24px, 4vw, 56px); display: flex; flex-direction: column; gap: 32px">
-      <div style="display: flex; flex-direction: column; gap: 12px">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">RFD <span data-sel="no">0001</span></span>
-        <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(40px, 4.4vw, 60px); line-height: 1"><span data-sel="title">Mega-CAN V1 → V2: lessons learned</span></h2>
-      </div>
-      <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 16px 24px; padding: 18px 0; border-top: 1px solid rgba(19, 15, 52, 0.14); border-bottom: 1px solid rgba(19, 15, 52, 0.14)">
-        <div style="display: flex; flex-direction: column; gap: 6px"><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">State</dt><dd style="margin: 0; font-size: 16px"><span data-sel="state">Published</span></dd></div>
-        <div style="display: flex; flex-direction: column; gap: 6px"><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Date</dt><dd style="margin: 0; font-size: 16px"><span data-sel="date">2026-11-12</span></dd></div>
-        <div style="display: flex; flex-direction: column; gap: 6px"><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Project</dt><dd style="margin: 0; font-size: 16px"><a class="lk" data-selhref href="study-megacan.html"><span data-sel="project">Mega-CAN</span></a></dd></div>
-        <div style="display: flex; flex-direction: column; gap: 6px"><dt style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Field</dt><dd style="margin: 0; font-size: 16px"><span data-sel="field">Electrical, Firmware</span></dd></div>
-      </dl>
-      <div id="noteBody" class="md"></div>
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(19, 15, 52, 0.14)">
-        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #6E6A75">Taught by <span data-sel="project">Mega-CAN</span></span>
-        <a class="study" href="study-megacan.html" data-selhref><span data-selcta>Open the study</span> →</a>
-      </div>
-    </article>
-  </section>
-
-  <footer style="padding: 96px 16px 16px">
-    <div style="background-color: #EDEAE2; border: 1px solid rgba(19, 15, 52, 0.14); border-radius: 22px; max-width: 1408px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.06em">
-      <span>OA·Tech · Jonathan Olvera-Aguilera · Western Massachusetts</span>
-      <span style="display: flex; gap: 20px; flex-wrap: wrap"><a href="index.html" style="color: #130F34">Works</a><a href="library.html" style="color: #130F34">Library</a><a href="freelance.html" style="color: #130F34">Freelance</a><a href="https://oa-tech.dev/resume.pdf" style="color: #130F34">Résumé</a><a href="https://github.com/Ingenieria-Olvera" style="color: #130F34">GitHub</a><a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" style="color: #130F34">LinkedIn</a><a href="mailto:jonathan@oa-tech.dev" style="color: #130F34">jonathan@oa-tech.dev</a></span>
-    </div>
+  <footer class="ftr">
+    <span>OA·TECH · JONATHAN OLVERA-AGUILERA · WESTERN MASSACHUSETTS</span>
+    <span class="ftr-links">
+      <a href="index.html">Works</a>
+      <a href="library.html">Library</a>
+      <a href="freelance.html">Freelance</a>
+      <a href="resume.pdf">Résumé</a>
+      <a href="https://github.com/Ingenieria-Olvera" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/jonathan-olvera-aguilera-097342255/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:jonathan@oa-tech.dev">Email</a>
+    </span>
   </footer>
-</div>
 
 <script>
-window.OA41=(function(){
-  var DATA=window.OA_NOTES||{notes:[]}, NOTES={}, PAGES={"Mega-CAN": "study-megacan.html", "ClearNote": "study-clearnote.html", "SEVEN": "project-seven.html", "EMBER": "project-ember.html", "PARROT": "project-parrot.html", "UMass Robotics": "project-umr.html"}, STUDY={"Mega-CAN":1,"ClearNote":1}, state={project:'All',q:''};
-  DATA.notes.forEach(function(n){ NOTES[n.no]=n; });
-  function apply(){
-    var q=state.q.toLowerCase(), any=false;
-    document.querySelectorAll('[data-group]').forEach(function(g){
-      var n=0;
-      g.querySelectorAll('[data-no]').forEach(function(r){
-        var d=NOTES[r.dataset.no]; if(!d) return;
-        var hay=(d.title+' '+d.project+' '+d.field+' '+d.no+' '+(d.text||'')).toLowerCase();
-        var ok=(state.project==='All'||d.project===state.project)&&(!q||hay.indexOf(q)>=0);
-        r.style.display=ok?'':'none'; if(ok) n++;
-      });
-      g.style.display=n?'':'none'; if(n) any=true;
-      g.querySelector('[data-count]').textContent=n===1?'1 note':n+' notes';
-    });
-    document.getElementById('libEmpty').hidden=any;
-    document.querySelectorAll('[data-chip]').forEach(function(c){
-      var p=c.dataset.chip==='All projects'?'All':c.dataset.chip, on=p===state.project;
-      c.setAttribute('aria-pressed',on?'true':'false'); c.style.backgroundColor=on?'#130F34':'transparent'; c.style.color=on?'#F5F3EE':'#130F34';
-    });
-  }
-  function pick(no, opts){
-    var d=NOTES[no]; if(!d) return;
-    opts=opts||{};
-    document.querySelectorAll('[data-sel]').forEach(function(el){ el.textContent=d[el.dataset.sel]||''; });
-    document.querySelectorAll('[data-selhref]').forEach(function(a){ a.href=PAGES[d.project]||'index.html'; });
-    document.querySelectorAll('[data-selcta]').forEach(function(s){ s.textContent=STUDY[d.project]?'Open the study':'Open the build log'; });
-    document.querySelectorAll('[data-no]').forEach(function(r){ var on=r.dataset.no===no; r.style.backgroundColor=on?'#E6E1F4':'transparent'; r.setAttribute('aria-current',on?'true':'false'); });
-    var body=document.getElementById('noteBody');
-    body.innerHTML=d.html||'<div class="stub">This note is not written up yet. It is on the list; check back.</div>';
-    if(!opts.noHash && location.hash!=='#'+no){ try{ history.replaceState(null,'','#'+no); }catch(e){ location.hash=no; } }
-    if(opts.scroll){ var a=document.getElementById('note'); if(a) a.scrollIntoView({behavior:opts.instant?'auto':'smooth',block:'start'}); }
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('[data-goto]'); if(!a) return;
-    e.preventDefault(); pick(a.dataset.goto,{scroll:true});
-  });
-  window.addEventListener('hashchange',function(){ var h=location.hash.slice(1); if(NOTES[h]) pick(h,{scroll:true,noHash:true}); });
-  function init(){
-    var h=location.hash.slice(1);
-    if(NOTES[h]) pick(h,{scroll:true,instant:true,noHash:true}); else if(DATA.notes[0]) pick(DATA.notes[0].no,{noHash:true});
-    (function w(){ if(!window.OA){ setTimeout(w,200); return; } OA.reveals(); })();
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-  return { filter:function(p){ state.project=p; apply(); }, search:function(v){ state.q=v||''; apply(); }, pick:function(no){ pick(no,{scroll:window.innerWidth<900}); } };
-})();
+(function () {
+  var PAGES = {
+    'Mega-CAN': 'study-megacan.html',
+    'ClearNote': 'study-clearnote.html',
+    'SEVEN': 'project-seven.html',
+    'EMBER': 'project-ember.html',
+    'PARROT': 'project-parrot.html',
+    'UMass Robotics': 'project-umr.html'
+  };
+  var STUDY = { 'Mega-CAN': 1, 'ClearNote': 1 };
 
+  var FEATURED_CFG = [
+    { no: '0032', badge: 'WHITEPAPER IN PREP · RFD 0032', img: 'assets/megacan-leg.webp', alt: 'Mega-CAN bench leg actuation frame' },
+    { no: '0009', badge: 'FORENSICS · RFD 0009', img: 'assets/megacan-scope-u5.webp', alt: 'Oscilloscope trace of U5 25 MHz crystal fault' },
+    { no: '0004', badge: 'HARDWARE STACKUP · RFD 0004', img: 'assets/clearnote-rev-b.png', alt: 'ClearNote rev B board specimen' },
+    { no: '0026', badge: 'MECHANICAL · RFD 0026', img: 'assets/seven-hiproll.webp', alt: 'SEVEN quadruped hip roll geometry' }
+  ];
+
+  function initVault() {
+    var data = window.OA_NOTES;
+    if (!data || !Array.isArray(data.notes)) return;
+
+    var notes = data.notes.slice();
+    var byNo = {};
+    notes.forEach(function (n) { byNo[n.no] = n; });
+
+    function readMins(n) {
+      var words = (n.text || n.summary || '').trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.round(words / 210)) + ' min read';
+    }
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, function (c) {
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+      });
+    }
+    function stateClass(st) {
+      var l = (st || '').toLowerCase();
+      if (l.indexOf('pub') === 0) return 'pub';
+      if (l.indexOf('draft') === 0) return 'draft';
+      return '';
+    }
+
+    /* Telemetry counters */
+    var pubCount = notes.filter(function (n) { return (n.state || '').toLowerCase().indexOf('pub') === 0; }).length;
+    document.getElementById('vaultTotalCount').textContent = notes.length;
+    document.getElementById('vaultPubCount').textContent = pubCount;
+    document.getElementById('vaultSysCount').textContent = (data.projects || []).length || 6;
+
+    /* 1. Render Featured Dispatches */
+    var featGrid = document.getElementById('featGrid');
+    var heroSpec = FEATURED_CFG[0];
+    var heroNote = byNo[heroSpec.no] || notes[0];
+    var sideSpecs = FEATURED_CFG.slice(1);
+
+    var heroHtml = '<a href="#' + esc(heroNote.no) + '" class="feat-hero" data-open-no="' + esc(heroNote.no) + '">' +
+      '<div class="feat-hero-plate">' +
+        '<img src="' + heroSpec.img + '" alt="' + esc(heroSpec.alt) + '">' +
+        '<span class="feat-pill">' + esc(heroSpec.badge) + ' · ~' + readMins(heroNote) + '</span>' +
+      '</div>' +
+      '<div class="feat-hero-body">' +
+        '<div class="feat-meta"><span>' + esc(heroNote.project) + '</span><span>·</span><span>' + esc(heroNote.field) + '</span><span>·</span><span>' + esc(heroNote.state) + '</span></div>' +
+        '<h3>' + esc(heroNote.title) + '</h3>' +
+        '<p>' + esc(heroNote.summary || '') + '</p>' +
+        '<div class="feat-foot"><span>Read Full Bench Monograph</span><span>RFD ' + esc(heroNote.no) + ' →</span></div>' +
+      '</div>' +
+    '</a>';
+
+    var stackHtml = '<div class="feat-stack">' + sideSpecs.map(function (sp) {
+      var n = byNo[sp.no];
+      if (!n) return '';
+      return '<a href="#' + esc(n.no) + '" class="feat-mini" data-open-no="' + esc(n.no) + '">' +
+        '<div class="feat-mini-img"><img src="' + sp.img + '" alt="' + esc(sp.alt) + '"></div>' +
+        '<div>' +
+          '<div class="feat-meta"><span>RFD ' + esc(n.no) + '</span><span>·</span><span>' + esc(n.project) + '</span><span>·</span><span>' + readMins(n) + '</span></div>' +
+          '<h4>' + esc(n.title) + '</h4>' +
+          '<p>' + esc(n.summary || '') + '</p>' +
+        '</div>' +
+      '</a>';
+    }).join('') + '</div>';
+
+    featGrid.innerHTML = heroHtml + stackHtml;
+
+    /* 2. Build Checkboxes */
+    function countMap(key) {
+      var m = {};
+      notes.forEach(function (n) { var v = n[key] || 'General'; m[v] = (m[v] || 0) + 1; });
+      return m;
+    }
+    var projCounts = countMap('project');
+    var fieldCounts = countMap('field');
+    var stateCounts = countMap('state');
+
+    var projOrder = (data.projects && data.projects.length) ? data.projects : Object.keys(projCounts);
+    var fieldOrder = Object.keys(fieldCounts).sort();
+    var stateOrder = Object.keys(stateCounts).sort();
+
+    function renderChecks(elId, list, counts, group) {
+      var box = document.getElementById(elId);
+      box.innerHTML = list.map(function (label) {
+        return '<label class="chk-item">' +
+          '<span class="chk-left"><input type="checkbox" data-filter-group="' + group + '" value="' + esc(label) + '"><span>' + esc(label) + '</span></span>' +
+          '<span class="chk-cnt">' + (counts[label] || 0) + '</span>' +
+        '</label>';
+      }).join('');
+    }
+    renderChecks('projChecks', projOrder, projCounts, 'project');
+    renderChecks('fieldChecks', fieldOrder, fieldCounts, 'field');
+    renderChecks('stateChecks', stateOrder, stateCounts, 'state');
+
+    /* 3. Filtering + Search + Sort */
+    var qInput = document.getElementById('libq');
+    var sortSel = document.getElementById('sortSel');
+    var recGrid = document.getElementById('recGrid');
+    var filterStatus = document.getElementById('filterStatus');
+    var clearBtn = document.getElementById('clearFilters');
+
+    function selectedVals(group) {
+      return [].slice.call(document.querySelectorAll('input[data-filter-group="' + group + '"]:checked'))
+        .map(function (cb) { return cb.value; });
+    }
+
+    function applyFilter() {
+      var projs = selectedVals('project');
+      var fields = selectedVals('field');
+      var states = selectedVals('state');
+      var q = (qInput.value || '').trim().toLowerCase();
+      var hasActive = !!(projs.length || fields.length || states.length || q);
+      clearBtn.hidden = !hasActive;
+
+      var matched = notes.filter(function (n) {
+        if (projs.length && projs.indexOf(n.project) === -1) return false;
+        if (fields.length && fields.indexOf(n.field) === -1) return false;
+        if (states.length && states.indexOf(n.state) === -1) return false;
+        if (q) {
+          var hay = ((n.no || '') + ' ' + (n.title || '') + ' ' + (n.project || '') + ' ' + (n.field || '') + ' ' + (n.summary || '') + ' ' + (n.text || '')).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      var mode = sortSel.value;
+      matched.sort(function (a, b) {
+        if (mode === 'no-desc') return (parseInt(b.no, 10) || 0) - (parseInt(a.no, 10) || 0);
+        if (mode === 'pub-first') {
+          var ap = stateClass(a.state) === 'pub' ? 0 : (stateClass(a.state) === 'draft' ? 1 : 2);
+          var bp = stateClass(b.state) === 'pub' ? 0 : (stateClass(b.state) === 'draft' ? 1 : 2);
+          if (ap !== bp) return ap - bp;
+        }
+        return (parseInt(a.no, 10) || 0) - (parseInt(b.no, 10) || 0);
+      });
+
+      filterStatus.textContent = 'Showing ' + matched.length + ' of ' + notes.length + ' records';
+
+      if (!matched.length) {
+        recGrid.innerHTML = '<div class="empty-state">' +
+          '<div class="mono" style="color: var(--steel); margin-bottom: 6px;">No Matching Records</div>' +
+          '<p style="margin: 0 auto 14px; max-width: 32rem; color: var(--titanium); font-size: 14px;">Clear one or more checkboxes or broaden the search query.</p>' +
+          '<button type="button" class="clear-btn" id="emptyReset">Reset Filters</button>' +
+        '</div>';
+        var er = document.getElementById('emptyReset');
+        if (er) er.addEventListener('click', resetAllFilters);
+        return;
+      }
+
+      recGrid.innerHTML = matched.map(function (n) {
+        var stCls = stateClass(n.state);
+        return '<a href="#' + esc(n.no) + '" class="rec-card" data-open-no="' + esc(n.no) + '">' +
+          '<div class="rec-top">' +
+            '<span class="rec-no">RFD ' + esc(n.no) + ' · ' + esc(n.project) + '</span>' +
+            '<span class="state-badge ' + stCls + '">' + esc(n.state) + '</span>' +
+          '</div>' +
+          '<h3>' + esc(n.title) + '</h3>' +
+          '<p>' + esc(n.summary || (n.text || '').slice(0, 140) || 'Engineering record in the OA·Tech Vault.') + '</p>' +
+          '<div class="rec-foot"><span>' + esc(n.field) + '</span><span>' + readMins(n) + (n.date ? ' · ' + esc(n.date) : '') + '</span></div>' +
+        '</a>';
+      }).join('');
+    }
+
+    function resetAllFilters() {
+      document.querySelectorAll('input[data-filter-group]').forEach(function (cb) { cb.checked = false; });
+      qInput.value = '';
+      applyFilter();
+    }
+
+    document.addEventListener('change', function (e) {
+      if (e.target.matches('input[data-filter-group], #sortSel')) applyFilter();
+    });
+    qInput.addEventListener('input', applyFilter);
+    clearBtn.addEventListener('click', resetAllFilters);
+    applyFilter();
+
+    /* 4. Monograph Reader State & Scroll-Spy */
+    var vaultHero = document.getElementById('vaultHero');
+    var vaultView = document.getElementById('vaultView');
+    var logHero = document.getElementById('logHero');
+    var logView = document.getElementById('logView');
+    var tocLinks = [];
+    var tocSections = [];
+
+    function updateLogSpy() {
+      if (logView.hidden || !tocLinks.length) return;
+      var mid = window.innerHeight * 0.35;
+      var activeIdx = 0;
+      tocSections.forEach(function (sec, idx) {
+        if (sec.getBoundingClientRect().top <= mid) activeIdx = idx;
+      });
+      tocLinks.forEach(function (a, idx) { a.classList.toggle('active', idx === activeIdx); });
+    }
+    window.addEventListener('scroll', updateLogSpy, { passive: true });
+
+    function showVaultIndex(pushCleanUrl) {
+      logHero.hidden = true;
+      logView.hidden = true;
+      vaultHero.hidden = false;
+      vaultView.hidden = false;
+      document.title = 'OA·Tech · The Vault · Bench Notes & Monographs';
+      if (pushCleanUrl && window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openRecord(no, updateHash) {
+      var n = byNo[no];
+      if (!n) { showVaultIndex(false); return; }
+
+      vaultHero.hidden = true;
+      vaultView.hidden = true;
+      logHero.hidden = false;
+      logView.hidden = false;
+
+      if (updateHash && window.location.hash !== '#' + n.no) {
+        history.pushState(null, '', '#' + n.no);
+      }
+      document.title = 'RFD ' + n.no + ' · ' + n.title + ' · OA·Tech Vault';
+
+      document.getElementById('logCrumb').textContent = 'Vault / ' + (n.project || 'Archive') + ' / RFD ' + n.no;
+      document.getElementById('logTitle').textContent = n.title;
+      document.getElementById('logLead').textContent = n.summary || '';
+      document.getElementById('metaId').textContent = 'RFD ' + n.no;
+      document.getElementById('metaProj').textContent = n.project || 'OA·Tech';
+      document.getElementById('metaField').textContent = n.field || 'Hardware';
+      document.getElementById('metaState').textContent = (n.state || 'Note') + ' · ' + readMins(n) + (n.date ? ' · ' + n.date : '');
+
+      var noteBody = document.getElementById('noteBody');
+      noteBody.innerHTML = n.html || ('<div class="stub"><p>This record is queued in the OA·Tech obsidian index.</p></div>');
+
+      /* Ensure responsive .ntable wrappers for any bare tables inside markdown */
+      noteBody.querySelectorAll('table').forEach(function (tbl) {
+        if (!tbl.closest('.ntable')) {
+          var wrap = document.createElement('div');
+          wrap.className = 'ntable';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        }
+      });
+
+      /* Populate dynamic Scroll-Spy ToC from headings */
+      var tocNav = document.getElementById('tocNav');
+      var tocBox = document.getElementById('tocBox');
+      var headings = [].slice.call(noteBody.querySelectorAll('h2, h3'));
+      tocLinks = [];
+      tocSections = [];
+      if (headings.length) {
+        tocBox.hidden = false;
+        tocNav.innerHTML = '';
+        headings.forEach(function (h, i) {
+          if (!h.id) h.id = 'sec-' + i + '-' + (h.textContent || 'part').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32);
+          var a = document.createElement('a');
+          a.href = '#' + h.id;
+          a.className = 'toc-link' + (i === 0 ? ' active' : '');
+          a.textContent = (h.tagName === 'H3' ? '  · ' : '') + h.textContent;
+          a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            h.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          tocNav.appendChild(a);
+          tocLinks.push(a);
+          tocSections.push(h);
+        });
+      } else {
+        tocBox.hidden = true;
+      }
+
+      /* Origin study link */
+      var studyUrl = PAGES[n.project];
+      var originBox = document.getElementById('originStudyBox');
+      if (studyUrl) {
+        originBox.hidden = false;
+        document.getElementById('originStudyDesc').textContent = 'This note backs the ' + n.project + ' engineering study.';
+        var oLink = document.getElementById('originStudyLink');
+        oLink.href = studyUrl;
+        oLink.textContent = (STUDY[n.project] ? 'Open Case Study' : 'Open Build Log') + ' →';
+      } else {
+        originBox.hidden = true;
+      }
+
+      /* Sibling records in same project */
+      var relBox = document.getElementById('relatedBox');
+      var relLinks = document.getElementById('relatedLinks');
+      var siblings = notes.filter(function (x) { return x.project === n.project && x.no !== n.no; }).slice(0, 4);
+      if (siblings.length) {
+        relBox.hidden = false;
+        relLinks.innerHTML = siblings.map(function (s) {
+          return '<a href="#' + esc(s.no) + '" class="rail-link" data-open-no="' + esc(s.no) + '">' +
+            '<span class="mono" style="font-size: 9.5px; color: var(--titanium);">RFD ' + esc(s.no) + ' · ' + esc(s.state) + '</span>' +
+            '<span class="r-title">' + esc(s.title) + '</span>' +
+          '</a>';
+        }).join('');
+      } else {
+        relBox.hidden = true;
+      }
+
+      /* Prev / Next record navigation */
+      var idx = notes.findIndex(function (x) { return x.no === n.no; });
+      var prevNote = idx > 0 ? notes[idx - 1] : notes[notes.length - 1];
+      var nextNote = idx < notes.length - 1 ? notes[idx + 1] : notes[0];
+      var pnPrev = document.getElementById('pnPrev');
+      var pnNext = document.getElementById('pnNext');
+      pnPrev.href = '#' + prevNote.no;
+      pnPrev.setAttribute('data-open-no', prevNote.no);
+      document.getElementById('pnPrevTitle').textContent = 'RFD ' + prevNote.no + ' · ' + prevNote.title;
+      pnNext.href = '#' + nextNote.no;
+      pnNext.setAttribute('data-open-no', nextNote.no);
+      document.getElementById('pnNextTitle').textContent = 'RFD ' + nextNote.no + ' · ' + nextNote.title;
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      updateLogSpy();
+    }
+
+    /* Route clicks for any [data-open-no] or internal .md links [data-goto] */
+    document.addEventListener('click', function (e) {
+      var trg = e.target.closest('[data-open-no], [data-goto]');
+      if (trg) {
+        e.preventDefault();
+        var no = trg.getAttribute('data-open-no') || trg.getAttribute('data-goto');
+        if (no) openRecord(no, true);
+        return;
+      }
+      if (e.target.closest('#backToVault') || e.target.closest('#pnIndex')) {
+        e.preventDefault();
+        showVaultIndex(true);
+      }
+    });
+
+    function routeFromHash() {
+      var h = (window.location.hash || '').replace(/^#/, '').trim();
+      if (h && byNo[h]) {
+        openRecord(h, false);
+      } else if (h && /^\d{4}$/.test(h)) {
+        showVaultIndex(false);
+      } else {
+        showVaultIndex(false);
+      }
+    }
+    window.addEventListener('hashchange', routeFromHash);
+    routeFromHash();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVault);
+  } else {
+    initVault();
+  }
+})();
 </script>
 </body>
 </html>
