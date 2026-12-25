@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OA·Tech · Services &amp; Technical Brief</title>
-<meta name="description" content="Independent hardware engineering: KiCad multi-layer PCB design, board bring-up, Zephyr RTOS firmware, and pre-fabrication DFM reviews by Jonathan Olvera-Aguilera.">
+<meta name="description" content="Independent hardware engineering: PCB design, board bring-up, embedded firmware and DFM reviews by Jonathan Olvera-Aguilera.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="assets/study-v5.css">
@@ -206,9 +206,9 @@
 
     <div class="brief-hero">
       <div>
-        <div class="avail-line"><span class="avail-dot"></span><span>Accepting Hardware &amp; Bring-Up Commissions</span></div>
+        <div class="avail-line"><span class="avail-dot"></span><span>Taking 2–3 projects this winter</span></div>
         <h1>Direct engineering, shipped cleanly.</h1>
-        <p class="brief-lead">Multi-layer KiCad boards, first-article bring-up on the bench, custom Zephyr targets, and pre-fabrication DFM reviews. Short engagements with full source, Gerbers, and test data handed back at sign-off.</p>
+        <p class="brief-lead">PCB design, board bring-up, embedded firmware and DFM review. Honest quotes, revision-lettered deliverables, and a documented hand-off.</p>
         <div class="direct-strip">
           <button type="button" class="copy-btn" id="copyEmail">Copy jonathan@oa-tech.dev</button>
           <a href="resume.pdf" class="mono" style="color: var(--platinum); border-bottom: 1px solid rgba(166,182,196,.4); padding-bottom: 3px; font-size: 10.5px;">View Curriculum Vitae →</a>
@@ -218,8 +218,8 @@
       <!-- MARK 3 RESTRAINED TECHNICAL BRIEF CARD -->
       <div class="brief-card" id="briefCard">
         <div class="brief-card-top">
-          <span class="mono" style="color: var(--steel); font-size: 10px;">Mark 3 Dispatch · Direct To Bench</span>
-          <span class="mono" style="color: var(--titanium); font-size: 10px;">48h Response</span>
+          <span class="mono" style="color: var(--steel); font-size: 10px;">Project enquiry</span>
+          <span class="mono" style="color: var(--titanium); font-size: 10px;">Direct to me</span>
         </div>
 
         <input type="hidden" data-f="setKind" value="PCB design">
@@ -246,7 +246,7 @@
 
         <div class="f-field">
           <label for="fMsg">System Constraints &amp; Timeline</label>
-          <textarea id="fMsg" data-f="setMsg" placeholder="Target rails, interfaces (1000BASE-T, CAN-FD, USB-C), layer count or target fab date…"></textarea>
+          <textarea id="fMsg" data-f="setMsg" placeholder="Target rails, interfaces (1000BASE-T, CAN, USB-C), layer count or target fab date…"></textarea>
         </div>
 
         <div class="brief-actions">
@@ -265,51 +265,51 @@
           <div class="mono" style="color: var(--steel);">Core Capabilities</div>
           <h2 id="svcHeading">Four ways we work together</h2>
         </div>
-        <span class="mono" style="color: var(--titanium); font-size: 10px;">KiCad 8/9 · Zephyr RTOS · FreeRTOS</span>
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">Altium · KiCad · Zephyr · ESP-IDF</span>
       </div>
 
       <div class="svc-grid">
         <article class="svc-card">
           <span class="mono" style="color: var(--steel);">01 · Schematic &amp; Layout</span>
           <h3>Multi-layer PCB design</h3>
-          <p>4-to-8 layer mixed-signal, Ethernet, CAN-FD, and rigid-flex layouts captured cleanly from requirements through verified manufacturing files.</p>
+          <p>Schematic capture and layout, from napkin sketch to fab-ready files, in Altium or KiCad.</p>
           <ul class="svc-list">
-            <li>Controlled-impedance USB, RGMII, RMII, and differential bus routing</li>
-            <li>Power architecture, LDO/buck compensation, and thermal copper pours</li>
-            <li>Deliverables: native KiCad project, Gerbers, PnP, and fab-ready BOM</li>
+            <li>6-layer controlled-impedance and 4-layer rigid-flex boards</li>
+            <li>Power path and rail design, differential pairs, length matching</li>
+            <li>Deliverables: schematic, layout, Gerbers, BOM, pick-and-place</li>
           </ul>
         </article>
 
         <article class="svc-card">
-          <span class="mono" style="color: var(--steel);">02 · First-Article Lab Work</span>
-          <h3>Board bring-up &amp; forensics</h3>
-          <p>Turn an assembled rev-A board with silent rails or floating PHYs into a characterized, working target without guessing.</p>
+          <span class="mono" style="color: var(--steel);">02 · On the Bench</span>
+          <h3>Board bring-up</h3>
+          <p>First power-on, debugging, and a written record of what was fixed.</p>
           <ul class="svc-list">
             <li>Current-limited power-on sequence, clock tree &amp; strap verification</li>
-            <li>Fine-pitch BGA/QFN rework, jumper fixes, and bus eye/timing captures</li>
-            <li>Deliverables: signed rework log, measured rail sheet, rev-B errata list</li>
+            <li>Hand soldering, rework, jumper fixes and scope captures</li>
+            <li>Deliverables: written test plan, measurements, fix log</li>
           </ul>
         </article>
 
         <article class="svc-card">
-          <span class="mono" style="color: var(--steel);">03 · Deterministic Software</span>
+          <span class="mono" style="color: var(--steel);">03 · Firmware</span>
           <h3>Embedded firmware</h3>
-          <p>Custom board definitions, out-of-tree devicetrees, DMA-backed drivers, and deterministic control loops under Zephyr RTOS or bare-metal C.</p>
+          <p>Drivers and bring-up firmware for the boards above, in Zephyr or ESP-IDF.</p>
           <ul class="svc-list">
-            <li>1000BASE-T MAC/PHY tuning, zero-copy rings, CAN-FD motor bridges</li>
-            <li>Hardware watchdogs, fault-safe state machines, and structured SWD logs</li>
-            <li>Deliverables: clean git repo, reproducible West build, latency measurements</li>
+            <li>Gigabit Ethernet bring-up and CAN 2.0B motor control</li>
+            <li>Custom board definitions and watchdogs</li>
+            <li>Deliverables: drivers, test firmware, notes</li>
           </ul>
         </article>
 
         <article class="svc-card">
           <span class="mono" style="color: var(--steel);">04 · Pre-Fab Audit</span>
           <h3>DFM &amp; schematic review</h3>
-          <p>A sharp second pair of eyes before you commit assembly dollars. Catch footprint swaps, strap conflicts, and un-routable stackups early.</p>
+          <p>A second set of eyes on your design before you pay for a board run.</p>
           <ul class="svc-list">
-            <li>Full pinout &amp; power-sequencing cross-check against silicon errata</li>
-            <li>Fab house clearance check (JLC, PCBWay, CircuitHub tolerances)</li>
-            <li>Deliverables: prioritized issue register ready to resolve before tape-out</li>
+            <li>Net-by-net check of pinouts and power sequencing</li>
+            <li>Fab house clearance check (for example JLCPCB or PCBWay)</li>
+            <li>Deliverables: written review and marked-up files</li>
           </ul>
         </article>
       </div>
@@ -318,32 +318,32 @@
     <section class="reveal" aria-labelledby="procHeading">
       <div class="svc-head">
         <div>
-          <div class="mono" style="color: var(--steel);">Engagement Cadence</div>
-          <h2 id="procHeading">How a commission runs</h2>
+          <div class="mono" style="color: var(--steel);">How It Works</div>
+          <h2 id="procHeading">How a project runs</h2>
         </div>
-        <span class="mono" style="color: var(--titanium); font-size: 10px;">Flat milestones · No lock-in</span>
+        <span class="mono" style="color: var(--titanium); font-size: 10px;">Fixed quote in writing</span>
       </div>
 
       <div class="step-strip">
         <div class="step-cell">
           <span class="step-num">STEP 01</span>
           <h3>Scope</h3>
-          <p>One short call or async brief to lock rails, connectors, silicon constraints, and target delivery date.</p>
+          <p>A short call or email thread to pin down what you need and what done means.</p>
         </div>
         <div class="step-cell">
           <span class="step-num">STEP 02</span>
           <h3>Quote</h3>
-          <p>Fixed-scope milestone quote before work starts. No padded retainer, no unclear hourly overrun.</p>
+          <p>A fixed quote in writing, with what is and is not included.</p>
         </div>
         <div class="step-cell">
           <span class="step-num">STEP 03</span>
           <h3>Build</h3>
-          <p>Regular schematic checkpoints, bench captures, and documented errata logged into your shared folder.</p>
+          <p>Work delivered in lettered revisions (Rev A, Rev B) so every change is traceable.</p>
         </div>
         <div class="step-cell">
           <span class="step-num">STEP 04</span>
           <h3>Hand-off</h3>
-          <p>100% of native CAD, firmware sources, BOMs, and test logs handed over clean with zero proprietary ties.</p>
+          <p>Files, notes and a documented hand-off you can take anywhere.</p>
         </div>
       </div>
     </section>
@@ -351,8 +351,8 @@
     <section class="reveal" aria-labelledby="proofHeading">
       <div class="svc-head">
         <div>
-          <div class="mono" style="color: var(--steel);">Selected Verification</div>
-          <h2 id="proofHeading">Studies in production discipline</h2>
+          <div class="mono" style="color: var(--steel);">Selected Work</div>
+          <h2 id="proofHeading">Work to judge me by</h2>
         </div>
         <a href="index.html#megacan" class="mono" style="color: var(--steel); border-bottom: 1px solid var(--signal); padding-bottom: 3px;">All Portfolio Works →</a>
       </div>
@@ -363,25 +363,25 @@
           <div class="proof-body">
             <span class="mono" style="font-size: 9.5px; color: var(--steel);">Fabricated · Bench Verified</span>
             <h3>Mega-CAN Gateway</h3>
-            <p>6-layer PIC32CZ CA80 gateway bridging 1000BASE-T Ethernet to 4× CAN-FD buses at 500 Hz with zero lost packets.</p>
+            <p>6-layer PIC32CZ CA80 gateway from 1000BASE-T Ethernet to CAN. Bench-proven with one motor at 500 Hz, 0 of 2,711 packets lost.</p>
           </div>
         </a>
 
         <a href="study-clearnote.html" class="proof-card">
-          <div class="proof-plate"><img src="assets/clearnote-rev-b.png" alt="ClearNote rev B rigid-flex handset"></div>
+          <div class="proof-plate"><img src="assets/clearnote-rev-b.png" alt="ClearNote rev B rigid-flex board"></div>
           <div class="proof-body">
-            <span class="mono" style="font-size: 9.5px; color: var(--steel);">Pre-Fabrication · Architecture Study</span>
+            <span class="mono" style="font-size: 9.5px; color: var(--steel);">Pre-Fabrication</span>
             <h3>ClearNote rev B</h3>
-            <p>4-layer rigid-flex handheld field recorder with folded e-ink display bezel and custom mechanical scissor matrix.</p>
+            <p>4-layer rigid-flex E-Ink notepad with 36 keys. Designed, not yet built.</p>
           </div>
         </a>
 
         <a href="study-arch.html" class="proof-card">
-          <div class="proof-plate"><img src="assets/arch-v1-frame.webp" alt="ARCH v1 optical chassis"></div>
+          <div class="proof-plate"><img src="assets/arch-v1-frame.webp" alt="ARCH v1 printed frame"></div>
           <div class="proof-body">
-            <span class="mono" style="font-size: 9.5px; color: var(--steel);">Field Prototype · Optics + HUD</span>
+            <span class="mono" style="font-size: 9.5px; color: var(--steel);">Prototype · 2025</span>
             <h3>ARCH Optical Path</h3>
-            <p>Sub-30 g waveguide collimation rig designed around commercial micro-displays and machined magnesium frames.</p>
+            <p>An OLED bounced off a 45° mirror into the lens, in a printed frame.</p>
           </div>
         </a>
       </div>
@@ -390,7 +390,7 @@
     <section class="reveal" aria-labelledby="faqHeading">
       <div class="svc-head">
         <div>
-          <div class="mono" style="color: var(--steel);">Engagement Policies</div>
+          <div class="mono" style="color: var(--steel);">Before You Write</div>
           <h2 id="faqHeading">Common questions</h2>
         </div>
       </div>
@@ -398,31 +398,31 @@
       <div class="fault-list">
         <div class="fault-item open">
           <button class="fault-btn" type="button">
-            <span>Who owns the schematics, Gerbers, and firmware at completion?</span>
+            <span>What size projects do you take?</span>
             <span class="fault-sym">−</span>
           </button>
           <div class="fault-body">
-            <p>You retain 100% ownership of all work-for-hire schematics, PCB layouts, firmware repositories, and manufacturing outputs upon milestone sign-off. Unless agreed otherwise in writing, OA·Tech retains no exclusive license over client designs.</p>
+            <p>One board or one subsystem at a time: a sensor or motor-control board, a bring-up, a firmware driver, a design review. Small enough to finish well and document properly.</p>
           </div>
         </div>
 
         <div class="fault-item">
           <button class="fault-btn" type="button">
-            <span>Can you work inside an existing Altium or KiCad repository?</span>
+            <span>How do you price?</span>
             <span class="fault-sym">+</span>
           </button>
           <div class="fault-body">
-            <p>Primary capture and layout run natively in KiCad 8/9 for maximum client portability without license lock-in. DFM reviews and firmware targets integrate directly into your Git workflows, regardless of which ECAD generated the Gerbers.</p>
+            <p>A fixed quote per project, in writing, after a short scoping call. You know the cost before any work starts.</p>
           </div>
         </div>
 
         <div class="fault-item">
           <button class="fault-btn" type="button">
-            <span>How quickly can bring-up or a DFM review begin?</span>
+            <span>Do you work with startups?</span>
             <span class="fault-sym">+</span>
           </button>
           <div class="fault-body">
-            <p>Pre-fabrication DFM reviews typically turn around within 3–5 business days once schematics, Gerbers, and BOMs are shared. Full board bring-up starts as soon as first-article hardware arrives on the Western Massachusetts bench.</p>
+            <p>Yes. Hardware startups and B2B R&amp;D teams are exactly who OA-Tech is for.</p>
           </div>
         </div>
       </div>

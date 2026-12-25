@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OA·Tech · ARCH v1 · Study</title>
-<meta name="description" content="ARCH v1 smart glasses prototype: SH1106 SPI OLED reflected off a 45° mirror combiner into prescription lenses with Bluetooth audio.">
+<meta name="description" content="ARCH v1 smart glasses prototype: SH1106 SPI OLED reflected off a 45° mirror combiner into the lens with Bluetooth audio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
 <link rel="stylesheet" href="assets/study-v5.css">
@@ -150,7 +150,7 @@
       <section id="realworld" class="sec-block reveal">
         <span class="mono" style="color: var(--steel);">04 · Bring-Up &amp; Optical Lesson</span>
         <h2>What Worked — and Why Waveguides Became Mandatory</h2>
-        <p>At boot, firmware walks cleanly through each wireless handshake on-screen: primary/fallback Wi-Fi, Spotify authentication with a 10-second timeout, and Bluetooth pairing prior to showing “All Set!”. Text remains legible indoors, though contrast drops outdoors in full sun.</p>
+        <p>At boot, firmware walks cleanly through each wireless handshake on-screen: primary/fallback Wi-Fi, Spotify authentication with a 10-second timeout, and Bluetooth pairing prior to showing “All Set!”. The image is visible in any light, though faint in a bright room.</p>
 
         <!-- Image slot: assets/arch-v1-lens.webp (Through-the-lens optical projection view) -->
         <figure class="plate-fig" data-media-slot="arch-v1-lens" style="max-width: 440px;">
@@ -160,7 +160,7 @@
           <figcaption class="plate-cap"><span>Fig. 3 · First-Person Through-Lens Optical Capture</span></figcaption>
         </figure>
 
-        <p style="margin-top: 20px;"><strong>What failed:</strong> An earlier test placed a transparent OLED panel flat onto the lens surface itself. The human eye cannot accommodate to an image sitting millimeters from the cornea—proving why optical distance and matched projector-plus-waveguide optics became mandatory in ARCH v2.</p>
+        <p style="margin-top: 20px;"><strong>What failed:</strong> An earlier test placed a transparent OLED panel flat onto the lens surface itself. The human eye cannot accommodate to an image sitting millimeters from the cornea—which is why v2 uses a waveguide.</p>
       </section>
 
       <!-- 05 PATH TO V2 -->
@@ -192,7 +192,7 @@
         <div class="res-plate"><span class="mono">NEXT GEN · ARCH V2</span></div>
         <div class="res-meta"><span>Shop Build Log</span><span>·</span><span>3D Layout Live</span></div>
         <h3>Waveguide AR glasses in a 6 × 10 mm temple</h3>
-        <p class="res-quote">“Full interactive 12-part CAD model sizing compute, parallel LiPo cells, FPC hinge, and bone audio.”</p>
+        <p class="res-quote">“Interactive layout model sizing compute, parallel LiPo cells, FPC hinge, and bone audio.”</p>
       </a>
 
       <a href="https://github.com/Ingenieria-Olvera/Arch" target="_blank" rel="noopener" class="res-card">
