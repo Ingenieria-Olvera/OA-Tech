@@ -322,6 +322,17 @@
     .feat-mini-img { width: 88px; height: 70px; }
     .md table { min-width: 380px; }
   }
+  .wp { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: start; margin-bottom: 72px; scroll-margin-top: 24px; }
+  .wp-sheet { position: relative; aspect-ratio: 1275 / 1320; overflow: hidden; background: #fff; border: 1px solid #C6C8CC; border-bottom: 0; }
+  .wp-sheet img { display: block; width: 100%; height: auto; }
+  .wp-sheet::after { content: ""; position: absolute; inset: 48% 0 0; background: linear-gradient(to bottom, rgba(255,255,255,0), #fff 82%); }
+  .wp-soon { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 1; text-align: center; font-weight: 500; color: #17191F; margin: 0; }
+  .wp h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; margin: 8px 0 16px; }
+  .wp-lead { color: #454A54; max-width: 34rem; margin: 0 0 20px; }
+  .wp-rest { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .wp-rest li { aspect-ratio: 8.5 / 11; border: 1px solid #C6C8CC; background: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px; font-size: 12px; color: #555A63; line-height: 1.35; }
+  .wp-rest b { font-weight: 600; color: #17191F; display: block; }
+  @media (max-width: 860px) { .wp { grid-template-columns: 1fr; gap: 28px; margin-bottom: 52px; } .wp-rest li { padding: 6px; font-size: 11px; } }
 </style>
 </head>
 <body>
@@ -413,6 +424,25 @@
 
   <!-- VIEW A BODY: FEATURED DISPATCHES + BROWSE ALL RECORDS -->
   <main class="vault-body" id="vaultView">
+    <section class="wp" id="whitepaper" aria-labelledby="wpHeading">
+      <div class="wp-sheet">
+        <img src="assets/gige-v1-paper-p1.webp" width="1275" height="1650" alt="First page of the GIGE V1 white paper draft: title, authors, abstract, introduction and related work">
+        <p class="wp-soon">The rest is coming soon</p>
+      </div>
+      <div>
+        <div class="mono" style="color: var(--steel);">White paper · Draft in progress</div>
+        <h2 id="wpHeading">GIGE V1: a gigabit Ethernet-to-CAN gateway for legged robots</h2>
+        <p class="wp-lead">The full write-up of Mega-CAN: how the board and firmware are built, what failed during bring-up, and what the bench measured. Page one is here now.</p>
+        <a href="study-megacan.html" class="study-link">Open Mega-CAN Study →</a>
+        <ul class="wp-rest" aria-label="Pages still to come">
+          <li><b>Page 2</b>Soon</li>
+          <li><b>Page 3</b>Soon</li>
+          <li><b>Page 4</b>Soon</li>
+          <li><b>Page 5</b>Soon</li>
+        </ul>
+      </div>
+    </section>
+
     <section aria-labelledby="featHeading">
       <div class="vault-sec-head">
         <div>
@@ -566,7 +596,7 @@
   var STUDY = { 'Mega-CAN': 1, 'ClearNote': 1 };
 
   var FEATURED_CFG = [
-    { no: '0032', badge: 'WHITEPAPER IN PREP · RFD 0032', img: 'assets/megacan-leg.webp', alt: 'Mega-CAN bench leg actuation frame' },
+    { no: '0032', badge: 'BENCH DATA · RFD 0032', img: 'assets/megacan-leg.webp', alt: 'Mega-CAN bench leg actuation frame' },
     { no: '0009', badge: 'FORENSICS · RFD 0009', img: 'assets/megacan-scope-u5.webp', alt: 'Oscilloscope trace of U5 25 MHz crystal fault' },
     { no: '0004', badge: 'HARDWARE STACKUP · RFD 0004', img: 'assets/clearnote-rev-b.png', alt: 'ClearNote rev B board specimen' },
     { no: '0026', badge: 'MECHANICAL · RFD 0026', img: 'assets/seven-hiproll.webp', alt: 'SEVEN quadruped hip roll geometry' }
@@ -901,7 +931,10 @@
 
     function routeFromHash() {
       var h = (window.location.hash || '').replace(/^#/, '').trim();
-      if (h && byNo[h]) {
+      if (h === 'whitepaper') {
+        showVaultIndex(false);
+        document.getElementById('whitepaper').scrollIntoView();
+      } else if (h && byNo[h]) {
         openRecord(h, false);
       } else if (h && /^\d{4}$/.test(h)) {
         showVaultIndex(false);
